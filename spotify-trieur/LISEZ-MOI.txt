@@ -10,8 +10,11 @@ POUR COMMENCER
    applications personnelles).
 
 2. Installe Python 3 (gratuit) : https://www.python.org/downloads/
-   Sur Windows, coche la case « Add python.exe to PATH » au début de
-   l'installation.
+   Sur Windows : clique sur le bouton de téléchargement, ouvre le
+   fichier téléchargé et valide l'installation.
+     - Si une case « Add python.exe to PATH » apparaît, coche-la.
+     - Si une fenêtre noire pose des questions en anglais, appuie sur
+       Entrée à chaque question.
 
 3. Double-clique sur le lanceur :
      Windows : Lancer-Windows.bat

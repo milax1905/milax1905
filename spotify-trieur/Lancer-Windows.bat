@@ -5,19 +5,35 @@ cd /d "%~dp0"
 
 if not exist "app\trieur_spotify.py" goto nozip
 
+echo.
+echo  Recherche de Python...
+echo.
+
+rem Avec le nouvel installateur de Python pour Windows (Python install manager),
+rem le premier lancement peut telecharger Python : ses messages restent visibles.
 set "PYEXE="
+set "VISIBLE="
+for %%I in (pymanager.exe) do if not "%%~$PATH:I"=="" set "VISIBLE=1"
+
 call :essai py -3
+set "VISIBLE="
+if not defined PYEXE call :essai py
 if not defined PYEXE call :essai python
 if not defined PYEXE call :essai python3
 if not defined PYEXE goto nopython
 
-%PYEXE% "app\trieur_spotify.py"
-if errorlevel 1 pause
+call %PYEXE% "app\trieur_spotify.py"
+if not "%errorlevel%"=="0" pause
 goto :eof
 
 :essai
-%* -c "import sys; sys.exit(0 if sys.version_info >= (3, 8) else 1)" >nul 2>nul
-if not errorlevel 1 set "PYEXE=%*"
+if defined VISIBLE goto essai_visible
+call %* -c "import sys; sys.exit(0 if sys.version_info >= (3, 8) else 1)" <nul >nul 2>nul
+goto essai_fin
+:essai_visible
+call %* -c "import sys; sys.exit(0 if sys.version_info >= (3, 8) else 1)"
+:essai_fin
+if "%errorlevel%"=="0" set "PYEXE=%*"
 goto :eof
 
 :nozip
@@ -33,15 +49,15 @@ pause
 goto :eof
 
 :nopython
-echo.
 echo  Python n'est pas installe sur cet ordinateur (ou il est trop ancien).
 echo.
-echo  1. Installe Python 3 depuis https://www.python.org/downloads/
-echo     IMPORTANT : au debut de l'installation, coche la case
-echo     "Add python.exe to PATH".
+echo  1. La page https://www.python.org/downloads/ va s'ouvrir : clique sur
+echo     le bouton de telechargement, ouvre le fichier telecharge et valide
+echo     l'installation.
+echo     - Si une case "Add python.exe to PATH" apparait, coche-la.
+echo     - Si une fenetre noire pose des questions en anglais, appuie sur
+echo       Entree a chaque question.
 echo  2. Relance ensuite ce fichier.
-echo.
-echo  La page de telechargement va s'ouvrir dans ton navigateur.
 echo.
 start "" "https://www.python.org/downloads/"
 pause

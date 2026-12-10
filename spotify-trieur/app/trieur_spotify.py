@@ -110,7 +110,15 @@ def write_json(path, data, private=False):
             os.chmod(temp, 0o600)
         except OSError:
             pass
-    os.replace(temp, path)
+    # Sous Windows, un antivirus ou OneDrive peut tenir le fichier ouvert un court instant.
+    for attempt in range(6):
+        try:
+            os.replace(temp, path)
+            return
+        except PermissionError:
+            if attempt == 5:
+                raise
+            time.sleep(0.2)
 
 
 # ---------------------------------------------------------------------------
@@ -119,18 +127,17 @@ def write_json(path, data, private=False):
 
 def _ssl_context():
     context = ssl.create_default_context()
-    if sys.platform == "darwin":
-        # Python installé depuis python.org sur Mac n'a aucun certificat tant qu'on n'a pas lancé
-        # « Install Certificates.command ». On prend alors la liste fournie avec certifi ou avec pip.
+    # Les certificats du système peuvent manquer : sur Mac, Python installé depuis python.org n'en a
+    # aucun tant qu'on n'a pas lancé « Install Certificates.command » ; sous Windows, la liste est
+    # parfois incomplète. On y ajoute donc la liste livrée avec certifi ou avec pip quand elle existe.
+    try:
         try:
-            if not context.cert_store_stats().get("x509_ca"):
-                try:
-                    import certifi  # type: ignore
-                except ImportError:
-                    from pip._vendor import certifi  # type: ignore
-                context = ssl.create_default_context(cafile=certifi.where())
-        except Exception:
-            pass
+            import certifi  # type: ignore
+        except ImportError:
+            from pip._vendor import certifi  # type: ignore
+        context.load_verify_locations(cafile=certifi.where())
+    except Exception:
+        pass
     return context
 
 
@@ -160,7 +167,8 @@ def network_reason(error):
         if sys.platform == "darwin":
             return ("certificats de sécurité manquants. Sur Mac, ouvre le dossier Applications > "
                     "Python 3.x et lance « Install Certificates.command », puis relance l'appli")
-        return "certificat de sécurité refusé"
+        return ("certificat de sécurité refusé (un antivirus ou un proxy qui inspecte les connexions "
+                "sécurisées peut en être la cause)")
     return str(reason) or error.__class__.__name__
 
 
@@ -220,10 +228,13 @@ class Spotify(object):
 
     # --- configuration / session
     def _save(self):
-        write_json(self._path, {
-            "client_id": self.client_id, "refresh_token": self._refresh,
-            "access_token": self._access, "expires_at": self._expires,
-        }, private=True)
+        try:
+            write_json(self._path, {
+                "client_id": self.client_id, "refresh_token": self._refresh,
+                "access_token": self._access, "expires_at": self._expires,
+            }, private=True)
+        except OSError as error:      # la session reste valable en mémoire pour cette utilisation
+            log("session non enregistrée : %s" % error)
 
     def set_client_id(self, client_id):
         with self._lock:
@@ -820,6 +831,8 @@ class GenreCache(object):
             write_json(self._path, {"version": 1, "artistes": snapshot})
         except OSError as error:
             log("cache non enregistré : %s" % error)
+            with self._lock:
+                self._dirty += 1
 
 
 # ---------------------------------------------------------------------------
@@ -1382,6 +1395,11 @@ def _bind():
 
 def main():
     global APP
+    for stream in (sys.stdout, sys.stderr):
+        try:
+            stream.reconfigure(errors="replace")    # un caractère inconnu de la console ne doit rien casser
+        except Exception:
+            pass
     APP = App()
     server = _bind()
     APP.server = server

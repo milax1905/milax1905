@@ -17,8 +17,10 @@ L'interface s'ouvre dans ton navigateur, mais tout tourne sur ton ordinateur.
 1. **Un abonnement Spotify Premium.** C'est une règle de Spotify depuis 2026 : les applications
    personnelles ne fonctionnent qu'avec un compte Premium. Avec un compte gratuit, Spotify refuse l'accès.
 2. **Python 3.8 ou plus récent** (gratuit). Rien d'autre à installer.
-   - **Windows** : télécharge-le sur <https://www.python.org/downloads/> et, au début de l'installation,
-     coche la case **« Add python.exe to PATH »**.
+   - **Windows** : ouvre <https://www.python.org/downloads/>, clique sur le bouton de téléchargement,
+     ouvre le fichier téléchargé et valide l'installation. Selon l'installateur que le site te donne :
+     s'il affiche une case **« Add python.exe to PATH »**, coche-la avant de continuer ; s'il ouvre une
+     fenêtre noire qui pose des questions en anglais, appuie sur **Entrée** à chaque question.
    - **Mac** : télécharge-le sur <https://www.python.org/downloads/>. Après l'installation, ouvre le
      dossier *Applications > Python 3.x* et lance **Install Certificates.command** (une seule fois, conseillé).
    - **Linux** : Python 3 est en général déjà installé.
@@ -29,7 +31,8 @@ L'interface s'ouvre dans ton navigateur, mais tout tourne sur ton ordinateur.
    (Windows : clic droit sur le ZIP > *Extraire tout*). Ne lance pas l'appli depuis l'intérieur du ZIP.
 2. Dans le dossier obtenu, double-clique sur le lanceur :
    - Windows : **`Lancer-Windows.bat`** (si Windows affiche « Windows a protégé votre ordinateur »,
-     clique sur *Informations complémentaires* puis *Exécuter quand même*) ;
+     clique sur *Informations complémentaires* puis *Exécuter quand même*). Au tout premier lancement,
+     il arrive que Python finisse de s'installer pendant une minute ou deux : laisse faire ;
    - Mac : **`Lancer-Mac.command`** (la première fois : clic droit > *Ouvrir*). Si le Mac refuse quand même,
      ouvre l'application *Terminal*, tape `python3 ` (avec l'espace), fais glisser le fichier
      `app/trieur_spotify.py` dans la fenêtre, puis appuie sur Entrée ;
@@ -101,6 +104,8 @@ Seuls le nom de l'artiste, un titre et son code d'enregistrement (ISRC) sont env
 | « Ce compte n'est pas autorisé » | Connecte-toi avec le compte qui a créé l'application, ou ajoute l'autre compte dans *User Management* sur le tableau de bord. |
 | « Spotify limite temporairement ton application » | Tu as atteint le quota de Spotify : attends le temps indiqué puis relance. Rien n'est perdu ni ajouté en double. |
 | Mac : « certificats de sécurité manquants » | Lance *Install Certificates.command* dans *Applications > Python 3.x*. |
+| « certificat de sécurité refusé » | Cela vient en général d'un antivirus ou d'un réseau (école, entreprise) qui inspecte les connexions sécurisées. Essaie depuis un autre réseau, ou exclus Python de l'analyse HTTPS dans les réglages de ton antivirus. |
+| Windows : le lanceur dit que Python n'est pas installé alors que tu viens de l'installer | Redémarre l'ordinateur puis relance `Lancer-Windows.bat`. Si rien ne change, ouvre le dossier `app` et double-clique sur `trieur_spotify.py`. |
 | La page ne s'ouvre pas | Ouvre à la main l'adresse affichée dans la fenêtre noire. |
 | Autre erreur | Le détail est dans `donnees/journal.txt` (il ne contient aucun mot de passe). |
 
