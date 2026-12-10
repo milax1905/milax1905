@@ -156,6 +156,17 @@ const fmt = n => (n == null ? "?" : Number(n).toLocaleString("fr-FR"));
 const plural = (n, one, many) => (n > 1 ? many : one);
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
 
+// Une image qui ne se charge pas (hors ligne, pochette supprimée) laisse place au carré neutre.
+document.addEventListener("error", e => {
+  const el = e.target;
+  if (!el || el.tagName !== "IMG") return;
+  if (el.closest(".list")) {
+    const vide = document.createElement("span");
+    vide.className = "noimg";
+    el.replaceWith(vide);
+  } else el.remove();
+}, true);
+
 const S = {
   etat: null, playlists: [], likes: null,
   sources: new Set(), cibles: new Set(), detail: true, filtre: "",
