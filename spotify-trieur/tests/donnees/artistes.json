@@ -1,0 +1,17404 @@
+{
+"artistes": [
+{
+"nom": "Ninho",
+"mb": [
+{
+"id": "41fe37a6-f4bb-4340-9c14-e2c8e5d854f1",
+"n": "Ninho",
+"s": 100,
+"p": "FR",
+"z": "France",
+"d": "French-Congolese rapper",
+"t": [
+[
+"trap",
+2
+],
+[
+"hip hop",
+1
+],
+[
+"french hip hop",
+1
+]
+],
+"m": 1
+}
+],
+"dz": [
+[
+"Rap/Hip Hop",
+99
+],
+[
+"Pop",
+1
+]
+],
+"titres": [
+[
+"LES DIAMANTS DE BOKASSA",
+"FR9W12565544"
+],
+[
+"BANTU MENTALITÉ",
+"FRX452678285"
+],
+[
+"Vrais",
+null
+],
+[
+"M.I.L.S",
+null
+],
+[
+"Goutte d'eau",
+null
+],
+[
+"Mood",
+null
+],
+[
+"La vie qu'on mène",
+null
+],
+[
+"Roro",
+null
+],
+[
+"Zipette",
+null
+],
+[
+"Ciao",
+null
+],
+[
+"Elle m'a eu",
+null
+],
+[
+"Soleil",
+null
+],
+[
+"M.I.L.S 2.0",
+null
+],
+[
+"Coco",
+null
+],
+[
+"OCÉAN DE PROBLÈMES",
+null
+],
+[
+"Paris c'est magique",
+null
+],
+[
+"Un Poco",
+null
+],
+[
+"Dis-moi que tu m'aimes",
+null
+],
+[
+"Sans peine",
+null
+],
+[
+"Putana",
+null
+],
+[
+"Tokarev",
+null
+],
+[
+"Rose",
+null
+],
+[
+"Jefe",
+null
+],
+[
+"L'ancien",
+null
+],
+[
+"Bavard",
+null
+],
+[
+"3 singes",
+null
+],
+[
+"DES PIGES",
+null
+],
+[
+"CHRONO",
+null
+],
+[
+"Dita (feat. Hös)",
+null
+],
+[
+"Mon poto (Extrait de la BO de « En Passant Pécho »)",
+null
+]
+]
+},
+{
+"nom": "Jul",
+"mb": [
+{
+"id": "8e6c44df-06fc-4852-83d0-ef0efed6630a",
+"n": "Jul",
+"s": 100,
+"p": "FR",
+"z": "France",
+"d": "French rapper",
+"t": [
+[
+"hip hop",
+2
+],
+[
+"pop rap",
+2
+]
+],
+"m": 1
+},
+{
+"id": "6c44ae14-6998-4b22-a6d1-7a65bdf7ea3f",
+"n": "JuL",
+"s": 75,
+"p": "",
+"z": "",
+"d": "featured on a King Doudou track",
+"t": [],
+"m": 1
+},
+{
+"id": "c1c53ef7-213c-4d4b-9953-68dc0f9f8e7a",
+"n": "Jul",
+"s": 75,
+"p": "",
+"z": "",
+"d": "Synthwave",
+"t": [],
+"m": 1
+}
+],
+"dz": [
+[
+"Rap/Hip Hop",
+99
+],
+[
+"Pop",
+1
+]
+],
+"titres": [
+[
+"ZOU BISOU",
+"FR9W12522903"
+],
+[
+"Bellissima",
+"DGA052642326"
+],
+[
+"Faut pas",
+null
+],
+[
+"Ma préférée",
+null
+],
+[
+"Bande organisée",
+null
+],
+[
+"Paixão",
+null
+],
+[
+"Inguérissable",
+null
+],
+[
+"Je pète les plombs",
+null
+],
+[
+"J'm'en fais un",
+null
+],
+[
+"Parfum quartier",
+null
+],
+[
+"Dans tes yeux",
+null
+],
+[
+"Xavi/Iniesta",
+null
+],
+[
+"Ma jolie",
+null
+],
+[
+"Cortège",
+null
+],
+[
+"Ça t'oublie quand tu cannes",
+null
+],
+[
+"Au bout de mes rêves",
+null
+],
+[
+"On fait pas les fous",
+null
+],
+[
+"South Side",
+null
+],
+[
+"Medellín",
+null
+],
+[
+"Blem D'ovni",
+null
+],
+[
+"Perdu de vue",
+null
+],
+[
+"Tchikita",
+null
+],
+[
+"P'tit profiteur",
+null
+],
+[
+"Mode d'emploi",
+null
+],
+[
+"Harry Da Souza",
+null
+],
+[
+"Phénoménal",
+null
+],
+[
+"On m'a dit c'est la vie",
+null
+],
+[
+"Sous la lune",
+null
+],
+[
+"Pour un violet",
+null
+],
+[
+"Ragnar 2",
+null
+]
+]
+},
+{
+"nom": "PNL",
+"mb": [
+{
+"id": "da04991d-8e8a-43be-9892-1e6342a77410",
+"n": "PNL",
+"s": 100,
+"p": "FR",
+"z": "France",
+"d": "French rap duo",
+"t": [
+[
+"rap",
+1
+],
+[
+"hip hop",
+0
+],
+[
+"gangsta rap",
+0
+]
+],
+"m": 1
+}
+],
+"dz": [
+[
+"Rap/Hip Hop",
+11
+]
+],
+"titres": [
+[
+"J'suis QLF",
+"FR0U91601135"
+],
+[
+"Jusqu'au dernier gramme",
+"FR0U91601099"
+],
+[
+"Menace",
+null
+],
+[
+"Hasta la vista",
+null
+],
+[
+"J’comprends pas",
+null
+],
+[
+"La misère est si belle",
+null
+],
+[
+"Chang",
+null
+],
+[
+"Deux frères",
+null
+],
+[
+"Au DD",
+null
+],
+[
+"A l'ammoniaque",
+null
+],
+[
+"Shenmue",
+null
+],
+[
+"Bené",
+null
+],
+[
+"Le monde ou rien",
+null
+],
+[
+"Kuta ubud",
+null
+],
+[
+"MOWGLI II",
+null
+],
+[
+"DA",
+null
+],
+[
+"Bang",
+null
+],
+[
+"Ryuk",
+null
+],
+[
+"Onizuka",
+null
+],
+[
+"Autre monde",
+null
+],
+[
+"Oh lala",
+null
+],
+[
+"Le M",
+null
+],
+[
+"Uranus",
+null
+],
+[
+"Mexico",
+null
+],
+[
+"Luz de Luna",
+null
+],
+[
+"Déconnecté",
+null
+],
+[
+"Abonné",
+null
+],
+[
+"Zoulou tchaing",
+null
+],
+[
+"Sur Paname",
+null
+],
+[
+"J'suis PNL",
+null
+]
+]
+},
+{
+"nom": "Damso",
+"mb": [
+{
+"id": "71ff695e-896a-4043-aea4-93eadde08d09",
+"n": "Damso",
+"s": 100,
+"p": "BE",
+"z": "Belgium",
+"d": "Belgian-Congolese rapper",
+"t": [
+[
+"rap",
+3
+],
+[
+"hip hop",
+2
+],
+[
+"pop rap",
+2
+],
+[
+"trap",
+2
+],
+[
+"rap fr",
+1
+],
+[
+"french rap",
+1
+]
+],
+"m": 1
+}
+],
+"dz": [
+[
+"Rap/Hip Hop",
+45
+],
+[
+"Pop",
+4
+],
+[
+"R&B",
+1
+]
+],
+"titres": [
+[
+"Ε. Signaler",
+"FRUM71700377"
+],
+[
+"Beautiful",
+"FRUM71601141"
+],
+[
+"Θ. Macarena",
+null
+],
+[
+"Feu de bois",
+null
+],
+[
+"BruxellesVie",
+null
+],
+[
+"N. J Respect R",
+null
+],
+[
+"Δ. Dieu ne ment jamais",
+null
+],
+[
+"Pa Pa Paw",
+null
+],
+[
+"Graine de sablier",
+null
+],
+[
+"Ζ. Kietu",
+null
+],
+[
+"Alpha",
+null
+],
+[
+"Γ. Mosaïque solitaire",
+null
+],
+[
+"Impardonnable",
+null
+],
+[
+"Silence",
+null
+],
+[
+"Ipséité (Bonus Track)",
+null
+],
+[
+"Démons",
+null
+],
+[
+"Pyramide",
+null
+],
+[
+"Triple V",
+null
+],
+[
+"Autotune",
+null
+],
+[
+"D'JA ROULÉ",
+null
+],
+[
+"Périscope",
+null
+],
+[
+"Α. Nwaar Is The New Black",
+null
+],
+[
+"Débrouillard",
+null
+],
+[
+"Σ. MOROSE",
+null
+],
+[
+"Love is blind",
+null
+],
+[
+"Λ. Lové",
+null
+],
+[
+"DEUX TOILES DE MER",
+null
+],
+[
+"Monde",
+null
+],
+[
+"TU ME RENDS BÊTE",
+null
+],
+[
+"Quoi de neuf bébé",
+null
+]
+]
+},
+{
+"nom": "Nekfeu",
+"mb": [
+{
+"id": "d721866d-5640-44ee-87f7-23dd062abd8a",
+"n": "Nekfeu",
+"s": 100,
+"p": "FR",
+"z": "France",
+"d": "French rapper, $-Crew, 1995, L'Entourage",
+"t": [
+[
+"hip hop",
+3
+],
+[
+"rap",
+0
+],
+[
+"rap français",
+0
+],
+[
+"rap fr",
+0
+],
+[
+"nekfeu",
+0
+]
+],
+"m": 1
+}
+],
+"dz": [
+[
+"Rap/Hip Hop",
+21
+]
+],
+"titres": [
+[
+"Egérie",
+"FR9W11503995"
+],
+[
+"Dans l'univers",
+"FR9W11908564"
+],
+[
+"Elle pleut",
+null
+],
+[
+"Galatée",
+null
+],
+[
+"A la base",
+null
+],
+[
+"De mes cendres",
+null
+],
+[
+"Energie sombre",
+null
+],
+[
+"On verra",
+null
+],
+[
+"Princesse",
+null
+],
+[
+"Dernier soupir",
+null
+],
+[
+"Humanoïde",
+null
+],
+[
+"Tricheur",
+null
+],
+[
+"Les princes",
+null
+],
+[
+"Solidarité",
+null
+],
+[
+"Risibles amours",
+null
+],
+[
+"Saturne",
+null
+],
+[
+"Plume",
+null
+],
+[
+"Jusqu'au bout (Creed)",
+null
+],
+[
+"Reuf (Version Five)",
+null
+],
+[
+"Ciel noir",
+null
+],
+[
+"Les étoiles vagabondes",
+null
+],
+[
+"Le bruit qui court",
+null
+],
+[
+"Oui et non",
+null
+],
+[
+"Premier pas",
+null
+],
+[
+"Martin Eden",
+null
+],
+[
+"Shaggy",
+null
+],
+[
+"Ma dope",
+null
+],
+[
+"Avant tu riais",
+null
+],
+[
+"Mauvaise graine",
+null
+],
+[
+"Ecrire",
+null
+]
+]
+},
+{
+"nom": "SCH",
+"mb": [
+{
+"id": "070a4a70-705b-41ba-a30a-cac559c781f8",
+"n": "SCH",
+"s": 100,
+"p": "FR",
+"z": "France",
+"d": "French rapper Julien Schwarzer",
+"t": [
+[
+"gangsta rap",
+3
+],
+[
+"trap",
+3
+],
+[
+"french hip hop",
+3
+],
+[
+"hip hop",
+2
+],
+[
+"pop rap",
+2
+]
+],
+"m": 1
+}
+],
+"dz": [
+[
+"Rap/Hip Hop",
+58
+]
+],
+"titres": [
+[
+"Bande organisée",
+"FRX282066018"
+],
+[
+"6.35",
+"FRX452678281"
+],
+[
+"A7",
+null
+],
+[
+"Rêves de gosse",
+null
+],
+[
+"Professionnels",
+null
+],
+[
+"Un monde à l'autre",
+null
+],
+[
+"LIF",
+null
+],
+[
+"Précipices",
+null
+],
+[
+"Mayday (feat. Ninho)",
+null
+],
+[
+"Skydweller",
+null
+],
+[
+"Dans la tête",
+null
+],
+[
+"Je la connais",
+null
+],
+[
+"La nuit",
+null
+],
+[
+"MAC 11",
+null
+],
+[
+"Tant pis",
+null
+],
+[
+"Bénéfice",
+null
+],
+[
+"6.45i",
+null
+],
+[
+"Deux mille",
+null
+],
+[
+"Train Mistral",
+null
+],
+[
+"Baden Baden (feat. Maître Gims)",
+null
+],
+[
+"Lumière blanche (Ad Finem)",
+null
+],
+[
+"02:00",
+null
+],
+[
+"L'étoile sur le maillot",
+null
+],
+[
+"Pas la paix",
+null
+],
+[
+"FADE UP",
+null
+],
+[
+"J'reviens de loin",
+null
+],
+[
+"Otto",
+null
+],
+[
+"Interlude",
+null
+],
+[
+"Haut standing",
+null
+],
+[
+"Autobahn",
+null
+]
+]
+},
+{
+"nom": "Gazo",
+"mb": [
+{
+"id": "dae7d996-38fe-4578-bf75-1e2510f522bb",
+"n": "Gazo",
+"s": 100,
+"p": "FR",
+"z": "France",
+"d": "French rapper",
+"t": [
+[
+"hip hop",
+1
+],
+[
+"pop rap",
+1
+],
+[
+"drill",
+1
+],
+[
+"french rap",
+1
+],
+[
+"trap",
+1
+],
+[
+"french hip hop",
+0
+]
+],
+"m": 1
+}
+],
+"dz": [
+[
+"Rap/Hip Hop",
+92
+],
+[
+"Musique africaine",
+1
+],
+[
+"Pop",
+1
+],
+[
+"R&B",
+1
+]
+],
+"titres": [
+[
+"SELECT",
+"FR9W12649836"
+],
+[
+"HAINE&SEX",
+"FR9W12101935"
+],
+[
+"ATL",
+null
+],
+[
+"NO LOVE",
+null
+],
+[
+"MAUVAIS 2X (feat. Ninho)",
+null
+],
+[
+"La donneuse",
+null
+],
+[
+"FLEURS (feat. Tiakola)",
+null
+],
+[
+"MAMI WATA",
+null
+],
+[
+"RAPPEL",
+null
+],
+[
+"Flashback",
+null
+],
+[
+"Saiyan",
+null
+],
+[
+"KASSAV (feat. Tiakola)",
+null
+],
+[
+"Love & Lové",
+null
+],
+[
+"DIE",
+null
+],
+[
+"NANANI NANANA",
+null
+],
+[
+"KAT (feat. La Rvfleuze)",
+null
+],
+[
+"Ça mène à rien",
+null
+],
+[
+"24/34",
+null
+],
+[
+"LDC",
+null
+],
+[
+"Casanova",
+null
+],
+[
+"Mode AV (feat. Niska & Gazo)",
+null
+],
+[
+"1ère Sommation",
+null
+],
+[
+"Filtré",
+null
+],
+[
+"Dans le noir",
+null
+],
+[
+"Plus pareil (feat. Gazo)",
+null
+],
+[
+"Avion de chasse",
+null
+],
+[
+"STRIP",
+null
+],
+[
+"CARTIER",
+null
+],
+[
+"Ce soir (feat. Gazo)",
+null
+],
+[
+"NOTRE DAME (feat. Angèle)",
+null
+]
+]
+},
+{
+"nom": "Tiakola",
+"mb": [
+{
+"id": "2bd0c272-dd22-4395-8381-18fa2fa59f1e",
+"n": "Tiakola",
+"s": 100,
+"p": "FR",
+"z": "France",
+"d": "French rapper, 4Keus",
+"t": [
+[
+"pop rap",
+1
+],
+[
+"rapper",
+1
+],
+[
+"french rapper",
+1
+]
+],
+"m": 1
+}
+],
+"dz": [
+[
+"Rap/Hip Hop",
+86
+],
+[
+"Musique africaine",
+1
+],
+[
+"R&B",
+1
+]
+],
+"titres": [
+[
+"Jet Lag",
+"FR9W12630649"
+],
+[
+"Mélo Décalé",
+"FR9W12700093"
+],
+[
+"LES DIAMANTS DE BOKASSA",
+null
+],
+[
+"Caméléon",
+null
+],
+[
+"La Nocturne",
+null
+],
+[
+"Mode de vie",
+null
+],
+[
+"BADMAN GANGSTA",
+null
+],
+[
+"Cœur De Pirate",
+null
+],
+[
+"Vrai OG",
+null
+],
+[
+"Meridian",
+null
+],
+[
+"FLEURS (feat. Tiakola)",
+null
+],
+[
+"Sans toi",
+null
+],
+[
+"Best",
+null
+],
+[
+"MAMI WATA",
+null
+],
+[
+"Les misérables",
+null
+],
+[
+"Juda",
+null
+],
+[
+"Bottega",
+null
+],
+[
+"La vie d’un Homme",
+null
+],
+[
+"KASSAV (feat. Tiakola)",
+null
+],
+[
+"Roro (feat. SDM)",
+null
+],
+[
+"Cléopâtre",
+null
+],
+[
+"El Classico",
+null
+],
+[
+"Gasolina (feat. Rsko)",
+null
+],
+[
+"Love Story",
+null
+],
+[
+"MANON B",
+null
+],
+[
+"Tout seul",
+null
+],
+[
+"Meuda",
+null
+],
+[
+"Savage",
+null
+],
+[
+"Journée",
+null
+],
+[
+"La clé",
+null
+]
+]
+},
+{
+"nom": "Werenoi",
+"mb": [
+{
+"id": "6fcc034a-f0a7-4084-a205-b6622ff9cfd0",
+"n": "WeRenoi",
+"s": 100,
+"p": "FR",
+"z": "France",
+"d": "French rapper",
+"t": [
+[
+"hip hop",
+2
+],
+[
+"french hip hop",
+1
+]
+],
+"m": 1
+}
+],
+"dz": [
+[
+"Rap/Hip Hop",
+51
+]
+],
+"titres": [
+[
+"Pétunias",
+"DGA0H2434225"
+],
+[
+"Tu connais",
+"DGA082382912"
+],
+[
+"Ciao",
+null
+],
+[
+"Mélanine",
+null
+],
+[
+"CR",
+null
+],
+[
+"Chemin d'or",
+null
+],
+[
+"Saison",
+null
+],
+[
+"Jamal",
+null
+],
+[
+"Laboratoire",
+null
+],
+[
+"Jalouse",
+null
+],
+[
+"Piano",
+null
+],
+[
+"3 singes",
+null
+],
+[
+"Mauvaise",
+null
+],
+[
+"Pyramide",
+null
+],
+[
+"Animal",
+null
+],
+[
+"Faf",
+null
+],
+[
+"Solitaire",
+null
+],
+[
+"CORDILLÈRE",
+null
+],
+[
+"PHOTO",
+null
+],
+[
+"Dans un verre",
+null
+],
+[
+"Tout seul",
+null
+],
+[
+"Maudit",
+null
+],
+[
+"Triple V",
+null
+],
+[
+"Poney",
+null
+],
+[
+"Balmain",
+null
+],
+[
+"C63",
+null
+],
+[
+"Escorte",
+null
+],
+[
+"6 étoiles",
+null
+],
+[
+"La vie de star",
+null
+],
+[
+"Senor de los Gallos",
+null
+]
+]
+},
+{
+"nom": "Orelsan",
+"mb": [
+{
+"id": "6cad3ce5-6380-4594-a8da-ae7d273b683d",
+"n": "Orelsan",
+"s": 100,
+"p": "FR",
+"z": "France",
+"d": "French rapper",
+"t": [
+[
+"french",
+4
+],
+[
+"hip hop",
+4
+],
+[
+"france",
+2
+],
+[
+"hardcore hip hop",
+2
+],
+[
+"trance",
+1
+],
+[
+"pop",
+1
+],
+[
+"dubstep",
+1
+],
+[
+"dance",
+1
+],
+[
+"house",
+1
+],
+[
+"francophone",
+1
+],
+[
+"français",
+1
+],
+[
+"electronica",
+1
+],
+[
+"pop rap",
+1
+],
+[
+"indie dance",
+1
+],
+[
+"edm",
+1
+]
+],
+"m": 1
+}
+],
+"dz": [
+[
+"Rap/Hip Hop",
+16
+],
+[
+"Electro",
+1
+]
+],
+"titres": [
+[
+"Dernier verre",
+"FR6F32102460"
+],
+[
+"CP_009_ Évidemment",
+"FR6F32202300"
+],
+[
+"Basique",
+null
+],
+[
+"Soleil levant",
+null
+],
+[
+"Ça fait mal (feat. L2B)",
+null
+],
+[
+"Encore une fois",
+null
+],
+[
+"La Quête",
+null
+],
+[
+"Ailleurs",
+null
+],
+[
+"Rêves bizarres (feat. Damso)",
+null
+],
+[
+"La terre est ronde",
+null
+],
+[
+"San",
+null
+],
+[
+"La pluie (feat. Stromae)",
+null
+],
+[
+"L'odeur de l'essence",
+null
+],
+[
+"Paradis",
+null
+],
+[
+"Oulalalala (feat. FIFTY FIFTY)",
+null
+],
+[
+"Notes pour trop tard (feat. Ibeyi)",
+null
+],
+[
+"XXX",
+null
+],
+[
+"Millions",
+null
+],
+[
+"Boss (Remix)",
+null
+],
+[
+"Tout va bien",
+null
+],
+[
+"Courez Courez",
+null
+],
+[
+"Dans ma ville, on traîne",
+null
+],
+[
+"Deux et demi",
+null
+],
+[
+"Défaite de famille",
+null
+],
+[
+"N'importe comment",
+null
+],
+[
+"Casseurs Flowters Infinity",
+null
+],
+[
+"Boss",
+null
+],
+[
+"Civilisation",
+null
+],
+[
+"La fête est finie",
+null
+],
+[
+"Jimmy Punchline",
+null
+]
+]
+},
+{
+"nom": "Lomepal",
+"mb": [
+{
+"id": "5386511f-b7bd-4058-9b5e-2c5dc426e1c9",
+"n": "Lomepal",
+"s": 100,
+"p": "FR",
+"z": "France",
+"d": "French rapper",
+"t": [
+[
+"hip hop",
+2
+],
+[
+"pop rap",
+2
+]
+],
+"m": 1
+}
+],
+"dz": [
+[
+"Rap/Hip Hop",
+18
+]
+],
+"titres": [
+[
+"Mon Clan",
+"TCACS1657328"
+],
+[
+"L'horloge",
+"TCACS1657327"
+],
+[
+"Le Singe Fume Sa Cigarette (feat. Nekfeu, Alpha Wann, Jeanjass, Walter, Kéroué, Seven, Ysha & Senamo)",
+null
+],
+[
+"Sex, Drug & Rock'n'roll",
+null
+],
+[
+"Au Jour Le Jour",
+null
+],
+[
+"CLM Cypher",
+null
+],
+[
+"Ciel (with Lomepal, Shobee)",
+null
+],
+[
+"Fumer Tue (Intro)",
+null
+],
+[
+"Ma Réussite",
+null
+],
+[
+"Sur Mes Pas",
+null
+],
+[
+"La Vague",
+null
+],
+[
+"Daymolition (Freestyle)",
+null
+],
+[
+"Les Loups (Interlude)",
+null
+]
+]
+},
+{
+"nom": "Hamza",
+"mb": [
+{
+"id": "6a2244c9-3122-454e-b83d-b23e2968884e",
+"n": "Hamza",
+"s": 100,
+"p": "BE",
+"z": "Belgium",
+"d": "Belgian rapper",
+"t": [
+[
+"trap",
+2
+],
+[
+"french hip hop",
+2
+],
+[
+"rap",
+1
+],
+[
+"hip hop",
+1
+],
+[
+"french rap",
+1
+],
+[
+"pop rap",
+0
+],
+[
+"alternative r&b",
+0
+],
+[
+"trap soul",
+0
+]
+],
+"m": 1
+}
+],
+"dz": [
+[
+"Rap/Hip Hop",
+59
+],
+[
+"Dance",
+1
+],
+[
+"R&B",
+1
+],
+[
+"Pop",
+1
+]
+],
+"titres": [
+[
+"Henny Me Noie",
+"BE6GM1900114"
+],
+[
+"CRYPTO",
+"FR9Z12600965"
+],
+[
+"Pilote (feat. Hamza)",
+null
+],
+[
+"KYKY2BONDY",
+null
+],
+[
+"Life",
+null
+],
+[
+"Maudit",
+null
+],
+[
+"God Bless (feat. Damso)",
+null
+],
+[
+"Je m'évade",
+null
+],
+[
+"MISS LILY'S",
+null
+],
+[
+"YESTERDAY",
+null
+],
+[
+"Atasanté Part.2",
+null
+],
+[
+"Madonna (feat. A.CHAL)",
+null
+],
+[
+"OSCAR DE LA HOYA",
+null
+],
+[
+"TOKA",
+null
+],
+[
+"Murder",
+null
+],
+[
+"1h55",
+null
+],
+[
+"1994",
+null
+],
+[
+"DELLALI (feat. Hamza)",
+null
+],
+[
+"FADE UP",
+null
+],
+[
+"Atasanté (feat. Hamza)",
+null
+],
+[
+"ENCORE UNE NUIT",
+null
+],
+[
+"Minuit 13 (feat. Christine and the Queens & Oxmo Puccino)",
+null
+],
+[
+"DRAGONS",
+null
+],
+[
+"Au Bout De La Nuit",
+null
+],
+[
+"Codéine 19",
+null
+],
+[
+"BLICK",
+null
+],
+[
+"Nocif",
+null
+],
+[
+"Fendi love",
+null
+],
+[
+"SMOKIN & DRINKIN",
+null
+],
+[
+"Junkie",
+null
+]
+]
+},
+{
+"nom": "Booba",
+"mb": [
+{
+"id": "785c0e9c-89f6-4bf4-8296-443a46632d62",
+"n": "Booba",
+"s": 100,
+"p": "FR",
+"z": "France",
+"d": "French rapper",
+"t": [
+[
+"hip hop",
+4
+],
+[
+"gangsta rap",
+4
+],
+[
+"rap",
+3
+],
+[
+"rap fr",
+3
+],
+[
+"french hip hop",
+3
+],
+[
+"pop rap",
+1
+]
+],
+"m": 1
+}
+],
+"dz": [
+[
+"Rap/Hip Hop",
+81
+],
+[
+"Electro",
+18
+]
+],
+"titres": [
+[
+"Ultra",
+"FR8R62100012"
+],
+[
+"Kalash",
+"FR8R61200017"
+],
+[
+"GDG",
+null
+],
+[
+"Scarface",
+null
+],
+[
+"Kendall",
+null
+],
+[
+"Dolce Camara",
+null
+],
+[
+"Saga",
+null
+],
+[
+"TOUT IRA BIEN",
+null
+],
+[
+"Ridin'",
+null
+],
+[
+"Au bout des rêves",
+null
+],
+[
+"OKLM",
+null
+],
+[
+"NO PRIME",
+null
+],
+[
+"DKR",
+null
+],
+[
+"92i veyron",
+null
+],
+[
+"GLAIVE",
+null
+],
+[
+"Petite fille",
+null
+],
+[
+"JAUNÉ",
+null
+],
+[
+"Tombé pour elle",
+null
+],
+[
+"Paname",
+null
+],
+[
+"113",
+null
+],
+[
+"Friday",
+null
+],
+[
+"RTC",
+null
+],
+[
+"Rebel",
+null
+],
+[
+"Killer",
+null
+],
+[
+"Mona Lisa",
+null
+],
+[
+"Pourvu Qu'Elles M'Aiment",
+null
+],
+[
+"Validée",
+null
+],
+[
+"La Mort Leur Va Si Bien",
+null
+],
+[
+"92i",
+null
+],
+[
+"Seychelles",
+null
+]
+]
+},
+{
+"nom": "Niska",
+"mb": [
+{
+"id": "e369e789-6f07-4ce8-a70f-e136bc57bf3b",
+"n": "Niska",
+"s": 100,
+"p": "FR",
+"z": "France",
+"d": "French rapper",
+"t": [
+[
+"rap",
+1
+],
+[
+"french",
+1
+],
+[
+"hip hop",
+1
+],
+[
+"trap",
+1
+]
+],
+"m": 1
+}
+],
+"dz": [
+[
+"Rap/Hip Hop",
+66
+],
+[
+"Musique africaine",
+2
+],
+[
+"R&B",
+1
+]
+],
+"titres": [
+[
+"OG",
+"FR9IX2502640"
+],
+[
+"Coco",
+"FR9W12436134"
+],
+[
+"Allo Doudou",
+null
+],
+[
+"Pow Pow / Allo Doudou",
+null
+],
+[
+"Chasse à l'homme",
+null
+],
+[
+"Réseaux",
+null
+],
+[
+"Collabo",
+null
+],
+[
+"Matuidi Charo (PSG)",
+null
+],
+[
+"Essonnes G",
+null
+],
+[
+"Adriano",
+null
+],
+[
+"Journée",
+null
+],
+[
+"H&M",
+null
+],
+[
+"Macronie",
+null
+],
+[
+"Canon",
+null
+],
+[
+"Mode AV (feat. Niska & Gazo)",
+null
+],
+[
+"Blue Magic",
+null
+],
+[
+"+91 (feat. Niska)",
+null
+],
+[
+"Méchant",
+null
+],
+[
+"Caïman",
+null
+],
+[
+"Tuba Life",
+null
+],
+[
+"Salé",
+null
+],
+[
+"Siliconé",
+null
+],
+[
+"Jungle",
+null
+],
+[
+"911",
+null
+],
+[
+"Boucherie",
+null
+],
+[
+"Médicament",
+null
+],
+[
+"Bâtiment",
+null
+],
+[
+"Mustapha Jefferson",
+null
+],
+[
+"Italia",
+null
+],
+[
+"G.A.N.G",
+null
+]
+]
+},
+{
+"nom": "Naps",
+"mb": [
+{
+"id": "ce155ad5-afc8-4398-bf38-c99f02cd0814",
+"n": "Naps",
+"s": 78,
+"p": "FR",
+"z": "France",
+"d": "French rapper",
+"t": [
+[
+"hip hop",
+2
+],
+[
+"trap",
+2
+],
+[
+"pop rap",
+1
+]
+],
+"m": 1
+}
+],
+"dz": [
+[
+"Rap/Hip Hop",
+99
+],
+[
+"Pop",
+1
+]
+],
+"titres": [
+[
+"Bande organisée",
+"FRX282066018"
+],
+[
+"Blue",
+"FRZ042300545"
+],
+[
+"Doudou",
+null
+],
+[
+"Monte Carlo",
+null
+],
+[
+"Papier rose",
+null
+],
+[
+"En bas d'chez moi (feat. Naps)",
+null
+],
+[
+"Dans la Cristaline",
+null
+],
+[
+"Sel3a",
+null
+],
+[
+"Air Bel Gang",
+null
+],
+[
+"Vida Loca",
+null
+],
+[
+"Le classico organisé",
+null
+],
+[
+"La grinta",
+null
+],
+[
+"13 balles",
+null
+],
+[
+"Tu m'as fait",
+null
+],
+[
+"En boucle",
+null
+],
+[
+"Vamos",
+null
+],
+[
+"Les galactiques",
+null
+],
+[
+"Cœur de pirate",
+null
+],
+[
+"Guytoune",
+null
+],
+[
+"Antibiotique",
+null
+],
+[
+"Tout va bien (DJ Jess & Doo Caliente Remix)",
+null
+],
+[
+"Ça suffit pas",
+null
+],
+[
+"Vida Loca",
+null
+],
+[
+"On a l'habitude (Ok Many)",
+null
+],
+[
+"Pas bella",
+null
+],
+[
+"War Zone",
+null
+],
+[
+"On fait le Halla",
+null
+],
+[
+"Chiwawa",
+null
+],
+[
+"We c'est bon",
+null
+],
+[
+"Hymne à la racaille 2.0",
+null
+]
+]
+},
+{
+"nom": "Vald",
+"mb": [
+{
+"id": "062ab94e-b7a5-47a9-b3f4-cc1750c3f859",
+"n": "Vald",
+"s": 100,
+"p": "FR",
+"z": "France",
+"d": "French rapper",
+"t": [
+[
+"hip hop",
+3
+],
+[
+"experimental hip hop",
+1
+],
+[
+"frapcore",
+1
+],
+[
+"comedy hip hop",
+1
+]
+],
+"m": 1
+}
+],
+"dz": [
+[
+"Rap/Hip Hop",
+29
+],
+[
+"Electro",
+4
+]
+],
+"titres": [
+[
+"Désaccordé",
+"FRPET1700120"
+],
+[
+"Réflexions basses",
+"FRPET1700140"
+],
+[
+"PROZACZOPIXAN RELOADED",
+null
+],
+[
+"REGULATION RELOADED",
+null
+],
+[
+"PTSD",
+null
+],
+[
+"Peon (feat. Orelsan)",
+null
+],
+[
+"Rechute",
+null
+],
+[
+"Journal perso II",
+null
+],
+[
+"Rappel",
+null
+],
+[
+"Seum",
+null
+],
+[
+"Retomber amoureux",
+null
+],
+[
+"Selfie",
+null
+],
+[
+"Anunnaki",
+null
+],
+[
+"Trophée",
+null
+],
+[
+"Plus Haut Reloaded",
+null
+],
+[
+"Abysses",
+null
+],
+[
+"Iencli",
+null
+],
+[
+"INTERLUDE RELOADED",
+null
+],
+[
+"Laisse tomber",
+null
+],
+[
+"TAL / TAL",
+null
+],
+[
+"Dimension parallèle",
+null
+],
+[
+"Mamacita",
+null
+],
+[
+"PANDEMONIUM",
+null
+],
+[
+"Deviens génial",
+null
+],
+[
+"PROZACZOPIXAN",
+null
+],
+[
+"Changer d'air",
+null
+],
+[
+"FLPVCOF",
+null
+],
+[
+"ASB",
+null
+],
+[
+"RAP RIP",
+null
+],
+[
+"Elévation",
+null
+]
+]
+},
+{
+"nom": "Laylow",
+"mb": [
+{
+"id": "b04c952c-16c4-41ad-bd62-ace5047cdf6e",
+"n": "Laylow",
+"s": 93,
+"p": "FR",
+"z": "France",
+"d": "French rapper",
+"t": [
+[
+"hip hop",
+1
+],
+[
+"french rap",
+1
+]
+],
+"m": 1
+},
+{
+"id": "7015a83d-d8c8-4f55-ae4f-4d0665aa8770",
+"n": "Laylow",
+"s": 84,
+"p": "",
+"z": "",
+"d": "appears on Grief into Rage comp",
+"t": [],
+"m": 1
+},
+{
+"id": "3d0704bd-c47f-48ab-b15b-1503fa64e6b4",
+"n": "Lay-Lo",
+"s": 79,
+"p": "US",
+"z": "United States",
+"d": "",
+"t": [],
+"m": 1
+}
+],
+"dz": [
+[
+"Rap/Hip Hop",
+28
+]
+],
+"titres": [
+[
+"EGLISE & GRILLZ",
+"FRDN42600010"
+],
+[
+"LES AILES",
+"FRDN42600070"
+],
+[
+"SURF",
+null
+],
+[
+"4EVER",
+null
+],
+[
+"</3",
+null
+],
+[
+"MEGASTAR",
+null
+],
+[
+"INTENSE",
+null
+],
+[
+"LE COMMUN DES MORTELS",
+null
+],
+[
+"WATA",
+null
+],
+[
+"TORO",
+null
+],
+[
+"GEUSHTOWN",
+null
+],
+[
+"SIGN",
+null
+],
+[
+"MORE SURF",
+null
+],
+[
+"GWOAAH",
+null
+],
+[
+"4MYPEOPLE",
+null
+],
+[
+"BESTFRIEND",
+null
+],
+[
+"IVERSON",
+null
+],
+[
+"LE CHAMEAU,LE LION ET L'ENFANT",
+null
+],
+[
+"UNE HISTOIRE ÉTRANGE",
+null
+],
+[
+"10'",
+null
+],
+[
+"Brûle",
+null
+],
+[
+"WINDOW SHOPPER PART. 2 (feat. Hamza)",
+null
+],
+[
+"BURNING MAN",
+null
+],
+[
+"WINDOW SHOPPER PART. 1",
+null
+],
+[
+"DEHORS DANS LA NIGHT",
+null
+],
+[
+"UN RÊVE ÉTRANGE",
+null
+],
+[
+"Maladresse",
+null
+],
+[
+"SPECIAL (feat. Nekfeu & Fousheé)",
+null
+],
+[
+"Y2",
+null
+],
+[
+"Vent de l'est",
+null
+]
+]
+},
+{
+"nom": "Zola",
+"mb": [
+{
+"id": "3648e742-f0d1-4b8c-9e38-316a82f85fc0",
+"n": "Zola",
+"s": 87,
+"p": "FR",
+"z": "France",
+"d": "Évry French rapper Aurélien Zola N’Zuzi since 2016",
+"t": [
+[
+"hip hop",
+1
+]
+],
+"m": 1
+}
+],
+"dz": [
+[
+"Rap/Hip Hop",
+27
+]
+],
+"titres": [
+[
+"AMBER",
+"FR9W12243108"
+],
+[
+"Temps en temps",
+"FR9W12359160"
+],
+[
+"BRÛLURES INDIENNES",
+null
+],
+[
+"Papers (feat. Ninho)",
+null
+],
+[
+"TOUTE LA JOURNÉE (feat. Tiakola)",
+null
+],
+[
+"Amiri jeans",
+null
+],
+[
+"NETFLIX CHILL",
+null
+],
+[
+"ENVIE7VIE",
+null
+],
+[
+"Astroboy",
+null
+],
+[
+"Aller sans retour",
+null
+],
+[
+"Ouais ouais",
+null
+],
+[
+"Dans la nuit",
+null
+],
+[
+"Roulette russe",
+null
+],
+[
+"Parano",
+null
+],
+[
+"9 1 1 3 (feat. SCH)",
+null
+],
+[
+"C'est non",
+null
+],
+[
+"California Girl",
+null
+],
+[
+"COEUR DE ICE (feat. Damso & PRINC€)",
+null
+],
+[
+"CAUCHEMAR (FREESTYLE MIEUX REVENIR)",
+null
+],
+[
+"Dua L",
+null
+],
+[
+"Madame",
+null
+],
+[
+"Frères ennemis",
+null
+],
+[
+"NIKE AIR (feat. PRINC€) (FREESTYLE SKYROCK)",
+null
+],
+[
+"Money Train",
+null
+],
+[
+"Bad Bi",
+null
+],
+[
+"Le sauveur",
+null
+],
+[
+"Sanchez",
+null
+],
+[
+"TLMA",
+null
+],
+[
+"Mexicana",
+null
+],
+[
+"Un billet",
+null
+]
+]
+},
+{
+"nom": "Koba LaD",
+"mb": [
+{
+"id": "52315221-8b06-4fb1-bfd3-16057aa4f9e1",
+"n": "Koba LaD",
+"s": 100,
+"p": "FR",
+"z": "France",
+"d": "French rapper",
+"t": [
+[
+"trap",
+2
+]
+],
+"m": 1
+}
+],
+"dz": [
+[
+"Rap/Hip Hop",
+82
+],
+[
+"R&B",
+1
+],
+[
+"Pop",
+1
+]
+],
+"titres": [
+[
+"PROMENADE",
+"FR9Z12600969"
+],
+[
+"7 sur 7",
+"FRUM72001333"
+],
+[
+"Daddy chocolat",
+null
+],
+[
+"Temps en temps",
+null
+],
+[
+"Cramé",
+null
+],
+[
+"Velar",
+null
+],
+[
+"Coffre plein",
+null
+],
+[
+"Encore",
+null
+],
+[
+"Helsinki",
+null
+],
+[
+"Aventador",
+null
+],
+[
+"Train de vie",
+null
+],
+[
+"Ténébreux #1",
+null
+],
+[
+"Un peu d'amour",
+null
+],
+[
+"Amiri jeans",
+null
+],
+[
+"Reda (Partie 3)",
+null
+],
+[
+"Cellophané",
+null
+],
+[
+"RR 9.1",
+null
+],
+[
+"911",
+null
+],
+[
+"Marie",
+null
+],
+[
+"Aller sans retour",
+null
+],
+[
+"Koba du 7",
+null
+],
+[
+"Dans la nuit",
+null
+],
+[
+"Synthèse",
+null
+],
+[
+"Roulette russe",
+null
+],
+[
+"Parano",
+null
+],
+[
+"TCPLT",
+null
+],
+[
+"La C",
+null
+],
+[
+"C'est non",
+null
+],
+[
+"O.G",
+null
+],
+[
+"Quand j’étais petit",
+null
+]
+]
+},
+{
+"nom": "Maes",
+"mb": [
+{
+"id": "74def643-c770-470d-a0b5-21c0fa60069e",
+"n": "Maes",
+"s": 88,
+"p": "FR",
+"z": "France",
+"d": "French rapper",
+"t": [
+[
+"hip hop",
+1
+],
+[
+"gangsta rap",
+1
+],
+[
+"pop rap",
+1
+]
+],
+"m": 1
+}
+],
+"dz": [
+[
+"Rap/Hip Hop",
+54
+]
+],
+"titres": [
+[
+"Blanche",
+"FR9W11928285"
+],
+[
+"Fetty Wap",
+"FR9W12242622"
+],
+[
+"Liquide rouge",
+null
+],
+[
+"ARSENAL",
+null
+],
+[
+"Zipette",
+null
+],
+[
+"Boston George",
+null
+],
+[
+"Galactic",
+null
+],
+[
+"Distant",
+null
+],
+[
+"Velar",
+null
+],
+[
+"MAGIE",
+null
+],
+[
+"4MOTION",
+null
+],
+[
+"CORDILLÈRE",
+null
+],
+[
+"Bénéfice",
+null
+],
+[
+"Street",
+null
+],
+[
+"DANS LA VILLE",
+null
+],
+[
+"OFFSET",
+null
+],
+[
+"Madrina",
+null
+],
+[
+"A côté de moi",
+null
+],
+[
+"Selfie",
+null
+],
+[
+"INTERPOL",
+null
+],
+[
+"Omerta",
+null
+],
+[
+"SURVIE",
+null
+],
+[
+"Blue Magic",
+null
+],
+[
+"Etoile",
+null
+],
+[
+"SEVRAN B",
+null
+],
+[
+"Mardi gras",
+null
+],
+[
+"T'avais raison",
+null
+],
+[
+"MARIO",
+null
+],
+[
+"LA GOMME",
+null
+],
+[
+"NOUVEAU OPPS",
+null
+]
+]
+},
+{
+"nom": "Dinos",
+"mb": [
+{
+"id": "ee782f62-1bdb-4a0b-8fc4-3bf2a8c1f979",
+"n": "Dinos",
+"s": 100,
+"p": "FR",
+"z": "France",
+"d": "French rapper, Dinos Punchlinovic",
+"t": [
+[
+"hip hop",
+1
+],
+[
+"boom bap",
+1
+]
+],
+"m": 1
+}
+],
+"dz": [
+[
+"Rap/Hip Hop",
+69
+],
+[
+"Pop",
+2
+],
+[
+"R&B",
+1
+]
+],
+"titres": [
+[
+"La Pluie",
+"FRD8V2500010"
+],
+[
+"PERFORMANTE",
+"FR9EI2500280"
+],
+[
+"MISS LILY'S",
+null
+],
+[
+"Helsinki",
+null
+],
+[
+"LOV",
+null
+],
+[
+"10 minutes",
+null
+],
+[
+"Tise & Ken",
+null
+],
+[
+"Rouge Drama",
+null
+],
+[
+"Ciel pleure",
+null
+],
+[
+"Placebo",
+null
+],
+[
+"GAÙCHO",
+null
+],
+[
+"Athéna (feat. Dinos)",
+null
+],
+[
+"93 mesures",
+null
+],
+[
+"GIRLS DON'T CRY",
+null
+],
+[
+"Prends mes lovés",
+null
+],
+[
+"LA JANAZA D'UN FRÈRE",
+null
+],
+[
+"Du mal à te dire",
+null
+],
+[
+"Par Amour",
+null
+],
+[
+"Moins un",
+null
+],
+[
+"DMX",
+null
+],
+[
+"Mojave Ghost",
+null
+],
+[
+"Memento Interlude",
+null
+],
+[
+"Chrome Hearts",
+null
+],
+[
+"TONY SOPRANO",
+null
+],
+[
+"Enfant du siècle",
+null
+],
+[
+"Tu vis, t'apprends",
+null
+],
+[
+"3 Lions",
+null
+],
+[
+"INSECURE",
+null
+],
+[
+"XNXX",
+null
+],
+[
+"Serpentaire",
+null
+]
+]
+},
+{
+"nom": "Josman",
+"mb": [
+{
+"id": "d6f204c1-ea79-4ad0-bac3-862faad14130",
+"n": "Josman",
+"s": 100,
+"p": "FR",
+"z": "France",
+"d": "French rapper & producer",
+"t": [
+[
+"rap",
+1
+],
+[
+"hip hop",
+1
+],
+[
+"cloud rap",
+1
+]
+],
+"m": 1
+}
+],
+"dz": [
+[
+"Rap/Hip Hop",
+51
+],
+[
+"R&B",
+1
+],
+[
+"Pop",
+1
+],
+[
+"Alternative",
+1
+]
+],
+"titres": [
+[
+"TENDU",
+"FRDCV2501960"
+],
+[
+"BBL",
+"FRDCV2401390"
+],
+[
+"Joddy Boy (feat. Josman)",
+null
+],
+[
+"Loto",
+null
+],
+[
+"Intro",
+null
+],
+[
+"XS",
+null
+],
+[
+"Les Flammes",
+null
+],
+[
+"SPOTLIGHTS",
+null
+],
+[
+"Armistice",
+null
+],
+[
+"Brûle",
+null
+],
+[
+"Alouette",
+null
+],
+[
+"Dans le vide",
+null
+],
+[
+"TOUS MES DIAMANTS",
+null
+],
+[
+"FVCKED UP V",
+null
+],
+[
+"Peace, Haine, Love",
+null
+],
+[
+"Fucked Up 3",
+null
+],
+[
+"Ailleurs",
+null
+],
+[
+"J'aime Bien!",
+null
+],
+[
+"Señorita",
+null
+],
+[
+"My love (feat. Tayc)",
+null
+],
+[
+"Room",
+null
+],
+[
+"L'Œil de la Joconde",
+null
+],
+[
+"ADN",
+null
+],
+[
+"Le Crapaud",
+null
+],
+[
+"Dans Le Ciel",
+null
+],
+[
+"Cohiba",
+null
+],
+[
+"À feu doux...",
+null
+],
+[
+"PATIENCE",
+null
+],
+[
+"MOONROCK",
+null
+],
+[
+"SEC",
+null
+]
+]
+},
+{
+"nom": "Alpha Wann",
+"mb": [
+{
+"id": "7bfb81ef-e6aa-4716-a9a5-fa5f1b419680",
+"n": "Alpha Wann",
+"s": 100,
+"p": "FR",
+"z": "France",
+"d": "French rapper",
+"t": [
+[
+"hip hop",
+2
+],
+[
+"rap",
+1
+],
+[
+"french rap",
+1
+],
+[
+"conscious hip hop",
+1
+],
+[
+"east coast hip hop",
+1
+]
+],
+"m": 1
+}
+],
+"dz": [
+[
+"Rap/Hip Hop",
+35
+]
+],
+"titres": [
+[
+"SPLINTER CELL",
+"FRIDO2616768"
+],
+[
+"PLAN B",
+"FRIDO2616755"
+],
+[
+"STUPÉFIANT ET NOIR",
+null
+],
+[
+"UNE MAIN LAVE L'AUTRE",
+null
+],
+[
+"Rotation (feat. Alpha Wann)",
+null
+],
+[
+"CONTREX",
+null
+],
+[
+"Saint-Domingue",
+null
+],
+[
+"LE PIÈGE",
+null
+],
+[
+"Kim K",
+null
+],
+[
+"3095 pt2",
+null
+],
+[
+"philly flingo",
+null
+],
+[
+"CASCADE (Remix)",
+null
+],
+[
+"STARSKY & HUTCH",
+null
+],
+[
+"R5 et Murcielago",
+null
+],
+[
+"Bitcoin (BONUS TRACK)",
+null
+],
+[
+"la lune attire la mer",
+null
+],
+[
+"soldat tue soldat",
+null
+],
+[
+"LE TOUR",
+null
+],
+[
+"apdl",
+null
+],
+[
+"SOLO AU RESTAURANT PT.2",
+null
+],
+[
+"1500",
+null
+],
+[
+"LANGAGE CRYPTÉ",
+null
+],
+[
+"20.000 (feat. Alpha Wann)",
+null
+],
+[
+"FLAMME OLYMPIQUE",
+null
+],
+[
+"IMMUNITÉ DIPLOMATIQUE",
+null
+],
+[
+"ÇA VA ENSEMBLE",
+null
+],
+[
+"POUR CELLES",
+null
+],
+[
+"MACRO",
+null
+],
+[
+"Turban",
+null
+],
+[
+"PARACHUTE CHANEL",
+null
+]
+]
+},
+{
+"nom": "Freeze Corleone",
+"mb": [
+{
+"id": "c715bbba-fe0f-4cb1-be89-40aa8d2117f9",
+"n": "Freeze Corleone",
+"s": 100,
+"p": "FR",
+"z": "France",
+"d": "French rapper, 667/LDO",
+"t": [
+[
+"hip hop",
+2
+]
+],
+"m": 1
+}
+],
+"dz": [
+[
+"Rap/Hip Hop",
+69
+],
+[
+"Electro",
+2
+]
+],
+"titres": [
+[
+"Freeze Raël",
+"FR9W12021089"
+],
+[
+"SELECT",
+"FR9W12649836"
+],
+[
+"DÉGRADÉ",
+null
+],
+[
+"SADIO RIYAD",
+null
+],
+[
+"INTRO",
+null
+],
+[
+"Polémique (feat. Central Cee)",
+null
+],
+[
+"Shavkat",
+null
+],
+[
+"Voldemort",
+null
+],
+[
+"BILLETS",
+null
+],
+[
+"Serrure #667",
+null
+],
+[
+"DICTIONNAIRES",
+null
+],
+[
+"Apocalypse",
+null
+],
+[
+"LRH",
+null
+],
+[
+"Rap catéchisme",
+null
+],
+[
+"MW2",
+null
+],
+[
+"112",
+null
+],
+[
+"Desiigner - A COLORS SHOW",
+null
+],
+[
+"Isshin Ashina",
+null
+],
+[
+"FRAUDE",
+null
+],
+[
+"Donquixote Doflamingo",
+null
+],
+[
+"MOISSANITE",
+null
+],
+[
+"Tse Chi Lop",
+null
+],
+[
+"Scellé Part. 3",
+null
+],
+[
+"Balotelli (feat. Freeze Corleone)",
+null
+],
+[
+"Hors ligne",
+null
+],
+[
+"Moneygram, Part. 2 (feat. Freeze Corleone)",
+null
+],
+[
+"Intro",
+null
+],
+[
+"49.3 COUP DE CROSS",
+null
+],
+[
+"Bill Clinton",
+null
+],
+[
+"Ancelotti",
+null
+]
+]
+},
+{
+"nom": "Soolking",
+"mb": [
+{
+"id": "530a9937-4229-4d7e-8457-4853d7d5dd7a",
+"n": "Soolking",
+"s": 100,
+"p": "DZ",
+"z": "Algeria",
+"d": "Algerian rapper, MC Sool, Abderraouf Derradji",
+"t": [
+[
+"hip hop",
+3
+],
+[
+"rap",
+2
+],
+[
+"french",
+2
+],
+[
+"pop rap",
+1
+]
+],
+"m": 1
+}
+],
+"dz": [
+[
+"Rap/Hip Hop",
+80
+],
+[
+"Pop",
+7
+],
+[
+"Musique africaine",
+1
+]
+],
+"titres": [
+[
+"Tour du monde",
+"FRPZ92531040"
+],
+[
+"MAMACITA (feat. Soolking & TK)",
+"FR2MX2600790"
+],
+[
+"Jennifer",
+null
+],
+[
+"Casanova",
+null
+],
+[
+"Chica",
+null
+],
+[
+"Suavemente",
+null
+],
+[
+"Cantona",
+null
+],
+[
+"Meleğim",
+null
+],
+[
+"Casanova",
+null
+],
+[
+"Mi Amigo",
+null
+],
+[
+"CARRÉ OK",
+null
+],
+[
+"C'est Fort",
+null
+],
+[
+"Y Dor",
+null
+],
+[
+"Zemër",
+null
+],
+[
+"Ça fait des années",
+null
+],
+[
+"Fruit de la zone (Bonus Track)",
+null
+],
+[
+"Bisous",
+null
+],
+[
+"Katana",
+null
+],
+[
+"Dalida",
+null
+],
+[
+"Maria",
+null
+],
+[
+"Rockstar",
+null
+],
+[
+"Balader",
+null
+],
+[
+"Milano",
+null
+],
+[
+"Karim & Nono",
+null
+],
+[
+"Mi corazon",
+null
+],
+[
+"Rien n'a changé",
+null
+],
+[
+"Paquetà",
+null
+],
+[
+"APRÈS-VOUS MADAME",
+null
+],
+[
+"TOUT DOUX",
+null
+],
+[
+"Bebeto",
+null
+]
+]
+},
+{
+"nom": "Heuss L'enfoiré",
+"mb": [
+{
+"id": "8422168a-9c9d-4352-b02a-39b6e736920b",
+"n": "Heuss L’enfoiré",
+"s": 100,
+"p": "FR",
+"z": "France",
+"d": "French rapper",
+"t": [
+[
+"hip hop",
+2
+]
+],
+"m": 1
+}
+],
+"dz": [
+[
+"Rap/Hip Hop",
+56
+]
+],
+"titres": [
+[
+"Mélanine",
+"FRPZ92417040"
+],
+[
+"Marsellus Wallace",
+"FRX202668762"
+],
+[
+"Bar-Mitzvah",
+null
+],
+[
+"Saiyan",
+null
+],
+[
+"Sophie Marceau",
+null
+],
+[
+"L'enfoiré",
+null
+],
+[
+"Maharaja",
+null
+],
+[
+"Tetik",
+null
+],
+[
+"Khapta",
+null
+],
+[
+"Choupetta",
+null
+],
+[
+"Moulaga",
+null
+],
+[
+"Aristocrate",
+null
+],
+[
+"La Marseillaise",
+null
+],
+[
+"600K",
+null
+],
+[
+"One More Time",
+null
+],
+[
+"MURDER #4",
+null
+],
+[
+"International",
+null
+],
+[
+"Chef d'orchestre",
+null
+],
+[
+"Chandon et Moët (feat. Heuss l'Enfoiré)",
+null
+],
+[
+"Cités de France",
+null
+],
+[
+"Benda",
+null
+],
+[
+"Hakan Sukur",
+null
+],
+[
+"L'enflure",
+null
+],
+[
+"Rien n'a changé",
+null
+],
+[
+"La Raclure",
+null
+],
+[
+"Bracelet",
+null
+],
+[
+"En esprit",
+null
+],
+[
+"Les méchants",
+null
+],
+[
+"OLA OLA OLA",
+null
+],
+[
+"ITW",
+null
+]
+]
+},
+{
+"nom": "Drake",
+"mb": [
+{
+"id": "9fff2f8a-21e6-47de-a2b8-7f449929d43f",
+"n": "Drake",
+"s": 100,
+"p": "CA",
+"z": "Canada",
+"d": "Canadian rapper",
+"t": [
+[
+"hip hop",
+22
+],
+[
+"r&b",
+11
+],
+[
+"pop rap",
+10
+],
+[
+"contemporary r&b",
+9
+],
+[
+"alternative r&b",
+7
+],
+[
+"pop",
+5
+],
+[
+"hip-hop",
+3
+],
+[
+"trap",
+3
+],
+[
+"top 100",
+2
+],
+[
+"hardcore hip hop",
+2
+],
+[
+"trap rap",
+2
+],
+[
+"top 5",
+2
+],
+[
+"rap",
+1
+],
+[
+"southern hip hop",
+1
+],
+[
+"latin",
+1
+]
+],
+"m": 1
+}
+],
+"dz": [
+[
+"Rap/Hip Hop",
+81
+],
+[
+"R&B",
+10
+],
+[
+"Dance",
+2
+],
+[
+"Reggae",
+2
+],
+[
+"Latino",
+1
+]
+],
+"titres": [
+[
+"Janice STFU",
+"USUG12604763"
+],
+[
+"National Treasures",
+"USUG12604768"
+],
+[
+"God's Plan",
+null
+],
+[
+"One Dance",
+null
+],
+[
+"Forever (Explicit Version)",
+null
+],
+[
+"Hotline Bling",
+null
+],
+[
+"Shabang",
+null
+],
+[
+"Ya Hit (feat. Drake, Travis Scott & Loe Shimmy)",
+null
+],
+[
+"She Will",
+null
+],
+[
+"Hold On, We're Going Home (Album Version)",
+null
+],
+[
+"Passionfruit",
+null
+],
+[
+"NOKIA",
+null
+],
+[
+"Ahí",
+null
+],
+[
+"Headlines (Explicit Version)",
+null
+],
+[
+"Nice For What",
+null
+],
+[
+"Solar Eclipse",
+null
+],
+[
+"act ii: date @ 8 (feat. Drake) [remix]",
+null
+],
+[
+"In My Feelings",
+null
+],
+[
+"Whisper My Name",
+null
+],
+[
+"Best I Ever Had",
+null
+],
+[
+"Jimmy Cooks",
+null
+],
+[
+"Cold Shoulder",
+null
+],
+[
+"Yes Indeed",
+null
+],
+[
+"Shut It Down",
+null
+],
+[
+"Marvins Room",
+null
+],
+[
+"Nonstop",
+null
+],
+[
+"Laugh Now Cry Later",
+null
+],
+[
+"B’s On The Table",
+null
+],
+[
+"Quebec",
+null
+],
+[
+"Teenage Fever",
+null
+]
+]
+},
+{
+"nom": "Travis Scott",
+"mb": [
+{
+"id": "e4a51f17-a57b-47b1-b37b-f552d0f8e9e6",
+"n": "Travis Scott",
+"s": 100,
+"p": "US",
+"z": "United States",
+"d": "US rapper",
+"t": [
+[
+"hip hop",
+7
+],
+[
+"trap",
+6
+],
+[
+"rap",
+2
+],
+[
+"southern hip hop",
+2
+],
+[
+"pop rap",
+1
+],
+[
+"english",
+1
+],
+[
+"experimental hip hop",
+1
+],
+[
+"relic inn",
+0
+],
+[
+"travis scott",
+-1
+]
+],
+"m": 1
+}
+],
+"dz": [
+[
+"Rap/Hip Hop",
+52
+],
+[
+"Dance",
+6
+],
+[
+"Pop",
+4
+],
+[
+"Alternative",
+3
+],
+[
+"Musique africaine",
+1
+]
+],
+"titres": [
+[
+"Burn This Shit Down",
+"USAT22608389"
+],
+[
+"Ya Hit (feat. Drake, Travis Scott & Loe Shimmy)",
+"USSM12605494"
+],
+[
+"SICKO MODE",
+null
+],
+[
+"RHYNO (from GTAVI: The Album)",
+null
+],
+[
+"goosebumps",
+null
+],
+[
+"Love Galore (feat. Travis Scott)",
+null
+],
+[
+"FE!N (feat. Playboi Carti)",
+null
+],
+[
+"HIGHEST IN THE ROOM",
+null
+],
+[
+"Trance",
+null
+],
+[
+"TELEKINESIS (feat. SZA & Future)",
+null
+],
+[
+"Antidote",
+null
+],
+[
+"I KNOW ?",
+null
+],
+[
+"Nightcrawler (feat. Swae Lee & Chief Keef)",
+null
+],
+[
+"MY EYES",
+null
+],
+[
+"Parking Lot",
+null
+],
+[
+"THE SCOTTS",
+null
+],
+[
+"pick up the phone (feat. Quavo)",
+null
+],
+[
+"Champions",
+null
+],
+[
+"OUT WEST (feat. Young Thug)",
+null
+],
+[
+"Open Arms (feat. Travis Scott)",
+null
+],
+[
+"BUTTERFLY EFFECT",
+null
+],
+[
+"DUMBO",
+null
+],
+[
+"90210 (feat. Kacy Hill)",
+null
+],
+[
+"CAN'T SAY",
+null
+],
+[
+"MELTDOWN (feat. Drake)",
+null
+],
+[
+"NO BYSTANDERS",
+null
+],
+[
+"Maria I'm Drunk (feat. Justin Bieber & Young Thug)",
+null
+],
+[
+"STARGAZING",
+null
+],
+[
+"WAKE UP",
+null
+],
+[
+"FRANCHISE (feat. Young Thug & M.I.A.)",
+null
+]
+]
+},
+{
+"nom": "Kendrick Lamar",
+"mb": [
+{
+"id": "381086ea-f511-4aba-bdf9-71c753dc5077",
+"n": "Kendrick Lamar",
+"s": 100,
+"p": "US",
+"z": "United States",
+"d": "",
+"t": [
+[
+"hip hop",
+18
+],
+[
+"conscious hip hop",
+14
+],
+[
+"jazz rap",
+12
+],
+[
+"west coast hip hop",
+10
+],
+[
+"hardcore hip hop",
+7
+],
+[
+"rap",
+6
+],
+[
+"pop",
+5
+],
+[
+"alternative hip hop",
+3
+],
+[
+"jazz",
+2
+],
+[
+"house",
+2
+],
+[
+"gangsta rap",
+2
+],
+[
+"pop rap",
+2
+],
+[
+"r&b",
+2
+],
+[
+"2010s",
+2
+],
+[
+"trap",
+2
+]
+],
+"m": 1
+}
+],
+"dz": [
+[
+"Rap/Hip Hop",
+35
+]
+],
+"titres": [
+[
+"Not Like Us",
+"USUG12400910"
+],
+[
+"luther",
+"USUG12408496"
+],
+[
+"squabble up",
+null
+],
+[
+"tv off",
+null
+],
+[
+"HUMBLE.",
+null
+],
+[
+"All The Stars (From \"Black Panther: The Album\")",
+null
+],
+[
+"Money Trees",
+null
+],
+[
+"DNA.",
+null
+],
+[
+"LOVE.",
+null
+],
+[
+"Swimming Pools (Drank)",
+null
+],
+[
+"m.A.A.d city",
+null
+],
+[
+"peekaboo",
+null
+],
+[
+"Alright",
+null
+],
+[
+"Bitch, Don’t Kill My Vibe",
+null
+],
+[
+"PRIDE.",
+null
+],
+[
+"King Kunta",
+null
+],
+[
+"euphoria",
+null
+],
+[
+"Pray For Me",
+null
+],
+[
+"family ties",
+null
+],
+[
+"LOYALTY.",
+null
+],
+[
+"wacced out murals",
+null
+],
+[
+"Backseat Freestyle",
+null
+],
+[
+"Poetic Justice",
+null
+],
+[
+"A.D.H.D",
+null
+],
+[
+"reincarnated",
+null
+],
+[
+"man at the garden",
+null
+],
+[
+"gloria",
+null
+],
+[
+"Chains & Whips",
+null
+],
+[
+"Sing About Me, I'm Dying Of Thirst",
+null
+],
+[
+"United In Grief",
+null
+]
+]
+},
+{
+"nom": "Kanye West",
+"mb": [
+{
+"id": "164f0d73-1234-4e2c-8743-d77bf2191051",
+"n": "Ye",
+"s": 100,
+"p": "US",
+"z": "United States",
+"d": "formerly Kanye West",
+"t": [
+[
+"hip hop",
+32
+],
+[
+"pop rap",
+15
+],
+[
+"experimental hip hop",
+7
+],
+[
+"pop",
+4
+],
+[
+"christian hip hop",
+4
+],
+[
+"producer",
+3
+],
+[
+"conscious hip hop",
+3
+],
+[
+"rap",
+2
+],
+[
+"hip-hop",
+2
+],
+[
+"chipmunk soul",
+2
+],
+[
+"contemporary rap",
+2
+],
+[
+"house",
+1
+],
+[
+"songwriter",
+1
+],
+[
+"electropop",
+1
+],
+[
+"composers",
+1
+]
+],
+"m": 1
+}
+],
+"dz": [
+[
+"Rap/Hip Hop",
+68
+],
+[
+"Pop",
+2
+],
+[
+"R&B",
+2
+],
+[
+"Dance",
+1
+]
+],
+"titres": [
+[
+"Gold Digger",
+"USUM70500143"
+],
+[
+"Forever (Explicit Version)",
+"USUM70985104"
+],
+[
+"Flashing Lights",
+null
+],
+[
+"Runaway",
+null
+],
+[
+"Can't Tell Me Nothing",
+null
+],
+[
+"Heartless",
+null
+],
+[
+"Mercy",
+null
+],
+[
+"All Of The Lights",
+null
+],
+[
+"OUT OF MY MIND",
+null
+],
+[
+"POWER",
+null
+],
+[
+"Stronger",
+null
+],
+[
+"Homecoming",
+null
+],
+[
+"Bound 2",
+null
+],
+[
+"FourFiveSeconds",
+null
+],
+[
+"I Wonder",
+null
+],
+[
+"All Falls Down",
+null
+],
+[
+"Black Skinhead",
+null
+],
+[
+"Monster",
+null
+],
+[
+"Ghost Town",
+null
+],
+[
+"Father Stretch My Hands Pt. 1",
+null
+],
+[
+"Violent Crimes",
+null
+],
+[
+"Touch The Sky",
+null
+],
+[
+"Jesus Walks",
+null
+],
+[
+"Clique",
+null
+],
+[
+"Good Life",
+null
+],
+[
+"I Love It",
+null
+],
+[
+"Follow God",
+null
+],
+[
+"Through The Wire",
+null
+],
+[
+"God Is",
+null
+],
+[
+"Champions",
+null
+]
+]
+},
+{
+"nom": "Eminem",
+"mb": [
+{
+"id": "b95ce3ff-3d05-4e87-9e01-c97b66af13d4",
+"n": "Eminem",
+"s": 100,
+"p": "US",
+"z": "United States",
+"d": "US rapper",
+"t": [
+[
+"hip hop",
+39
+],
+[
+"rap",
+17
+],
+[
+"detroit",
+9
+],
+[
+"pop rap",
+7
+],
+[
+"hardcore hip hop",
+7
+],
+[
+"midwest hip hop",
+5
+],
+[
+"detroit hip hop",
+5
+],
+[
+"hip-hop",
+4
+],
+[
+"boom bap",
+3
+],
+[
+"conscious hip hop",
+2
+],
+[
+"midwestern hip-hop",
+2
+],
+[
+"pop",
+1
+],
+[
+"actor",
+1
+],
+[
+"songwriter",
+1
+],
+[
+"singer",
+1
+]
+],
+"m": 1
+}
+],
+"dz": [
+[
+"Rap/Hip Hop",
+71
+],
+[
+"Pop",
+1
+]
+],
+"titres": [
+[
+"Lose Yourself",
+"USIR10211559"
+],
+[
+"Without Me",
+"USIR10211038"
+],
+[
+"The Monster",
+null
+],
+[
+"Till I Collapse",
+null
+],
+[
+"Forever (Explicit Version)",
+null
+],
+[
+"Love The Way You Lie",
+null
+],
+[
+"The Real Slim Shady",
+null
+],
+[
+"Stan",
+null
+],
+[
+"Godzilla",
+null
+],
+[
+"Mockingbird",
+null
+],
+[
+"Not Afraid",
+null
+],
+[
+"Superman",
+null
+],
+[
+"Rap God",
+null
+],
+[
+"Venom (Music From The Motion Picture)",
+null
+],
+[
+"Sing For The Moment",
+null
+],
+[
+"Shake That",
+null
+],
+[
+"The Way I Am",
+null
+],
+[
+"Houdini",
+null
+],
+[
+"Cleanin' Out My Closet",
+null
+],
+[
+"WELCOME",
+null
+],
+[
+"Killshot",
+null
+],
+[
+"My Name Is",
+null
+],
+[
+"When The Music Stops",
+null
+],
+[
+"No Love",
+null
+],
+[
+"Gospel",
+null
+],
+[
+"When I'm Gone",
+null
+],
+[
+"Fuel",
+null
+],
+[
+"You Don't Know",
+null
+],
+[
+"8 Mile (From \"8 Mile\" Soundtrack)",
+null
+],
+[
+"Lucky You",
+null
+]
+]
+},
+{
+"nom": "Future",
+"mb": [
+{
+"id": "48262e82-db9f-4a92-b650-dfef979b73ec",
+"n": "Future",
+"s": 100,
+"p": "US",
+"z": "United States",
+"d": "US rapper Nayvadius Cash",
+"t": [
+[
+"hip hop",
+7
+],
+[
+"trap",
+4
+],
+[
+"trap rap",
+4
+],
+[
+"southern hip hop",
+3
+],
+[
+"dirty south",
+1
+],
+[
+"english",
+1
+],
+[
+"2010s",
+1
+],
+[
+"2020s",
+1
+],
+[
+"rap",
+0
+],
+[
+"usa",
+0
+],
+[
+"contemporary r&b",
+0
+],
+[
+"englisch",
+0
+],
+[
+"relic inn",
+0
+]
+],
+"m": 1
+}
+],
+"dz": [
+[
+"Rap/Hip Hop",
+90
+],
+[
+"Alternative",
+4
+],
+[
+"R&B",
+3
+],
+[
+"Latino",
+1
+],
+[
+"Dance",
+1
+]
+],
+"titres": [
+[
+"Like That",
+"USSM12402041"
+],
+[
+"Ya Hit (feat. Drake, Travis Scott & Loe Shimmy)",
+"USSM12605494"
+],
+[
+"Mask Off",
+null
+],
+[
+"Solo",
+null
+],
+[
+"Low Life (feat. The Weeknd)",
+null
+],
+[
+"WAIT FOR U (feat. Drake & Tems)",
+null
+],
+[
+"Type Shit",
+null
+],
+[
+"Life Is Good (feat. Drake)",
+null
+],
+[
+"Ran To Atlanta",
+null
+],
+[
+"Superhero (Heroes & Villains)",
+null
+],
+[
+"The Percocet & Stripper Joint",
+null
+],
+[
+"pushin P (feat. Young Thug)",
+null
+],
+[
+"Too Many Nights",
+null
+],
+[
+"TELEKINESIS (feat. SZA & Future)",
+null
+],
+[
+"March Madness",
+null
+],
+[
+"King's Dead",
+null
+],
+[
+"Everyday Hustle",
+null
+],
+[
+"LIL DEMON",
+null
+],
+[
+"Radio",
+null
+],
+[
+"California Girls",
+null
+],
+[
+"Fuck Up Some Commas",
+null
+],
+[
+"We Still Don't Trust You",
+null
+],
+[
+"Throw Away",
+null
+],
+[
+"Bunce Road Blues",
+null
+],
+[
+"Young Metro",
+null
+],
+[
+"All to Myself",
+null
+],
+[
+"Where Ya At (feat. Drake)",
+null
+],
+[
+"Dum, Dumb, and Dumber",
+null
+],
+[
+"Cinderella",
+null
+],
+[
+"I Serve the Base",
+null
+]
+]
+},
+{
+"nom": "21 Savage",
+"mb": [
+{
+"id": "37b2cb82-ef79-4d46-a184-a549450aa231",
+"n": "21 Savage",
+"s": 100,
+"p": "US",
+"z": "United States",
+"d": "",
+"t": [
+[
+"trap",
+6
+],
+[
+"hip hop",
+5
+],
+[
+"gangsta rap",
+4
+],
+[
+"southern hip hop",
+3
+],
+[
+"pop rap",
+2
+],
+[
+"mumble rap",
+1
+],
+[
+"2010s",
+0
+],
+[
+"relic inn",
+0
+],
+[
+"2020s",
+0
+]
+],
+"m": 1
+}
+],
+"dz": [
+[
+"Rap/Hip Hop",
+48
+],
+[
+"Films/Jeux vidéo",
+2
+],
+[
+"R&B",
+2
+],
+[
+"Alternative",
+2
+],
+[
+"Dance",
+1
+]
+],
+"titres": [
+[
+"WTF GOIN (feat. 21 Savage)",
+"QMBZ92614708"
+],
+[
+"Creepin'",
+"USUG12208791"
+],
+[
+"a lot",
+null
+],
+[
+"redrum",
+null
+],
+[
+"Glock In My Lap",
+null
+],
+[
+"B’s On The Table",
+null
+],
+[
+"Who Want Smoke?? (feat. G Herbo, Lil Durk & 21 Savage)",
+null
+],
+[
+"prove it",
+null
+],
+[
+"Rich Nigga Shit (feat. Young Thug)",
+null
+],
+[
+"Good Good",
+null
+],
+[
+"Bank Account",
+null
+],
+[
+"m y . l i f e",
+null
+],
+[
+"Rich Flex",
+null
+],
+[
+"On BS",
+null
+],
+[
+"X (feat. Future)",
+null
+],
+[
+"Hours In Silence",
+null
+],
+[
+"Peaches & Eggplants (feat. 21 Savage)",
+null
+],
+[
+"Runnin",
+null
+],
+[
+"Cookin",
+null
+],
+[
+"Ghostface Killers (feat. Travis Scott)",
+null
+],
+[
+"Niagara Falls (Foot or 2)",
+null
+],
+[
+"Spin Bout U",
+null
+],
+[
+"née-nah",
+null
+],
+[
+"n.h.i.e.",
+null
+],
+[
+"Rap Saved Me (feat. Quavo)",
+null
+],
+[
+"MR RECOUP",
+null
+],
+[
+"Broke Boys",
+null
+],
+[
+"should've wore a bonnet",
+null
+],
+[
+"No Heart",
+null
+],
+[
+"Slidin",
+null
+]
+]
+},
+{
+"nom": "J. Cole",
+"mb": [
+{
+"id": "875203e1-8e58-4b86-8dcb-7190faf411c5",
+"n": "J. Cole",
+"s": 100,
+"p": "US",
+"z": "United States",
+"d": "US rapper & producer",
+"t": [
+[
+"hip hop",
+9
+],
+[
+"rap",
+3
+],
+[
+"hip-hop",
+0
+]
+],
+"m": 1
+}
+],
+"dz": [
+[
+"Rap/Hip Hop",
+45
+],
+[
+"R&B",
+1
+]
+],
+"titres": [
+[
+"No Role Modelz",
+"USQX91402598"
+],
+[
+"Work Out",
+"USQX91100801"
+],
+[
+"Power Trip",
+null
+],
+[
+"Wet Dreamz",
+null
+],
+[
+"All My Life (feat. J. Cole)",
+null
+],
+[
+"MIDDLE CHILD",
+null
+],
+[
+"G.O.M.D",
+null
+],
+[
+"Bombs in the Ville/Hit the Gas",
+null
+],
+[
+"Two Six",
+null
+],
+[
+"She Knows",
+null
+],
+[
+"Apparently",
+null
+],
+[
+"Love Yourz",
+null
+],
+[
+"Neighbors",
+null
+],
+[
+"Bunce Road Blues",
+null
+],
+[
+"Poor Thang",
+null
+],
+[
+"m y . l i f e",
+null
+],
+[
+"WHO TF IZ U",
+null
+],
+[
+"Quik Stop",
+null
+],
+[
+"A Tale Of 2 Citiez",
+null
+],
+[
+"Can't Get Enough",
+null
+],
+[
+"Change",
+null
+],
+[
+"Under The Sun",
+null
+],
+[
+"Deja Vu",
+null
+],
+[
+"SAFETY",
+null
+],
+[
+"Run A Train",
+null
+],
+[
+"Kevin’s Heart",
+null
+],
+[
+"p r i d e . i s . t h e . d e v i l",
+null
+],
+[
+"Too Deep for the Intro",
+null
+],
+[
+"Old Dog",
+null
+],
+[
+"Nobody's Perfect",
+null
+]
+]
+},
+{
+"nom": "Central Cee",
+"mb": [
+{
+"id": "b0337af1-8d93-4671-b6c9-ba306bf942bf",
+"n": "Central Cee",
+"s": 100,
+"p": "",
+"z": "England",
+"d": "London rapper",
+"t": [
+[
+"hip hop",
+4
+],
+[
+"uk drill",
+4
+],
+[
+"grime",
+2
+],
+[
+"drill",
+1
+],
+[
+"trap",
+1
+],
+[
+"2020s",
+1
+]
+],
+"m": 1
+}
+],
+"dz": [
+[
+"Rap/Hip Hop",
+54
+],
+[
+"Alternative",
+2
+],
+[
+"Musique africaine",
+1
+],
+[
+"R&B",
+1
+]
+],
+"titres": [
+[
+"BAND4BAND",
+"USSM12404354"
+],
+[
+"UK Rap",
+"GBUM72305710"
+],
+[
+"Sprinter",
+null
+],
+[
+"Did It First",
+null
+],
+[
+"WAGWAN",
+null
+],
+[
+"Which One",
+null
+],
+[
+"Doja",
+null
+],
+[
+"Truth In The Lies",
+null
+],
+[
+"The Team",
+null
+],
+[
+"LET GO",
+null
+],
+[
+"GBP",
+null
+],
+[
+"Bolide Noir",
+null
+],
+[
+"TOO MUCH",
+null
+],
+[
+"Trojan Horse",
+null
+],
+[
+"H.Y.B.",
+null
+],
+[
+"GUILT TRIPPIN",
+null
+],
+[
+"5 Star",
+null
+],
+[
+"CRG",
+null
+],
+[
+"No Introduction",
+null
+],
+[
+"One Up",
+null
+],
+[
+"Obsessed With You",
+null
+],
+[
+"Limitless",
+null
+],
+[
+"Loading",
+null
+],
+[
+"Tension",
+null
+],
+[
+"Top Freestyle",
+null
+],
+[
+"Now We're Strangers",
+null
+],
+[
+"Commitment Issues",
+null
+],
+[
+"WAGWAN",
+null
+],
+[
+"ICEMAN FREESTYLE",
+null
+],
+[
+"Overseas",
+null
+]
+]
+},
+{
+"nom": "Dave",
+"mb": [
+{
+"id": "f93bac9e-b20a-403e-abc9-06a2fc151df1",
+"n": "Dave",
+"s": 100,
+"p": "GB",
+"z": "United Kingdom",
+"d": "UK rapper Santan Dave",
+"t": [
+[
+"hip hop",
+3
+],
+[
+"uk drill",
+2
+],
+[
+"rap",
+1
+]
+],
+"m": 1
+}
+],
+"dz": [
+[
+"Rap/Hip Hop",
+28
+],
+[
+"Musique africaine",
+1
+],
+[
+"Electro",
+1
+],
+[
+"Alternative",
+1
+]
+],
+"titres": [
+[
+"Raindance",
+"GBUM72506029"
+],
+[
+"UK Rap",
+"GBUM72305710"
+],
+[
+"Sprinter",
+null
+],
+[
+"Doesn't Just Happen",
+null
+],
+[
+"History",
+null
+],
+[
+"Trojan Horse",
+null
+],
+[
+"Location",
+null
+],
+[
+"Meridian",
+null
+],
+[
+"CRG",
+null
+],
+[
+"The Boy Who Played the Harp",
+null
+],
+[
+"INTOXYCATED",
+null
+],
+[
+"Starlight",
+null
+],
+[
+"Special",
+null
+],
+[
+"Screwface Capital",
+null
+],
+[
+"Marvellous",
+null
+],
+[
+"3x",
+null
+],
+[
+"Our 25th Birthday",
+null
+],
+[
+"Lesley",
+null
+],
+[
+"Incredible Sauce (feat. Dave)",
+null
+],
+[
+"System",
+null
+],
+[
+"Hangman",
+null
+],
+[
+"Chapter 16",
+null
+],
+[
+"Thiago Silva",
+null
+],
+[
+"Selfish",
+null
+],
+[
+"My 27th Birthday",
+null
+],
+[
+"Lazarus",
+null
+],
+[
+"Same Emotions",
+null
+],
+[
+"Wanna Know Remix (feat. Drake)",
+null
+],
+[
+"Environment",
+null
+],
+[
+"Fairchild",
+null
+]
+]
+},
+{
+"nom": "Stormzy",
+"mb": [
+{
+"id": "67fd5116-7a49-4abf-a34f-b08774128a7a",
+"n": "Stormzy",
+"s": 100,
+"p": "GB",
+"z": "United Kingdom",
+"d": "",
+"t": [
+[
+"hip hop",
+5
+],
+[
+"grime",
+4
+],
+[
+"rap",
+2
+],
+[
+"english",
+2
+],
+[
+"british rap",
+2
+],
+[
+"uk grime",
+2
+],
+[
+"uk drill",
+2
+],
+[
+"pop rap",
+1
+],
+[
+"afroswing",
+1
+],
+[
+"contemporary rap",
+1
+]
+],
+"m": 1
+}
+],
+"dz": [
+[
+"Rap/Hip Hop",
+55
+],
+[
+"Dance",
+1
+],
+[
+"Alternative",
+1
+]
+],
+"titres": [
+[
+"Good Goodbye (feat. Pusha T and Stormzy)",
+"USWB11700219"
+],
+[
+"Vossi Bop",
+"GBAHS1900571"
+],
+[
+"BACKBONE",
+null
+],
+[
+"24 Hours",
+null
+],
+[
+"Own It (feat. Ed Sheeran & Burna Boy)",
+null
+],
+[
+"Hide & Seek",
+null
+],
+[
+"Rachael's Little Brother",
+null
+],
+[
+"Blinded By Your Grace, Pt. 2",
+null
+],
+[
+"Cry No More (feat. Stormzy & Tay Keith)",
+null
+],
+[
+"Hide & Seek (Rema Remix)",
+null
+],
+[
+"Mr Skeng",
+null
+],
+[
+"Wiley Flow",
+null
+],
+[
+"Bad Boys",
+null
+],
+[
+"Uuu",
+null
+],
+[
+"First Things First",
+null
+],
+[
+"The Weekend",
+null
+],
+[
+"Interlude",
+null
+],
+[
+"Blessings",
+null
+],
+[
+"I Got My Smile Back",
+null
+],
+[
+"Shut Up",
+null
+],
+[
+"Cigarettes & Cush",
+null
+],
+[
+"Superheroes",
+null
+],
+[
+"PALO $ANTO",
+null
+],
+[
+"This Is What I Mean",
+null
+],
+[
+"Big For Your Boots",
+null
+],
+[
+"Toxic Trait",
+null
+],
+[
+"Audacity (feat. Headie One)",
+null
+],
+[
+"PAY ME",
+null
+],
+[
+"Firebabe",
+null
+],
+[
+"Don't Forget to Breathe (feat. Yebba) [Interlude]",
+null
+]
+]
+},
+{
+"nom": "Angèle",
+"mb": [
+{
+"id": "dcd4701d-64ec-443d-bfbf-73fc87c44bd6",
+"n": "Angèle",
+"s": 100,
+"p": "BE",
+"z": "Belgium",
+"d": "Belgian female singer, Angèle Van Laeken",
+"t": [
+[
+"pop",
+5
+],
+[
+"french pop",
+2
+],
+[
+"soul",
+0
+],
+[
+"r&b",
+0
+]
+],
+"m": 1
+}
+],
+"dz": [
+[
+"Pop",
+28
+],
+[
+"Dance",
+6
+],
+[
+"Electro",
+3
+],
+[
+"Rap/Hip Hop",
+2
+]
+],
+"titres": [
+[
+"What You Want",
+"BE8HB2600001"
+],
+[
+"Nightcall",
+"FR9W12445550"
+],
+[
+"Ta reine",
+null
+],
+[
+"What You Want (Fcukers Remix)",
+null
+],
+[
+"Une seule vie",
+null
+],
+[
+"Tout oublier",
+null
+],
+[
+"Balance ton quoi",
+null
+],
+[
+"Oui ou non",
+null
+],
+[
+"Love Triangle",
+null
+],
+[
+"Bruxelles je t’aime",
+null
+],
+[
+"On verra",
+null
+],
+[
+"Flou",
+null
+],
+[
+"ON VERRA | NEIRO 音色 | A COLORS SERIES",
+null
+],
+[
+"Trop",
+null
+],
+[
+"Au revoir",
+null
+],
+[
+"CP_009_ Évidemment",
+null
+],
+[
+"Dis-le",
+null
+],
+[
+"Je compte",
+null
+],
+[
+"Tu me regardes",
+null
+],
+[
+"La thune",
+null
+],
+[
+"Démons",
+null
+],
+[
+"Taxi",
+null
+],
+[
+"Plus de sens",
+null
+],
+[
+"F4ck 4ever",
+null
+],
+[
+"Flemme",
+null
+],
+[
+"run",
+null
+],
+[
+"Libre",
+null
+],
+[
+"SEMPRE / JAMAIS",
+null
+],
+[
+"NYC Blues",
+null
+],
+[
+"Je sais",
+null
+]
+]
+},
+{
+"nom": "Stromae",
+"mb": [
+{
+"id": "ab2528d9-719f-4261-8098-21849222a0f2",
+"n": "Stromae",
+"s": 100,
+"p": "BE",
+"z": "Belgium",
+"d": "",
+"t": [
+[
+"dance-pop",
+8
+],
+[
+"electropop",
+6
+],
+[
+"electro house",
+3
+],
+[
+"french pop",
+1
+],
+[
+"hip house",
+1
+],
+[
+"art pop",
+1
+],
+[
+"nouvelle chanson française",
+0
+]
+],
+"m": 1
+}
+],
+"dz": [
+[
+"Pop",
+12
+],
+[
+"Dance",
+5
+],
+[
+"Films/Jeux vidéo",
+1
+]
+],
+"titres": [
+[
+"Ma Meilleure Ennemie (from the series Arcane League of Legends)",
+"USA2P2459602"
+],
+[
+"des fleurs x stromae",
+"USA2P2624775"
+],
+[
+"Alors on danse (Radio Edit)",
+null
+],
+[
+"Ma Meilleure Ennemie ft. Coldplay",
+null
+],
+[
+"Santé",
+null
+],
+[
+"Ta fête",
+null
+],
+[
+"ave cesaria",
+null
+],
+[
+"QUE CE SOIT CLAIR",
+null
+],
+[
+"Formidable",
+null
+],
+[
+"Tous les mêmes",
+null
+],
+[
+"carmen",
+null
+],
+[
+"L’enfer",
+null
+],
+[
+"Meltdown",
+null
+],
+[
+"quand c'est ?",
+null
+],
+[
+"Fils de joie",
+null
+],
+[
+"La solassitude",
+null
+],
+[
+"Invaincu",
+null
+],
+[
+"Riez",
+null
+],
+[
+"avf",
+null
+],
+[
+"Pas vraiment",
+null
+],
+[
+"humain à l'eau",
+null
+],
+[
+"Mauvaise journée",
+null
+],
+[
+"C’est que du bonheur",
+null
+],
+[
+"merci",
+null
+],
+[
+"Mon amour",
+null
+],
+[
+"Bonne journée",
+null
+],
+[
+"Summertime",
+null
+],
+[
+"Déclaration",
+null
+],
+[
+"Silence",
+null
+],
+[
+"Je Cours",
+null
+]
+]
+},
+{
+"nom": "Aya Nakamura",
+"mb": [
+{
+"id": "cf580d82-3f3e-4b86-8874-7e0fbe794f01",
+"n": "Aya Nakamura",
+"s": 100,
+"p": "FR",
+"z": "France",
+"d": "French R&B singer",
+"t": [
+[
+"r&b",
+2
+],
+[
+"alternative r&b",
+2
+],
+[
+"afrobeats",
+2
+]
+],
+"m": 1
+}
+],
+"dz": [
+[
+"R&B",
+35
+],
+[
+"Musique africaine",
+11
+],
+[
+"Rap/Hip Hop",
+6
+],
+[
+"Pop",
+1
+]
+],
+"titres": [
+[
+"Sexy Nana",
+"FXR792600001"
+],
+[
+"Copines",
+"FRZ041800793"
+],
+[
+"Tchiki",
+null
+],
+[
+"Balek",
+null
+],
+[
+"Djadja",
+null
+],
+[
+"Kiffeuse",
+null
+],
+[
+"Baddies",
+null
+],
+[
+"Djadja (feat. Maluma) (Remix)",
+null
+],
+[
+"Pookie",
+null
+],
+[
+"La pétasse",
+null
+],
+[
+"Réponds",
+null
+],
+[
+"J’ai vu",
+null
+],
+[
+"Jolie nana",
+null
+],
+[
+"Dégaine (feat. Damso)",
+null
+],
+[
+"La dot",
+null
+],
+[
+"La tipère",
+null
+],
+[
+"No Stress",
+null
+],
+[
+"Hypé",
+null
+],
+[
+"Hypé (feat. Ayra Starr)",
+null
+],
+[
+"42",
+null
+],
+[
+"Chouchou",
+null
+],
+[
+"Fly",
+null
+],
+[
+"Chérie",
+null
+],
+[
+"La machine",
+null
+],
+[
+"Avec classe (feat. Aya Nakamura & Trinix)",
+null
+],
+[
+"Comportement",
+null
+],
+[
+"Sans moi",
+null
+],
+[
+"Ça fait mal",
+null
+],
+[
+"Brisé",
+null
+],
+[
+"Préféré (feat. OBOY)",
+null
+]
+]
+},
+{
+"nom": "Dua Lipa",
+"mb": [
+{
+"id": "6f1a58bf-9b1b-49cf-a44a-6cefad7ae04f",
+"n": "Dua Lipa",
+"s": 100,
+"p": "GB",
+"z": "United Kingdom",
+"d": "",
+"t": [
+[
+"pop",
+10
+],
+[
+"dance-pop",
+10
+],
+[
+"electropop",
+6
+],
+[
+"contemporary r&b",
+6
+],
+[
+"synth-pop",
+5
+],
+[
+"nu disco",
+3
+],
+[
+"house",
+2
+],
+[
+"indie pop",
+2
+],
+[
+"europop",
+2
+],
+[
+"dream pop",
+2
+],
+[
+"boogie",
+2
+],
+[
+"alternative pop",
+2
+],
+[
+"funktronica",
+2
+],
+[
+"house music",
+2
+],
+[
+"left-field pop",
+2
+]
+],
+"m": 1
+}
+],
+"dz": [
+[
+"Pop",
+61
+],
+[
+"Dance",
+33
+],
+[
+"Rap/Hip Hop",
+3
+],
+[
+"Electro",
+1
+],
+[
+"Country",
+1
+]
+],
+"titres": [
+[
+"Training Season",
+"GBAHT2301078"
+],
+[
+"Go Easy (from GTAVI: The Album)",
+"USAT22608297"
+],
+[
+"Levitating",
+null
+],
+[
+"Training Season (Live from the Royal Albert Hall)",
+null
+],
+[
+"New Rules",
+null
+],
+[
+"Love Again",
+null
+],
+[
+"Houdini",
+null
+],
+[
+"Break My Heart",
+null
+],
+[
+"Dance The Night (From Barbie The Album)",
+null
+],
+[
+"IDGAF",
+null
+],
+[
+"Training Season (Acoustic Version)",
+null
+],
+[
+"Sweetest Pie",
+null
+],
+[
+"Pretty Please",
+null
+],
+[
+"Prisoner (feat. Dua Lipa)",
+null
+],
+[
+"Don't Start Now",
+null
+],
+[
+"Levitating (feat. DaBaby)",
+null
+],
+[
+"UN DIA (ONE DAY)",
+null
+],
+[
+"Scared to Be Lonely",
+null
+],
+[
+"Blow Your Mind (Mwah)",
+null
+],
+[
+"Cold Heart (Acoustic)",
+null
+],
+[
+"These Walls",
+null
+],
+[
+"Illusion",
+null
+],
+[
+"Electricity (feat. Diplo & Mark Ronson)",
+null
+],
+[
+"End Of An Era",
+null
+],
+[
+"Hallucinate",
+null
+],
+[
+"We're Good",
+null
+],
+[
+"Be the One",
+null
+],
+[
+"Don’t Start Now (Live from the Royal Albert Hall)",
+null
+],
+[
+"Kiss and Make Up",
+null
+],
+[
+"Be The One (Live from the Royal Albert Hall)",
+null
+]
+]
+},
+{
+"nom": "The Weeknd",
+"mb": [
+{
+"id": "c8b03190-306c-4120-bb0b-6f2ebfc06ea9",
+"n": "The Weeknd",
+"s": 100,
+"p": "CA",
+"z": "Canada",
+"d": "Canadian R&B singer",
+"t": [
+[
+"r&b",
+15
+],
+[
+"contemporary r&b",
+8
+],
+[
+"alternative r&b",
+8
+],
+[
+"dance-pop",
+7
+],
+[
+"synth-pop",
+6
+],
+[
+"pop",
+4
+],
+[
+"2010s",
+3
+],
+[
+"2020s",
+3
+],
+[
+"hip hop",
+2
+],
+[
+"electronic",
+1
+],
+[
+"dubstep",
+1
+],
+[
+"dance",
+1
+],
+[
+"soul",
+1
+],
+[
+"electropop",
+1
+],
+[
+"hypnagogic pop",
+1
+]
+],
+"m": 1
+}
+],
+"dz": [
+[
+"R&B",
+52
+],
+[
+"Films/Jeux vidéo",
+11
+],
+[
+"Rap/Hip Hop",
+11
+],
+[
+"Pop",
+7
+],
+[
+"Dance",
+5
+]
+],
+"titres": [
+[
+"Blinding Lights",
+"USUG11904206"
+],
+[
+"Starboy",
+"USUG11600976"
+],
+[
+"The Hills",
+null
+],
+[
+"Timeless",
+null
+],
+[
+"Save Your Tears",
+null
+],
+[
+"I Feel It Coming",
+null
+],
+[
+"Die For You",
+null
+],
+[
+"Save Your Tears (Remix)",
+null
+],
+[
+"House Of Balloons / Glass Table Girls",
+null
+],
+[
+"Creepin'",
+null
+],
+[
+"Can't Feel My Face",
+null
+],
+[
+"One Of The Girls",
+null
+],
+[
+"Wicked Games",
+null
+],
+[
+"Often",
+null
+],
+[
+"Pray For Me",
+null
+],
+[
+"Earned It (Fifty Shades Of Grey) (From The \"Fifty Shades Of Grey\" Soundtrack)",
+null
+],
+[
+"Cry For Me",
+null
+],
+[
+"Heartless",
+null
+],
+[
+"Call Out My Name",
+null
+],
+[
+"The Party & The After Party",
+null
+],
+[
+"Moth To A Flame",
+null
+],
+[
+"Coming Down",
+null
+],
+[
+"São Paulo",
+null
+],
+[
+"Love Me Harder",
+null
+],
+[
+"The Morning",
+null
+],
+[
+"Lost in the Fire",
+null
+],
+[
+"Wicked Games",
+null
+],
+[
+"Stargirl Interlude",
+null
+],
+[
+"Reminder",
+null
+],
+[
+"Popular (From The Idol Vol. 1 Music from the HBO Original Series)",
+null
+]
+]
+},
+{
+"nom": "Billie Eilish",
+"mb": [
+{
+"id": "f4abc0b5-3f7a-4eff-8f78-ac078dbce533",
+"n": "Billie Eilish",
+"s": 100,
+"p": "US",
+"z": "United States",
+"d": "",
+"t": [
+[
+"electropop",
+12
+],
+[
+"alternative pop",
+11
+],
+[
+"pop",
+9
+],
+[
+"dark pop",
+9
+],
+[
+"alternative r&b",
+5
+],
+[
+"art pop",
+4
+],
+[
+"pity pop",
+4
+],
+[
+"indie pop",
+3
+],
+[
+"alt-pop",
+3
+],
+[
+"contemporary r&b",
+3
+],
+[
+"bedroom pop",
+3
+],
+[
+"singer-songwriter",
+2
+],
+[
+"2010s",
+2
+],
+[
+"2020s",
+2
+],
+[
+"electronic",
+1
+]
+],
+"m": 1
+}
+],
+"dz": [
+[
+"Alternative",
+29
+],
+[
+"Dance",
+2
+],
+[
+"Pop",
+1
+]
+],
+"titres": [
+[
+"BIRDS OF A FEATHER",
+"USUM72401994"
+],
+[
+"when the party's over",
+"USUM71815958"
+],
+[
+"WILDFLOWER",
+null
+],
+[
+"CHIHIRO",
+null
+],
+[
+"lovely",
+null
+],
+[
+"LUNCH",
+null
+],
+[
+"Happier Than Ever",
+null
+],
+[
+"you should see me in a crown",
+null
+],
+[
+"everything i wanted",
+null
+],
+[
+"THE GREATEST",
+null
+],
+[
+"What Was I Made For? [From The Motion Picture \"Barbie\"]",
+null
+],
+[
+"bury a friend",
+null
+],
+[
+"BLUE",
+null
+],
+[
+"Guess featuring billie eilish",
+null
+],
+[
+"Billie Bossa Nova",
+null
+],
+[
+"all the good girls go to hell",
+null
+],
+[
+"L’AMOUR DE MA VIE",
+null
+],
+[
+"The 30th",
+null
+],
+[
+"idontwannabeyouanymore",
+null
+],
+[
+"bellyache",
+null
+],
+[
+"Therefore I Am",
+null
+],
+[
+"TV",
+null
+],
+[
+"COPYCAT",
+null
+],
+[
+"No Time To Die",
+null
+],
+[
+"THE DINER",
+null
+],
+[
+"SKINNY",
+null
+],
+[
+"NDA",
+null
+],
+[
+"BITTERSUITE",
+null
+],
+[
+"watch",
+null
+],
+[
+"come out and play",
+null
+]
+]
+},
+{
+"nom": "Taylor Swift",
+"mb": [
+{
+"id": "20244d07-534f-4eff-b4d4-930878889970",
+"n": "Taylor Swift",
+"s": 100,
+"p": "US",
+"z": "United States",
+"d": "",
+"t": [
+[
+"pop",
+44
+],
+[
+"country",
+28
+],
+[
+"country pop",
+26
+],
+[
+"singer/songwriter",
+20
+],
+[
+"female vocals",
+17
+],
+[
+"singer-songwriter",
+12
+],
+[
+"icon",
+11
+],
+[
+"2010s",
+11
+],
+[
+"2020s",
+11
+],
+[
+"pop rock",
+9
+],
+[
+"contemporary country",
+7
+],
+[
+"synth-pop",
+6
+],
+[
+"2000s",
+4
+],
+[
+"indie folk",
+4
+],
+[
+"late 2000s",
+4
+]
+],
+"m": 1
+}
+],
+"dz": [
+[
+"Pop",
+64
+],
+[
+"Country",
+19
+],
+[
+"Alternative",
+12
+],
+[
+"Films/Jeux vidéo",
+1
+]
+],
+"titres": [
+[
+"Patient Zero",
+"USUG12602391"
+],
+[
+"The Fate of Ophelia",
+"USUG12506436"
+],
+[
+"Opalite",
+null
+],
+[
+"I Knew It, I Knew You (From \"Toy Story 5\")",
+null
+],
+[
+"Babylon",
+null
+],
+[
+"Cruel Summer",
+null
+],
+[
+"Cleveland!",
+null
+],
+[
+"Pink Clouding",
+null
+],
+[
+"Blank Space",
+null
+],
+[
+"Delicate",
+null
+],
+[
+"Don’t Blame Me",
+null
+],
+[
+"Anti-Hero",
+null
+],
+[
+"Look What You Made Me Do",
+null
+],
+[
+"I Don’t Wanna Live Forever (Fifty Shades Darker)",
+null
+],
+[
+"...Ready For It?",
+null
+],
+[
+"Elizabeth Taylor",
+null
+],
+[
+"You Need To Calm Down",
+null
+],
+[
+"Style",
+null
+],
+[
+"All Too Well (10 Minute Version) (Taylor's Version) (From The Vault)",
+null
+],
+[
+"The Man",
+null
+],
+[
+"I Did Something Bad",
+null
+],
+[
+"Dress",
+null
+],
+[
+"Lover",
+null
+],
+[
+"cardigan",
+null
+],
+[
+"Love Story (Taylor’s Version)",
+null
+],
+[
+"exile",
+null
+],
+[
+"I Knew You Were Trouble (Taylor's Version)",
+null
+],
+[
+"Father Figure",
+null
+],
+[
+"Fortnight",
+null
+],
+[
+"You Belong With Me (Taylor’s Version)",
+null
+]
+]
+},
+{
+"nom": "Ed Sheeran",
+"mb": [
+{
+"id": "b8a7c51f-362c-4dcb-a259-bc6e0095f0a6",
+"n": "Ed Sheeran",
+"s": 100,
+"p": "GB",
+"z": "United Kingdom",
+"d": "UK singer‐songwriter",
+"t": [
+[
+"pop",
+16
+],
+[
+"folk pop",
+6
+],
+[
+"singer-songwriter",
+5
+],
+[
+"folk",
+4
+],
+[
+"dance-pop",
+4
+],
+[
+"uk",
+3
+],
+[
+"guitarist",
+2
+],
+[
+"singer",
+2
+],
+[
+"easy listening",
+2
+],
+[
+"music for soccer moms",
+2
+],
+[
+"soft rock",
+1
+],
+[
+"pop rap",
+1
+],
+[
+"grime",
+1
+],
+[
+"contemporary r&b",
+1
+],
+[
+"pop soul",
+0
+]
+],
+"m": 1
+}
+],
+"dz": [
+[
+"Pop",
+84
+],
+[
+"Dance",
+8
+],
+[
+"Rap/Hip Hop",
+6
+],
+[
+"Films/Jeux vidéo",
+1
+]
+],
+"titres": [
+[
+"Perfect",
+"GBAHS1700024"
+],
+[
+"Thinking out Loud",
+"GBAHS1400099"
+],
+[
+"Merry Christmas",
+null
+],
+[
+"Photograph",
+null
+],
+[
+"Castle on the Hill",
+null
+],
+[
+"Shape of You",
+null
+],
+[
+"Shivers",
+null
+],
+[
+"Galway Girl",
+null
+],
+[
+"The A Team",
+null
+],
+[
+"Bad Habits",
+null
+],
+[
+"Happier",
+null
+],
+[
+"I Don't Care",
+null
+],
+[
+"Under the Tree (from “That Christmas”)",
+null
+],
+[
+"South of the Border (feat. Camila Cabello & Cardi B)",
+null
+],
+[
+"Repeat It",
+null
+],
+[
+"Don't",
+null
+],
+[
+"Hips Don't Lie",
+null
+],
+[
+"Dive",
+null
+],
+[
+"Shivers (Recorded at the Centre Pompidou, Paris)",
+null
+],
+[
+"Eyes Closed",
+null
+],
+[
+"Bam Bam (feat. Ed Sheeran)",
+null
+],
+[
+"Peru",
+null
+],
+[
+"Afterglow",
+null
+],
+[
+"Sing",
+null
+],
+[
+"Nancy Mulligan",
+null
+],
+[
+"Perfect (Acoustic)",
+null
+],
+[
+"Supermarket Flowers",
+null
+],
+[
+"Azizam",
+null
+],
+[
+"BLOW",
+null
+],
+[
+"I See Fire",
+null
+]
+]
+},
+{
+"nom": "Mylène Farmer",
+"mb": [
+{
+"id": "18b23026-ed29-445a-9bb4-4e86598ab5a9",
+"n": "Mylène Farmer",
+"s": 100,
+"p": "FR",
+"z": "France",
+"d": "",
+"t": [
+[
+"pop",
+2
+],
+[
+"french",
+2
+],
+[
+"rock",
+1
+],
+[
+"electronic",
+1
+],
+[
+"dance",
+1
+],
+[
+"chanson française",
+1
+],
+[
+"electropop",
+1
+],
+[
+"producer",
+1
+],
+[
+"lyricist",
+1
+],
+[
+"female vocals",
+1
+],
+[
+"avant-garde",
+1
+],
+[
+"french pop",
+1
+],
+[
+"singers",
+1
+],
+[
+"variété française",
+1
+],
+[
+"popular music",
+1
+]
+],
+"m": 1
+}
+],
+"dz": [
+[
+"Pop",
+30
+],
+[
+"Electro",
+8
+]
+],
+"titres": [
+[
+"C'est une belle journée",
+"FR02R0180030"
+],
+[
+"Souviens-toi du jour...",
+"FR02R9880130"
+],
+[
+"Désenchantée",
+null
+],
+[
+"Égrégore",
+null
+],
+[
+"Combien pour la nuit",
+null
+],
+[
+"C'est à qui le tour",
+null
+],
+[
+"Sans contrefaçon",
+null
+],
+[
+"On a toujours le choix",
+null
+],
+[
+"Oui mais... Non",
+null
+],
+[
+"Des lols et des quoi",
+null
+],
+[
+"N'oublie pas",
+null
+],
+[
+"Libertine",
+null
+],
+[
+"Déni",
+null
+],
+[
+"Entendre ma voix",
+null
+],
+[
+"Monkey Me",
+null
+],
+[
+"L'instant X",
+null
+],
+[
+"Sans amarres",
+null
+],
+[
+"Plus grandir (Mix 2001)",
+null
+],
+[
+"Confession",
+null
+],
+[
+"À tout jamais",
+null
+],
+[
+"Reste la lumière",
+null
+],
+[
+"California",
+null
+],
+[
+"Tristana",
+null
+],
+[
+"Méfie-toi",
+null
+],
+[
+"Stolen Car (feat. Sting)",
+null
+],
+[
+"Je te rends ton amour",
+null
+],
+[
+"Dégénération",
+null
+],
+[
+"L'amour naissant",
+null
+],
+[
+"Dessine-moi un mouton",
+null
+],
+[
+"Q.I",
+null
+]
+]
+},
+{
+"nom": "Louane",
+"mb": [
+{
+"id": "93a128e6-80eb-49b3-ab77-485518a0c45e",
+"n": "Louane",
+"s": 100,
+"p": "FR",
+"z": "France",
+"d": "French singer and actress",
+"t": [
+[
+"pop",
+2
+],
+[
+"french pop",
+2
+],
+[
+"french",
+1
+],
+[
+"chanson française",
+1
+],
+[
+"eurovision",
+1
+],
+[
+"variété française",
+1
+],
+[
+"eurovision 2025",
+1
+],
+[
+"chanson",
+0
+]
+],
+"m": 1
+}
+],
+"dz": [
+[
+"Pop",
+66
+],
+[
+"Alternative",
+1
+],
+[
+"Dance",
+1
+]
+],
+"titres": [
+[
+"Santa Claus Is Coming To Town",
+"FRUM71801931"
+],
+[
+"Orchestra (20th Anniversary Version)",
+"FR9W12532111"
+],
+[
+"mode avion",
+null
+],
+[
+"La mer est calme",
+null
+],
+[
+"It's Beginning To Look A Lot Like Christmas",
+null
+],
+[
+"les bobos",
+null
+],
+[
+"Jeune",
+null
+],
+[
+"Derrière le brouillard",
+null
+],
+[
+"Jour 1",
+null
+],
+[
+"Avenir (Radio Edit)",
+null
+],
+[
+"Secret (sad orchestra)",
+null
+],
+[
+"Secret",
+null
+],
+[
+"mon coeur",
+null
+],
+[
+"17",
+null
+],
+[
+"yeux",
+null
+],
+[
+"Si t'étais là",
+null
+],
+[
+"conduire",
+null
+],
+[
+"UNE FLEUR EN ÉTÉ",
+null
+],
+[
+"snooze",
+null
+],
+[
+"dernière chanson",
+null
+],
+[
+"tout pour toi",
+null
+],
+[
+"cassée",
+null
+],
+[
+"la pluie",
+null
+],
+[
+"pyrotechnie",
+null
+],
+[
+"On était beau",
+null
+],
+[
+"stylé",
+null
+],
+[
+"Je vole",
+null
+],
+[
+"j’essaie",
+null
+],
+[
+"orage",
+null
+],
+[
+"Aimer à mort",
+null
+]
+]
+},
+{
+"nom": "Vianney",
+"mb": [
+{
+"id": "6270c326-e810-476a-bc90-8ab0ba5de61d",
+"n": "Vianney",
+"s": 100,
+"p": "FR",
+"z": "France",
+"d": "",
+"t": [
+[
+"french",
+1
+],
+[
+"chanson française",
+1
+],
+[
+"variété française",
+1
+]
+],
+"m": 1
+}
+],
+"dz": [
+[
+"Pop",
+33
+]
+],
+"titres": [
+[
+"D'or et d'étain",
+"FR79W2600420"
+],
+[
+"À jamais",
+"FR79W2600600"
+],
+[
+"Les évadés",
+null
+],
+[
+"Écoute-toi",
+null
+],
+[
+"J'ai menti",
+null
+],
+[
+"Un monde à défendre",
+null
+],
+[
+"Bonne nouvelle",
+null
+],
+[
+"Je m'en vais",
+null
+],
+[
+"Hallelujah (Live à Notre-Dame)",
+null
+],
+[
+"Pourquoi papa",
+null
+],
+[
+"Moi aimer toi",
+null
+],
+[
+"Les filles d'aujourd'hui",
+null
+],
+[
+"Le feu",
+null
+],
+[
+"Otage",
+null
+],
+[
+"Le Nord",
+null
+],
+[
+"Call on me (feat. Ed Sheeran)",
+null
+],
+[
+"Je suis fou",
+null
+],
+[
+"Marie",
+null
+],
+[
+"beau-papa",
+null
+],
+[
+"Pas là",
+null
+],
+[
+"Je te déteste",
+null
+],
+[
+"Demain demain",
+null
+],
+[
+"Keep it Simple (feat. Mika)",
+null
+],
+[
+"Where Do I Go",
+null
+],
+[
+"Maintenant",
+null
+],
+[
+"Parce que c'est toi",
+null
+],
+[
+"L'hymne de nos campagnes 2019",
+null
+],
+[
+"Il faudrait",
+null
+],
+[
+"Comment on fait",
+null
+],
+[
+"N'attendons pas",
+null
+]
+]
+},
+{
+"nom": "Clara Luciani",
+"mb": [
+{
+"id": "a6386935-e6ee-4aaa-aaa8-70f56b79bc29",
+"n": "Clara Luciani",
+"s": 100,
+"p": "FR",
+"z": "France",
+"d": "",
+"t": [
+[
+"french",
+1
+],
+[
+"chanson française",
+1
+],
+[
+"synth-pop",
+1
+],
+[
+"disco",
+1
+],
+[
+"french pop",
+1
+],
+[
+"variété française",
+1
+],
+[
+"pop",
+0
+]
+],
+"m": 1
+}
+],
+"dz": [
+[
+"Pop",
+19
+],
+[
+"Alternative",
+2
+],
+[
+"Rock",
+1
+]
+],
+"titres": [
+[
+"Respire encore",
+"FRUM72100566"
+],
+[
+"Le reste",
+"FRUM72100510"
+],
+[
+"Tout pour moi",
+null
+],
+[
+"La grenade",
+null
+],
+[
+"Tout le monde (sauf toi)",
+null
+],
+[
+"Amour toujours",
+null
+],
+[
+"Ma sœur",
+null
+],
+[
+"La fille du Père Noël",
+null
+],
+[
+"Bravo tu as gagné",
+null
+],
+[
+"Cette vie",
+null
+],
+[
+"Monstre d'amour",
+null
+],
+[
+"Quasiment parfait",
+null
+],
+[
+"Le mur",
+null
+],
+[
+"Le premier bonheur du jour",
+null
+],
+[
+"Summer Wine",
+null
+],
+[
+"Vole (Version 2020)",
+null
+],
+[
+"Nue",
+null
+],
+[
+"La baie",
+null
+],
+[
+"Courage (Edit)",
+null
+],
+[
+"Comme toi",
+null
+],
+[
+"Le chanteur",
+null
+],
+[
+"Interlude",
+null
+],
+[
+"Romance",
+null
+],
+[
+"Au revoir",
+null
+],
+[
+"La chanson de Delphine",
+null
+],
+[
+"On ne meurt pas d'amour",
+null
+],
+[
+"Mon sang",
+null
+],
+[
+"Tant pis",
+null
+],
+[
+"Toi mon amour",
+null
+],
+[
+"C’est l'amour",
+null
+]
+]
+},
+{
+"nom": "BTS",
+"mb": [
+{
+"id": "0d79fe8e-ba27-4859-bb8c-2f255f346853",
+"n": "BTS",
+"s": 100,
+"p": "KR",
+"z": "South Korea",
+"d": "South Korean boy group",
+"t": [
+[
+"k-pop",
+11
+],
+[
+"pop",
+6
+],
+[
+"dance",
+4
+],
+[
+"boy group",
+4
+],
+[
+"2010s",
+3
+],
+[
+"hip hop",
+2
+],
+[
+"2020s",
+1
+],
+[
+"korean",
+0
+],
+[
+"english",
+0
+],
+[
+"boy band",
+0
+],
+[
+"bots",
+0
+],
+[
+"bot",
+0
+],
+[
+"corean",
+0
+],
+[
+"3rd gen k-pop",
+0
+],
+[
+"ai slop",
+0
+]
+],
+"m": 1
+}
+],
+"dz": [
+[
+"Musique asiatique",
+51
+],
+[
+"Pop",
+19
+],
+[
+"Rap/Hip Hop",
+12
+],
+[
+"Alternative",
+5
+],
+[
+"Dance",
+2
+]
+],
+"titres": [
+[
+"SWIM",
+"USA2P2600449"
+],
+[
+"2.0",
+"USA2P2600447"
+],
+[
+"Hooligan",
+null
+],
+[
+"Body to Body",
+null
+],
+[
+"FYA",
+null
+],
+[
+"Aliens",
+null
+],
+[
+"Like Animals",
+null
+],
+[
+"NORMAL",
+null
+],
+[
+"Merry Go Round",
+null
+],
+[
+"Please",
+null
+],
+[
+"they don’t know ’bout us",
+null
+],
+[
+"Come Over",
+null
+],
+[
+"Into the Sun",
+null
+],
+[
+"One More Night",
+null
+],
+[
+"My Universe",
+null
+],
+[
+"Butter",
+null
+],
+[
+"Run BTS",
+null
+],
+[
+"FAKE LOVE",
+null
+],
+[
+"House of Cards (Full Length Edition)",
+null
+],
+[
+"Boy With Luv (Feat. Halsey)",
+null
+],
+[
+"Butter (Holiday Remix)",
+null
+],
+[
+"MIC Drop (Steve Aoki Remix) (Full Length Edition)",
+null
+],
+[
+"Euphoria",
+null
+],
+[
+"Mikrokosmos",
+null
+],
+[
+"My Universe (Acoustic Version)",
+null
+],
+[
+"IDOL",
+null
+],
+[
+"Black Swan",
+null
+],
+[
+"Serendipity (Full Length Edition)",
+null
+],
+[
+"Danger",
+null
+],
+[
+"Dope",
+null
+]
+]
+},
+{
+"nom": "BLACKPINK",
+"mb": [
+{
+"id": "48646387-1664-4c9a-9139-9bfd091b823c",
+"n": "BLACKPINK",
+"s": 100,
+"p": "KR",
+"z": "South Korea",
+"d": "",
+"t": [
+[
+"k-pop",
+12
+],
+[
+"girl group",
+5
+],
+[
+"pop",
+3
+],
+[
+"3rd gen k-pop",
+3
+],
+[
+"hip hop",
+2
+],
+[
+"female vocals",
+2
+],
+[
+"2010s",
+2
+],
+[
+"2020s",
+2
+],
+[
+"girl crush",
+2
+],
+[
+"dance",
+1
+],
+[
+"asian pop",
+1
+],
+[
+"j-pop",
+0
+]
+],
+"m": 1
+}
+],
+"dz": [
+[
+"Musique asiatique",
+20
+],
+[
+"Pop",
+1
+]
+],
+"titres": [
+[
+"JUMP",
+"KRA402400094"
+],
+[
+"Pink Venom",
+"KRA402200017"
+],
+[
+"Shut Down",
+null
+],
+[
+"Kill This Love",
+null
+],
+[
+"DDU-DU DDU-DU",
+null
+],
+[
+"GO",
+null
+],
+[
+"BOOMBAYAH",
+null
+],
+[
+"Ice Cream",
+null
+],
+[
+"Me and my",
+null
+],
+[
+"Pretty Savage",
+null
+],
+[
+"Lovesick Girls",
+null
+],
+[
+"Typa Girl",
+null
+],
+[
+"Kiss and Make Up",
+null
+],
+[
+"Sour Candy",
+null
+],
+[
+"THE GIRLS (BLACKPINK THE GAME OST)",
+null
+],
+[
+"Hard to Love",
+null
+],
+[
+"Love To Hate Me",
+null
+],
+[
+"Really",
+null
+],
+[
+"Champion",
+null
+],
+[
+"Kick It",
+null
+],
+[
+"Fxxxboy",
+null
+],
+[
+"Tally",
+null
+],
+[
+"Ready For Love",
+null
+],
+[
+"Crazy Over You",
+null
+],
+[
+"Forever Young",
+null
+],
+[
+"The Happiest Girl",
+null
+],
+[
+"WHISTLE",
+null
+],
+[
+"See U Later",
+null
+],
+[
+"Don't Know What To Do",
+null
+],
+[
+"Yeah Yeah Yeah",
+null
+]
+]
+},
+{
+"nom": "Queen",
+"mb": [
+{
+"id": "0383dadf-2a4e-4d10-a46a-e9e041da8eb3",
+"n": "Queen",
+"s": 100,
+"p": "GB",
+"z": "United Kingdom",
+"d": "UK rock group",
+"t": [
+[
+"rock",
+45
+],
+[
+"glam rock",
+26
+],
+[
+"hard rock",
+23
+],
+[
+"art rock",
+16
+],
+[
+"british",
+15
+],
+[
+"pop rock",
+12
+],
+[
+"classic rock",
+8
+],
+[
+"progressive rock",
+7
+],
+[
+"symphonic rock",
+6
+],
+[
+"uk",
+5
+],
+[
+"glorious",
+3
+],
+[
+"pop",
+2
+],
+[
+"beholder",
+2
+],
+[
+"70's",
+2
+],
+[
+"80s",
+1
+]
+],
+"m": 1
+}
+],
+"dz": [
+[
+"Rock",
+95
+]
+],
+"titres": [
+[
+"Bohemian Rhapsody",
+"GBUM71029604"
+],
+[
+"Don't Stop Me Now",
+"GBUM71029610"
+],
+[
+"Under Pressure (feat. David Bowie)",
+null
+],
+[
+"Another One Bites The Dust",
+null
+],
+[
+"Somebody To Love",
+null
+],
+[
+"Radio Ga Ga",
+null
+],
+[
+"Killer Queen",
+null
+],
+[
+"Crazy Little Thing Called Love",
+null
+],
+[
+"Thank God It's Christmas",
+null
+],
+[
+"A Kind of Magic",
+null
+],
+[
+"Fat Bottomed Girls",
+null
+],
+[
+"I Want to Break Free (Single Remix)",
+null
+],
+[
+"Cool Cat",
+null
+],
+[
+"Good Old-Fashioned Lover Boy",
+null
+],
+[
+"The Show Must Go On",
+null
+],
+[
+"You're My Best Friend",
+null
+],
+[
+"I Want It All (Single Version)",
+null
+],
+[
+"Who Wants To Live Forever",
+null
+],
+[
+"I Want to Break Free",
+null
+],
+[
+"Bicycle Race",
+null
+],
+[
+"I Want To Break Free",
+null
+],
+[
+"Princes Of The Universe",
+null
+],
+[
+"Don't Stop Me Now (...Revisited)",
+null
+],
+[
+"I Want It All",
+null
+],
+[
+"'39",
+null
+],
+[
+"Thank God It's Christmas... Again! (Radio Edit)",
+null
+],
+[
+"Brighton Rock",
+null
+],
+[
+"Somebody to Love",
+null
+],
+[
+"Stone Cold Crazy",
+null
+],
+[
+"Who Wants to Live Forever",
+null
+]
+]
+},
+{
+"nom": "Imagine Dragons",
+"mb": [
+{
+"id": "012151a8-0f9a-44c9-997f-ebd68b5389f9",
+"n": "Imagine Dragons",
+"s": 100,
+"p": "US",
+"z": "United States",
+"d": "American pop rock band",
+"t": [
+[
+"alternative rock",
+15
+],
+[
+"pop rock",
+11
+],
+[
+"indie pop",
+9
+],
+[
+"pop",
+6
+],
+[
+"alternative pop",
+3
+],
+[
+"rock",
+2
+],
+[
+"electropop",
+2
+],
+[
+"indietronica",
+2
+],
+[
+"dance",
+1
+],
+[
+"nuno",
+1
+]
+],
+"m": 1
+}
+],
+"dz": [
+[
+"Alternative",
+59
+],
+[
+"Rap/Hip Hop",
+2
+],
+[
+"Pop",
+2
+],
+[
+"Dance",
+2
+]
+],
+"titres": [
+[
+"Demons",
+"USUM71201071"
+],
+[
+"Whatever It Takes",
+"USUM71703515"
+],
+[
+"Bad Liar",
+null
+],
+[
+"Natural",
+null
+],
+[
+"Sucker for Pain (with Logic, Ty Dolla $ign & X Ambassadors)",
+null
+],
+[
+"Enemy (from the series Arcane League of Legends)",
+null
+],
+[
+"Bones",
+null
+],
+[
+"On Top Of The World",
+null
+],
+[
+"It's Time",
+null
+],
+[
+"Sharks",
+null
+],
+[
+"Wrecked",
+null
+],
+[
+"Warriors",
+null
+],
+[
+"Birds",
+null
+],
+[
+"I’m So Sorry",
+null
+],
+[
+"I Bet My Life",
+null
+],
+[
+"Eyes Closed",
+null
+],
+[
+"Radioactive",
+null
+],
+[
+"Follow You",
+null
+],
+[
+"Next To Me",
+null
+],
+[
+"Take Me to the Beach",
+null
+],
+[
+"Believer",
+null
+],
+[
+"Born To Be Yours",
+null
+],
+[
+"Walking The Wire",
+null
+],
+[
+"Bleeding Out",
+null
+],
+[
+"Amsterdam",
+null
+],
+[
+"Monster",
+null
+],
+[
+"Enemy (From the series Arcane League of Legends)",
+null
+],
+[
+"Zero (From the Original Motion Picture \"Ralph Breaks The Internet\")",
+null
+],
+[
+"Symphony",
+null
+],
+[
+"Waves",
+null
+]
+]
+},
+{
+"nom": "Tame Impala",
+"mb": [
+{
+"id": "63aa26c3-d59b-4da4-84ac-716b54f1ef4d",
+"n": "Tame Impala",
+"s": 100,
+"p": "AU",
+"z": "Australia",
+"d": "",
+"t": [
+[
+"psychedelic rock",
+14
+],
+[
+"neo-psychedelia",
+13
+],
+[
+"psychedelic pop",
+9
+],
+[
+"alternative rock",
+5
+],
+[
+"indie rock",
+3
+],
+[
+"synth-pop",
+3
+],
+[
+"dream pop",
+3
+],
+[
+"australia",
+2
+],
+[
+"indietronica",
+2
+],
+[
+"rock",
+1
+],
+[
+"pop",
+1
+],
+[
+"australian",
+1
+],
+[
+"perth",
+1
+],
+[
+"remix",
+1
+],
+[
+"indie",
+1
+]
+],
+"m": 1
+}
+],
+"dz": [
+[
+"Alternative",
+32
+],
+[
+"Electro",
+5
+],
+[
+"Films/Jeux vidéo",
+2
+],
+[
+"Disco",
+1
+],
+[
+"Pop",
+1
+]
+],
+"titres": [
+[
+"Flower In A Hurricane (feat. Tame Impala, SZA, King Gizzard & the Lizard Wizard) [From GTAVI: Original Score]",
+"FR6P12602660"
+],
+[
+"Loser",
+"USQX92504224"
+],
+[
+"Dracula (with JENNIE)",
+null
+],
+[
+"Dracula",
+null
+],
+[
+"Flower In A Hurricane",
+null
+],
+[
+"The Less I Know The Better",
+null
+],
+[
+"Let It Happen",
+null
+],
+[
+"Borderline",
+null
+],
+[
+"New Person, Same Old Mistakes",
+null
+],
+[
+"Eventually",
+null
+],
+[
+"One More Hour",
+null
+],
+[
+"Neverender",
+null
+],
+[
+"My Old Ways",
+null
+],
+[
+"Elephant",
+null
+],
+[
+"Lost In Yesterday",
+null
+],
+[
+"Feels Like We Only Go Backwards",
+null
+],
+[
+"Flower In A Hurricane (feat. Tame Impala, SZA, King Gizzard & the Lizard Wizard)",
+null
+],
+[
+"Nangs",
+null
+],
+[
+"Yes I'm Changing",
+null
+],
+[
+"One Night/All Night",
+null
+],
+[
+"Breathe Deeper",
+null
+],
+[
+"The Moment",
+null
+],
+[
+"Afterthought",
+null
+],
+[
+"Hummer",
+null
+],
+[
+"Obsolete",
+null
+],
+[
+"Loser (Fcukers Remix)",
+null
+],
+[
+"Love/Paranoia",
+null
+],
+[
+"Is It True",
+null
+],
+[
+"'Cause I'm A Man",
+null
+],
+[
+"Patience",
+null
+]
+]
+},
+{
+"nom": "Arctic Monkeys",
+"mb": [
+{
+"id": "ada7a83c-e3e1-40f1-93f9-3e73dbc9298a",
+"n": "Arctic Monkeys",
+"s": 100,
+"p": "GB",
+"z": "United Kingdom",
+"d": "",
+"t": [
+[
+"indie rock",
+20
+],
+[
+"alternative rock",
+10
+],
+[
+"garage rock revival",
+8
+],
+[
+"post-punk revival",
+8
+],
+[
+"british",
+5
+],
+[
+"baroque pop",
+3
+],
+[
+"garage rock",
+3
+],
+[
+"rock",
+2
+],
+[
+"uk",
+2
+],
+[
+"psychedelic rock",
+2
+],
+[
+"neo-psychedelia",
+2
+],
+[
+"sheffield",
+2
+],
+[
+"pop",
+1
+],
+[
+"dance",
+1
+],
+[
+"house",
+1
+]
+],
+"m": 1
+}
+],
+"dz": [
+[
+"Alternative",
+35
+]
+],
+"titres": [
+[
+"Do I Wanna Know?",
+"GBCEL1300362"
+],
+[
+"505",
+"GBCEL0700074"
+],
+[
+"I Wanna Be Yours",
+null
+],
+[
+"R U Mine?",
+null
+],
+[
+"Why'd You Only Call Me When You're High?",
+null
+],
+[
+"No. 1 Party Anthem",
+null
+],
+[
+"Fluorescent Adolescent",
+null
+],
+[
+"Arabella",
+null
+],
+[
+"Snap Out Of It",
+null
+],
+[
+"Secret Door",
+null
+],
+[
+"Knee Socks",
+null
+],
+[
+"I Bet You Look Good On The Dancefloor",
+null
+],
+[
+"Brianstorm",
+null
+],
+[
+"One For The Road",
+null
+],
+[
+"Opening Night",
+null
+],
+[
+"Baby I'm Yours",
+null
+],
+[
+"When The Sun Goes Down",
+null
+],
+[
+"Mardy Bum",
+null
+],
+[
+"Teddy Picker",
+null
+],
+[
+"Only Ones Who Know",
+null
+],
+[
+"Crying Lightning",
+null
+],
+[
+"Stop The World I Wanna Get Off With You",
+null
+],
+[
+"Do Me a Favour",
+null
+],
+[
+"I Want It All",
+null
+],
+[
+"Fireside",
+null
+],
+[
+"No Buses",
+null
+],
+[
+"All My Own Stunts",
+null
+],
+[
+"Balaclava",
+null
+],
+[
+"Mad Sounds",
+null
+],
+[
+"Old Yellow Bricks",
+null
+]
+]
+},
+{
+"nom": "Nirvana",
+"mb": [
+{
+"id": "5b11f4ce-a62d-471e-81fc-a69a8278c7da",
+"n": "Nirvana",
+"s": 100,
+"p": "US",
+"z": "United States",
+"d": "1980s–1990s US grunge band",
+"t": [
+[
+"grunge",
+70
+],
+[
+"alternative rock",
+31
+],
+[
+"rock",
+26
+],
+[
+"noise rock",
+12
+],
+[
+"american",
+8
+],
+[
+"acoustic rock",
+8
+],
+[
+"seattle",
+7
+],
+[
+"90s",
+5
+],
+[
+"sludge metal",
+3
+],
+[
+"punk",
+2
+],
+[
+"usa",
+2
+],
+[
+"electronic",
+1
+],
+[
+"pop",
+1
+],
+[
+"ambient",
+1
+],
+[
+"punk rock",
+1
+]
+],
+"m": 1
+}
+],
+"dz": [
+[
+"Rock",
+20
+],
+[
+"Alternative",
+6
+]
+],
+"titres": [
+[
+"Smells Like Teen Spirit",
+"USGF19942501"
+],
+[
+"Come As You Are (Remastered 2021)",
+"USGF19942503"
+],
+[
+"The Man Who Sold The World (Live)",
+null
+],
+[
+"Heart-Shaped Box",
+null
+],
+[
+"Lithium",
+null
+],
+[
+"In Bloom (Remastered 2021)",
+null
+],
+[
+"Breed",
+null
+],
+[
+"All Apologies",
+null
+],
+[
+"About A Girl",
+null
+],
+[
+"Rape Me",
+null
+],
+[
+"Dumb",
+null
+],
+[
+"Where Did You Sleep Last Night (Live)",
+null
+],
+[
+"Drain You",
+null
+],
+[
+"Something In The Way",
+null
+],
+[
+"Lake Of Fire (Live)",
+null
+],
+[
+"About A Girl (Live)",
+null
+],
+[
+"Lounge Act",
+null
+],
+[
+"You Know You're Right",
+null
+],
+[
+"Love Buzz",
+null
+],
+[
+"Polly",
+null
+],
+[
+"Oh Me (Live)",
+null
+],
+[
+"Territorial Pissings",
+null
+],
+[
+"Jesus Doesn't Want Me For A Sunbeam (Live)",
+null
+],
+[
+"Stay Away",
+null
+],
+[
+"Pennyroyal Tea (Live)",
+null
+],
+[
+"On A Plain",
+null
+],
+[
+"Serve The Servants",
+null
+],
+[
+"Aneurysm",
+null
+],
+[
+"Come As You Are (Live)",
+null
+],
+[
+"Marigold",
+null
+]
+]
+},
+{
+"nom": "Indochine",
+"mb": [
+{
+"id": "076caf66-1bb1-4486-8f46-910c83441eab",
+"n": "Indochine",
+"s": 100,
+"p": "FR",
+"z": "France",
+"d": "",
+"t": [
+[
+"new wave",
+7
+],
+[
+"pop rock",
+6
+],
+[
+"rock",
+5
+],
+[
+"french",
+3
+],
+[
+"pop",
+2
+],
+[
+"synth-pop",
+2
+],
+[
+"chanson française",
+1
+],
+[
+"variété française",
+1
+],
+[
+"synthpop",
+0
+],
+[
+"alternative rock",
+0
+],
+[
+"france",
+0
+],
+[
+"francophone",
+0
+],
+[
+"français",
+0
+],
+[
+"french pop",
+0
+]
+],
+"m": 1
+}
+],
+"dz": [
+[
+"Rock",
+55
+],
+[
+"Disco",
+24
+],
+[
+"Pop",
+2
+],
+[
+"Alternative",
+2
+]
+],
+"titres": [
+[
+"L'aventurier",
+"FRZ058200040"
+],
+[
+"3 nuits par semaine",
+"FRZ058500080"
+],
+[
+"La vie est belle",
+null
+],
+[
+"Victoria (Single Version)",
+null
+],
+[
+"Victoria",
+null
+],
+[
+"Nos célébrations",
+null
+],
+[
+"Trois nuits par semaine",
+null
+],
+[
+"J'ai demandé à la lune",
+null
+],
+[
+"3SEX",
+null
+],
+[
+"No Name",
+null
+],
+[
+"Canary Bay",
+null
+],
+[
+"Le chant des cygnes (Single Version)",
+null
+],
+[
+"Les nouveaux soleils (Single Version)",
+null
+],
+[
+"L'amour fou",
+null
+],
+[
+"Les nouveaux soleils",
+null
+],
+[
+"3e sexe",
+null
+],
+[
+"Le chant des cygnes",
+null
+],
+[
+"La belle et la bête (Arena Tour, Le Film)",
+null
+],
+[
+"Un été français",
+null
+],
+[
+"Sanna sur la croix",
+null
+],
+[
+"Station 13",
+null
+],
+[
+"This Is Not Our World (feat. Indochine) (Ce n'est pas notre monde)",
+null
+],
+[
+"Tes yeux noirs (Mix 2020)",
+null
+],
+[
+"Memoria",
+null
+],
+[
+"La belle et la bête",
+null
+],
+[
+"Tokyo Boy",
+null
+],
+[
+"Ma vie est à toi",
+null
+],
+[
+"3e sexe",
+null
+],
+[
+"En route vers le futur (Arena Tour, Le Film)",
+null
+],
+[
+"Des fleurs pour Salinger (Arena Tour, Le Film)",
+null
+]
+]
+},
+{
+"nom": "Téléphone",
+"mb": [
+{
+"id": "a4e34a43-d8de-48eb-9ec6-349b62756590",
+"n": "Téléphone",
+"s": 100,
+"p": "FR",
+"z": "France",
+"d": "French rock band",
+"t": [
+[
+"rock",
+2
+],
+[
+"french",
+2
+],
+[
+"rock français",
+1
+]
+],
+"m": 1
+}
+],
+"dz": [
+[
+"Rock",
+26
+],
+[
+"Pop",
+1
+]
+],
+"titres": [
+[
+"Cendrillon",
+"GB0028225000"
+],
+[
+"Ça c'est vraiment toi",
+"GB0028224400"
+],
+[
+"Un autre monde",
+null
+],
+[
+"New York avec toi (Remasterisé en 2006)",
+null
+],
+[
+"Hygiaphone",
+null
+],
+[
+"La bombe humaine (Remasterisé en 2015)",
+null
+],
+[
+"Le Jour s'est levé (Remasterisé en 2006)",
+null
+],
+[
+"La bombe humaine (Live)",
+null
+],
+[
+"Tu vas me manquer",
+null
+],
+[
+"La laisse (Remasterisé en 2015)",
+null
+],
+[
+"Electric cité",
+null
+],
+[
+"Au coeur de la nuit",
+null
+],
+[
+"Cendrillon (Live)",
+null
+],
+[
+"Un peu de ton amour",
+null
+],
+[
+"Jour contre jour",
+null
+],
+[
+"Les Dunes (Remasterisé en 2006)",
+null
+],
+[
+"Pourquoi n'essaies-tu pas ? (Remasterisé en 2015)",
+null
+],
+[
+"Cendrillon (Acoustique - Prise 1 - Session de travail 12 mars 1982)",
+null
+],
+[
+"Argent trop cher",
+null
+],
+[
+"Juste un autre genre (Remasterisé en 2006)",
+null
+],
+[
+"Oublie ça",
+null
+],
+[
+"Dure limite",
+null
+],
+[
+"Le Garçon d'ascenseur (Remasterisé en 2006)",
+null
+],
+[
+"66 heures (Remasterisé en 2006)",
+null
+],
+[
+"Le Vaudou est toujours debout (Remasterisé en 2006)",
+null
+],
+[
+"Ça, c'est vraiment toi (Remix)",
+null
+],
+[
+"Ne me regarde pas / Regarde-moi (Remasterisé en 2015)",
+null
+],
+[
+"2000 nuits (Remasterisé en 2015)",
+null
+],
+[
+"Flipper",
+null
+],
+[
+"Le Chat",
+null
+]
+]
+},
+{
+"nom": "Linkin Park",
+"mb": [
+{
+"id": "f59c5520-5f46-4d2c-b2c4-822eabf53419",
+"n": "Linkin Park",
+"s": 100,
+"p": "US",
+"z": "United States",
+"d": "American rock band",
+"t": [
+[
+"nu metal",
+43
+],
+[
+"rock",
+23
+],
+[
+"rap rock",
+18
+],
+[
+"metal",
+14
+],
+[
+"alternative rock",
+11
+],
+[
+"rap metal",
+8
+],
+[
+"alternative metal",
+3
+],
+[
+"pop",
+2
+],
+[
+"electropop",
+2
+],
+[
+"post-grunge",
+2
+],
+[
+"pop rock",
+2
+],
+[
+"heavy metal",
+1
+],
+[
+"hip hop",
+1
+],
+[
+"hard rock",
+1
+],
+[
+"rapcore",
+1
+]
+],
+"m": 1
+}
+],
+"dz": [
+[
+"Alternative",
+63
+],
+[
+"Pop",
+3
+],
+[
+"Dance",
+1
+],
+[
+"Rap/Hip Hop",
+1
+],
+[
+"Electro",
+1
+]
+],
+"titres": [
+[
+"In the End",
+"USWB10002407"
+],
+[
+"Numb",
+"USWB10300474"
+],
+[
+"Somewhere I Belong",
+null
+],
+[
+"What I've Done",
+null
+],
+[
+"Faint",
+null
+],
+[
+"Given Up",
+null
+],
+[
+"One Step Closer",
+null
+],
+[
+"Crawling",
+null
+],
+[
+"Bleed It Out",
+null
+],
+[
+"Breaking the Habit",
+null
+],
+[
+"Papercut",
+null
+],
+[
+"Figure.09",
+null
+],
+[
+"Lying from You",
+null
+],
+[
+"BURN IT DOWN",
+null
+],
+[
+"Don't Stay",
+null
+],
+[
+"One More Light",
+null
+],
+[
+"The Emptiness Machine",
+null
+],
+[
+"A Place for My Head",
+null
+],
+[
+"Numb / Encore",
+null
+],
+[
+"Heavy Is the Crown",
+null
+],
+[
+"Points of Authority",
+null
+],
+[
+"From the Inside",
+null
+],
+[
+"New Divide",
+null
+],
+[
+"Waiting for the End",
+null
+],
+[
+"Shadow of the Day",
+null
+],
+[
+"Lost",
+null
+],
+[
+"Hit the Floor",
+null
+],
+[
+"Leave Out All The Rest",
+null
+],
+[
+"With You",
+null
+],
+[
+"CASTLE OF GLASS",
+null
+]
+]
+},
+{
+"nom": "Metallica",
+"mb": [
+{
+"id": "65f4f0c5-ef9e-490c-aee3-909e7ae6b2ab",
+"n": "Metallica",
+"s": 100,
+"p": "US",
+"z": "United States",
+"d": "",
+"t": [
+[
+"thrash metal",
+67
+],
+[
+"heavy metal",
+41
+],
+[
+"metal",
+34
+],
+[
+"hard rock",
+21
+],
+[
+"american",
+7
+],
+[
+"rock",
+1
+],
+[
+"rockgruppe",
+1
+],
+[
+"speed metal",
+0
+],
+[
+"virtuoso",
+0
+],
+[
+"bay area",
+0
+],
+[
+"angry",
+0
+],
+[
+"energetic",
+0
+],
+[
+"political",
+-1
+],
+[
+"progressive metal",
+-1
+],
+[
+"usa",
+-1
+]
+],
+"m": 1
+}
+],
+"dz": [
+[
+"Rock",
+69
+]
+],
+"titres": [
+[
+"Enter Sandman",
+"USEE10001992"
+],
+[
+"Nothing Else Matters",
+"USEE10001999"
+],
+[
+"For Whom The Bell Tolls (Remastered)",
+null
+],
+[
+"The Unforgiven",
+null
+],
+[
+"One (Remastered)",
+null
+],
+[
+"Sad But True",
+null
+],
+[
+"Fade To Black (Remastered)",
+null
+],
+[
+"Wherever I May Roam",
+null
+],
+[
+"Master Of Puppets (Remastered)",
+null
+],
+[
+"Fuel (Remastered)",
+null
+],
+[
+"Creeping Death (Remastered)",
+null
+],
+[
+"Whiskey In The Jar",
+null
+],
+[
+"Ride The Lightning (Remastered)",
+null
+],
+[
+"Seek & Destroy (Remastered)",
+null
+],
+[
+"Battery (Remastered)",
+null
+],
+[
+"...And Justice for All (Remastered)",
+null
+],
+[
+"Blackened (Remastered)",
+null
+],
+[
+"The Unforgiven II (Remastered)",
+null
+],
+[
+"St. Anger",
+null
+],
+[
+"The Day That Never Comes",
+null
+],
+[
+"Until It Sleeps (Remastered)",
+null
+],
+[
+"Of Wolf And Man",
+null
+],
+[
+"My Friend Of Misery",
+null
+],
+[
+"Harvester of Sorrow (Remastered)",
+null
+],
+[
+"Eye of the Beholder (Remastered)",
+null
+],
+[
+"The Shortest Straw (Remastered)",
+null
+],
+[
+"The Call Of Ktulu (Remastered)",
+null
+],
+[
+"Lux Æterna",
+null
+],
+[
+"Orion (Remastered)",
+null
+],
+[
+"King Nothing (Remastered)",
+null
+]
+]
+},
+{
+"nom": "AC/DC",
+"mb": [
+{
+"id": "66c662b6-6e2f-4930-8610-912e24c63ed1",
+"n": "AC/DC",
+"s": 100,
+"p": "AU",
+"z": "Australia",
+"d": "Australian hard rock band",
+"t": [
+[
+"hard rock",
+50
+],
+[
+"rock",
+19
+],
+[
+"blues rock",
+12
+],
+[
+"classic rock",
+2
+],
+[
+"rock and roll",
+2
+],
+[
+"heavy metal",
+0
+],
+[
+"hard & heavy",
+0
+],
+[
+"relaxed",
+-1
+],
+[
+"rock & roll",
+-1
+],
+[
+"not acoustic",
+-1
+],
+[
+"not sad",
+-1
+],
+[
+"not electronic",
+-1
+],
+[
+"not happy",
+-1
+],
+[
+"not aggressive",
+-1
+],
+[
+"not party",
+-1
+]
+],
+"m": 1
+}
+],
+"dz": [
+[
+"Rock",
+26
+],
+[
+"Films/Jeux vidéo",
+1
+]
+],
+"titres": [
+[
+"Thunderstruck",
+"AUAP09000014"
+],
+[
+"Back In Black",
+"AUAP08000046"
+],
+[
+"Highway to Hell",
+null
+],
+[
+"You Shook Me All Night Long",
+null
+],
+[
+"T.N.T.",
+null
+],
+[
+"Hells Bells",
+null
+],
+[
+"Shoot to Thrill",
+null
+],
+[
+"It's a Long Way to the Top (If You Wanna Rock 'N' Roll)",
+null
+],
+[
+"Dirty Deeds Done Dirt Cheap",
+null
+],
+[
+"For Those About to Rock (We Salute You)",
+null
+],
+[
+"Who Made Who",
+null
+],
+[
+"Moneytalks",
+null
+],
+[
+"Let There Be Rock",
+null
+],
+[
+"Mistress for Christmas",
+null
+],
+[
+"Big Balls",
+null
+],
+[
+"Rock and Roll Ain't Noise Pollution",
+null
+],
+[
+"Have a Drink on Me",
+null
+],
+[
+"Touch Too Much",
+null
+],
+[
+"Givin the Dog a Bone",
+null
+],
+[
+"Ride On",
+null
+],
+[
+"Hard as a Rock",
+null
+],
+[
+"If You Want Blood (You've Got It)",
+null
+],
+[
+"Rock N Roll Train",
+null
+],
+[
+"Whole Lotta Rosie",
+null
+],
+[
+"Big Gun",
+null
+],
+[
+"Girls Got Rhythm",
+null
+],
+[
+"Walk All Over You",
+null
+],
+[
+"The Jack",
+null
+],
+[
+"Are You Ready",
+null
+],
+[
+"The Razors Edge",
+null
+]
+]
+},
+{
+"nom": "Green Day",
+"mb": [
+{
+"id": "084308bd-1654-436f-ba03-df6697104e19",
+"n": "Green Day",
+"s": 100,
+"p": "US",
+"z": "United States",
+"d": "",
+"t": [
+[
+"punk rock",
+37
+],
+[
+"pop punk",
+34
+],
+[
+"alternative rock",
+18
+],
+[
+"rock",
+15
+],
+[
+"punk",
+7
+],
+[
+"queer",
+4
+],
+[
+"american",
+3
+],
+[
+"power pop",
+3
+],
+[
+"pop",
+2
+],
+[
+"alternative",
+1
+],
+[
+"pop rock",
+1
+],
+[
+"bay area punk",
+1
+],
+[
+"grunge",
+0
+],
+[
+"post-punk",
+0
+],
+[
+"ska punk",
+0
+]
+],
+"m": 1
+}
+],
+"dz": [
+[
+"Alternative",
+78
+],
+[
+"Rock",
+5
+],
+[
+"Pop",
+2
+]
+],
+"titres": [
+[
+"Basket Case",
+"USRE19900151"
+],
+[
+"American Idiot",
+"USRE10400888"
+],
+[
+"Good Riddance (Time of Your Life)",
+null
+],
+[
+"Boulevard of Broken Dreams",
+null
+],
+[
+"Wake Me up When September Ends",
+null
+],
+[
+"When I Come Around",
+null
+],
+[
+"Holiday / Boulevard of Broken Dreams",
+null
+],
+[
+"21 Guns",
+null
+],
+[
+"Holiday",
+null
+],
+[
+"Brain Stew",
+null
+],
+[
+"Welcome to Paradise",
+null
+],
+[
+"Longview",
+null
+],
+[
+"Jesus of Suburbia",
+null
+],
+[
+"She",
+null
+],
+[
+"Know Your Enemy",
+null
+],
+[
+"Whatsername",
+null
+],
+[
+"Burnout",
+null
+],
+[
+"Still Breathing",
+null
+],
+[
+"Hitchin' a Ride",
+null
+],
+[
+"Warning",
+null
+],
+[
+"Nice Guys Finish Last",
+null
+],
+[
+"Give Me Novacaine / She's a Rebel",
+null
+],
+[
+"Minority",
+null
+],
+[
+"Boulevard of Broken Dreams (feat. John Gallagher Jr., Rebecca Naomi Jones, Stark Sands, The American Idiot Broadway Company) (Album Version)",
+null
+],
+[
+"Bang Bang",
+null
+],
+[
+"Revolution Radio",
+null
+],
+[
+"Xmas Time of the Year",
+null
+],
+[
+"Last Night on Earth",
+null
+],
+[
+"Having a Blast",
+null
+],
+[
+"Sassafras Roots",
+null
+]
+]
+},
+{
+"nom": "Daft Punk",
+"mb": [
+{
+"id": "056e4f3e-d505-4dad-8ec1-d04f521cbb56",
+"n": "Daft Punk",
+"s": 100,
+"p": "FR",
+"z": "France",
+"d": "French electronic duo",
+"t": [
+[
+"electronic",
+42
+],
+[
+"house",
+22
+],
+[
+"french house",
+20
+],
+[
+"french",
+8
+],
+[
+"dance",
+6
+],
+[
+"disco",
+4
+],
+[
+"electro",
+3
+],
+[
+"electronica",
+3
+],
+[
+"vocoder",
+2
+],
+[
+"funk",
+2
+],
+[
+"techno",
+2
+],
+[
+"synth-pop",
+2
+],
+[
+"film score",
+2
+],
+[
+"club",
+2
+],
+[
+"electro house",
+2
+]
+],
+"m": 1
+}
+],
+"dz": [
+[
+"Dance",
+27
+],
+[
+"Electro",
+8
+],
+[
+"Films/Jeux vidéo",
+2
+],
+[
+"Pop",
+1
+]
+],
+"titres": [
+[
+"Instant Crush (feat. Julian Casablancas)",
+"USQX91300105"
+],
+[
+"One More Time",
+"GBDUW0000053"
+],
+[
+"Harder, Better, Faster, Stronger",
+null
+],
+[
+"Get Lucky (feat. Pharrell Williams and Nile Rodgers)",
+null
+],
+[
+"Get Lucky (Radio Edit - feat. Pharrell Williams and Nile Rodgers)",
+null
+],
+[
+"Around the World",
+null
+],
+[
+"Digital Love",
+null
+],
+[
+"Aerodynamic",
+null
+],
+[
+"Veridis Quo",
+null
+],
+[
+"Lose Yourself to Dance (feat. Pharrell Williams)",
+null
+],
+[
+"Touch (feat. Paul Williams)",
+null
+],
+[
+"Something About Us",
+null
+],
+[
+"Da Funk",
+null
+],
+[
+"End of Line",
+null
+],
+[
+"Superheroes",
+null
+],
+[
+"Give Life Back to Music",
+null
+],
+[
+"Giorgio by Moroder",
+null
+],
+[
+"Face to Face",
+null
+],
+[
+"Doin' it Right (feat. Panda Bear)",
+null
+],
+[
+"Voyager",
+null
+],
+[
+"Fragments of Time (feat. Todd Edwards)",
+null
+],
+[
+"The Game of Love",
+null
+],
+[
+"Infinity Repeating (2013 Demo) [feat. Julian Casablancas+The Voidz]",
+null
+],
+[
+"Technologic",
+null
+],
+[
+"Too Long",
+null
+],
+[
+"Robot Rock",
+null
+],
+[
+"The Son of Flynn",
+null
+],
+[
+"Within",
+null
+],
+[
+"Crescendolls",
+null
+],
+[
+"One More Time (Short Radio Edit)",
+null
+]
+]
+},
+{
+"nom": "David Guetta",
+"mb": [
+{
+"id": "302bd7b9-d012-4360-897a-93b00c855680",
+"n": "David Guetta",
+"s": 100,
+"p": "FR",
+"z": "France",
+"d": "",
+"t": [
+[
+"house",
+10
+],
+[
+"dance-pop",
+8
+],
+[
+"dance",
+7
+],
+[
+"electro house",
+6
+],
+[
+"electronic",
+5
+],
+[
+"pop",
+2
+],
+[
+"electropop",
+2
+],
+[
+"club",
+2
+],
+[
+"future rave",
+2
+],
+[
+"electro",
+1
+],
+[
+"techno",
+1
+],
+[
+"tech house",
+1
+],
+[
+"progressive house",
+1
+],
+[
+"electroclash",
+1
+],
+[
+"english",
+1
+]
+],
+"m": 1
+}
+],
+"dz": [
+[
+"Dance",
+81
+],
+[
+"Electro",
+8
+],
+[
+"Pop",
+8
+],
+[
+"Reggae",
+1
+],
+[
+"Musique africaine",
+1
+]
+],
+"titres": [
+[
+"Titanium (feat. Sia)",
+"GB28K1100036"
+],
+[
+"Memories (feat. Kid Cudi)",
+"FRZID0900480"
+],
+[
+"Gone Gone Gone",
+null
+],
+[
+"Somebody That I Used To Know (ARTBAT x David Guetta Mix)",
+null
+],
+[
+"Sexy Bitch (feat. Akon)",
+null
+],
+[
+"Save Me Tonight",
+null
+],
+[
+"Hey Mama (feat. Nicki Minaj, Bebe Rexha & Afrojack)",
+null
+],
+[
+"I'm Good (Blue)",
+null
+],
+[
+"Sad Girls",
+null
+],
+[
+"Where Them Girls At (feat. Nicki Minaj & Flo Rida)",
+null
+],
+[
+"Golden (David Guetta REM/X)",
+null
+],
+[
+"Say My Name",
+null
+],
+[
+"Who's That Chick? (feat. Rihanna)",
+null
+],
+[
+"Shine",
+null
+],
+[
+"Turn Me On (feat. Nicki Minaj)",
+null
+],
+[
+"Dangerous (feat. Sam Martin)",
+null
+],
+[
+"Without You (feat. Usher)",
+null
+],
+[
+"When Love Takes Over (feat. Kelly Rowland)",
+null
+],
+[
+"On My Love",
+null
+],
+[
+"Let's Go",
+null
+],
+[
+"You And I, Me And You",
+null
+],
+[
+"Play Hard (feat. Ne-Yo & Akon)",
+null
+],
+[
+"This One's for You (feat. Zara Larsson) (Official Song UEFA EURO 2016)",
+null
+],
+[
+"She Wolf (Falling to Pieces) [feat. Sia]",
+null
+],
+[
+"Together",
+null
+],
+[
+"I Don't Wanna Wait",
+null
+],
+[
+"DON'T YOU WORRY",
+null
+],
+[
+"Love Tonight (David Guetta Remix Edit)",
+null
+],
+[
+"DNA (More Than A Game)",
+null
+],
+[
+"Love Don't Let Me Go",
+null
+]
+]
+},
+{
+"nom": "Martin Garrix",
+"mb": [
+{
+"id": "3e1f2ee4-16be-4406-bf18-6173840cf2b1",
+"n": "Martin Garrix",
+"s": 100,
+"p": "NL",
+"z": "Netherlands",
+"d": "",
+"t": [
+[
+"electro house",
+4
+],
+[
+"edm",
+4
+],
+[
+"big room house",
+3
+],
+[
+"dance-pop",
+2
+],
+[
+"festival progressive house",
+2
+],
+[
+"electronic",
+1
+],
+[
+"pop",
+1
+],
+[
+"dance",
+1
+],
+[
+"house",
+1
+],
+[
+"electropop",
+1
+],
+[
+"progressive house",
+1
+],
+[
+"tropical house",
+1
+],
+[
+"ocean",
+0
+]
+],
+"m": 1
+}
+],
+"dz": [
+[
+"Dance",
+48
+],
+[
+"Electro",
+45
+],
+[
+"Pop",
+5
+],
+[
+"Films/Jeux vidéo",
+1
+]
+],
+"titres": [
+[
+"In the Name of Love",
+"NLM5S1600003"
+],
+[
+"Not Giving Up On Us",
+"USA2P2677094"
+],
+[
+"Summer Days (feat. Macklemore & Patrick Stump of Fall Out Boy)",
+null
+],
+[
+"Scared to Be Lonely",
+null
+],
+[
+"Animals",
+null
+],
+[
+"Repeat It",
+null
+],
+[
+"High On Life (feat. Bonn)",
+null
+],
+[
+"Bizarre",
+null
+],
+[
+"This Dream Of You",
+null
+],
+[
+"Animals (Radio Edit)",
+null
+],
+[
+"Like I Do",
+null
+],
+[
+"Tremor (Sensation 2014 Anthem)",
+null
+],
+[
+"Ocean (feat. Khalid)",
+null
+],
+[
+"No Sleep (feat. Bonn)",
+null
+],
+[
+"Sleepless Nights",
+null
+],
+[
+"Don't Look Down (feat. Usher)",
+null
+],
+[
+"There for You",
+null
+],
+[
+"Catharina",
+null
+],
+[
+"Used To Love",
+null
+],
+[
+"Told You So",
+null
+],
+[
+"Hero",
+null
+],
+[
+"Pressure (feat. Tove Lo)",
+null
+],
+[
+"Drown (feat. Clinton Kane)",
+null
+],
+[
+"We Are The People (feat. Bono & The Edge) (Official UEFA EURO 2020 Song)",
+null
+],
+[
+"Set Me Free",
+null
+],
+[
+"So Far Away (feat. Jamie Scott & Romy Dya)",
+null
+],
+[
+"Our Time",
+null
+],
+[
+"Tremor (Sensation 2014 Anthem; Radio Edit)",
+null
+],
+[
+"The Only Way Is Up",
+null
+],
+[
+"Fireflies",
+null
+]
+]
+},
+{
+"nom": "Fred again..",
+"mb": [
+{
+"id": "bca46a0c-25c9-42ca-98c2-e64c8a5e337e",
+"n": "Fred again..",
+"s": 100,
+"p": "GB",
+"z": "United Kingdom",
+"d": "UK producer, songwriter, multi-instrumentalist and DJ",
+"t": [
+[
+"electronic",
+6
+],
+[
+"uk garage",
+5
+],
+[
+"edm",
+4
+],
+[
+"future garage",
+4
+],
+[
+"dance",
+3
+],
+[
+"house",
+3
+],
+[
+"deep house",
+2
+],
+[
+"garage",
+2
+],
+[
+"stutter house",
+2
+],
+[
+"downtempo",
+1
+],
+[
+"pop",
+1
+],
+[
+"drum and bass",
+1
+],
+[
+"hip hop",
+1
+],
+[
+"electronica",
+1
+],
+[
+"breakbeat",
+1
+]
+],
+"m": 1
+}
+],
+"dz": [
+[
+"Electro",
+84
+],
+[
+"Rap/Hip Hop",
+8
+],
+[
+"Dance",
+2
+],
+[
+"Alternative",
+1
+]
+],
+"titres": [
+[
+"Te Estoy Correteando",
+"GBAHS2600518"
+],
+[
+"Sexy Magic (from GTAVI: The Album)",
+"USAT22606599"
+],
+[
+"Victory Lap Five",
+null
+],
+[
+"Victory Lap",
+null
+],
+[
+"Alvafro",
+null
+],
+[
+"ten",
+null
+],
+[
+"Quiereme",
+null
+],
+[
+"Lights Burn Dimmer",
+null
+],
+[
+"Marea (we’ve lost dancing)",
+null
+],
+[
+"Bonita",
+null
+],
+[
+"Rumble",
+null
+],
+[
+"..FEISTY",
+null
+],
+[
+"Beto’s Horns (fred remix)",
+null
+],
+[
+"Mabe",
+null
+],
+[
+"Cmon (LATIN MAFIA & Fred edit)",
+null
+],
+[
+"casino143 (Rue De La Fortuna Remix)",
+null
+],
+[
+"Piensas En Mi",
+null
+],
+[
+"places to be",
+null
+],
+[
+"Talk of the Town",
+null
+],
+[
+"Halo",
+null
+],
+[
+"leavemealone",
+null
+],
+[
+"Turn On The Lights again.. (feat. Future)",
+null
+],
+[
+"London",
+null
+],
+[
+"Hey Hey",
+null
+],
+[
+"benjy chord",
+null
+],
+[
+"Lo Quiero Ya !",
+null
+],
+[
+"solo",
+null
+],
+[
+"Jungle",
+null
+],
+[
+"Lights Out",
+null
+],
+[
+"adore u",
+null
+]
+]
+},
+{
+"nom": "Charlotte de Witte",
+"mb": [
+{
+"id": "1de4e373-e597-4087-bf3d-256ec597749e",
+"n": "Charlotte de Witte",
+"s": 100,
+"p": "BE",
+"z": "Belgium",
+"d": "formerly Raving George",
+"t": [
+[
+"techno",
+6
+],
+[
+"electronic",
+2
+],
+[
+"peak time techno",
+2
+]
+],
+"m": 1
+}
+],
+"dz": [
+[
+"Electro",
+47
+]
+],
+"titres": [
+[
+"Azadi (feat. NAVA)",
+"BE4JP2600052"
+],
+[
+"The Resistance (feat. Theo Nasa)",
+"BE4JP2600045"
+],
+[
+"One Mind",
+null
+],
+[
+"Fugato (feat. Marion Di Napoli)",
+null
+],
+[
+"Roar",
+null
+],
+[
+"The Heads That Know (feat. Comma Dee)",
+null
+],
+[
+"Amor (feat. CERES)",
+null
+],
+[
+"The Portal (Psytrance Version)",
+null
+],
+[
+"The Portal",
+null
+],
+[
+"Doppler (Edit)",
+null
+],
+[
+"A Prayer for the Dancefloor (feat. Conduit)",
+null
+],
+[
+"Hymn",
+null
+],
+[
+"How You Move (Age of Acid Remix)",
+null
+],
+[
+"Damage Control",
+null
+],
+[
+"Closer",
+null
+],
+[
+"Apollo",
+null
+],
+[
+"Doppler",
+null
+],
+[
+"Where Do We Go",
+null
+],
+[
+"Return To Nowhere",
+null
+],
+[
+"How You Move (Edit)",
+null
+],
+[
+"Rave On Time",
+null
+],
+[
+"Satori",
+null
+],
+[
+"Another Place",
+null
+],
+[
+"Sem Ar (feat. CERES)",
+null
+],
+[
+"Heart of Mine",
+null
+],
+[
+"Symphonie des Seins",
+null
+],
+[
+"Trip",
+null
+],
+[
+"Kali",
+null
+],
+[
+"Ensemble",
+null
+],
+[
+"The Portal (Techno Version)",
+null
+]
+]
+},
+{
+"nom": "Skrillex",
+"mb": [
+{
+"id": "ae002c5d-aac6-490b-a39a-30aa9e2edf2b",
+"n": "Skrillex",
+"s": 100,
+"p": "US",
+"z": "United States",
+"d": "",
+"t": [
+[
+"brostep",
+19
+],
+[
+"dubstep",
+16
+],
+[
+"electronic",
+15
+],
+[
+"electro house",
+5
+],
+[
+"trap",
+3
+],
+[
+"pop",
+2
+],
+[
+"house",
+2
+],
+[
+"electro",
+2
+],
+[
+"hip hop",
+2
+],
+[
+"techno",
+2
+],
+[
+"electronica",
+2
+],
+[
+"tech house",
+2
+],
+[
+"uk garage",
+2
+],
+[
+"edm",
+2
+],
+[
+"complextro",
+2
+]
+],
+"m": 1
+}
+],
+"dz": [
+[
+"Electro",
+40
+],
+[
+"Dance",
+34
+],
+[
+"Rap/Hip Hop",
+6
+],
+[
+"Pop",
+3
+],
+[
+"Alternative",
+3
+]
+],
+"titres": [
+[
+"Where Are Ü Now (with Justin Bieber)",
+"USAT21500555"
+],
+[
+"Bangarang (feat. Sirah)",
+"USAT21104243"
+],
+[
+"Duro",
+null
+],
+[
+"Scary Monsters and Nice Sprites",
+null
+],
+[
+"VOLVER",
+null
+],
+[
+"Make It Bun Dem",
+null
+],
+[
+"First of the Year (Equinox)",
+null
+],
+[
+"HUMBLE. (SKRILLEX REMIX)",
+null
+],
+[
+"RATATA",
+null
+],
+[
+"Rumble",
+null
+],
+[
+"Purple Lamborghini",
+null
+],
+[
+"Recess (with Kill The Noise, Fatman Scoop, and Michael Angelakos)",
+null
+],
+[
+"Kill EVERYBODY",
+null
+],
+[
+"Summit (feat. Ellie Goulding)",
+null
+],
+[
+"In Da Getto",
+null
+],
+[
+"To Ü (feat. AlunaGeorge)",
+null
+],
+[
+"Face My Fears (English Version)",
+null
+],
+[
+"Soma",
+null
+],
+[
+"Kyoto (feat. Sirah)",
+null
+],
+[
+"All Is Fair in Love and Brostep (with Ragga Twins)",
+null
+],
+[
+"Thistle",
+null
+],
+[
+"Starlight (Skrillex & ring noord Remix)",
+null
+],
+[
+"Mind (feat. Kai)",
+null
+],
+[
+"Breakn' a Sweat",
+null
+],
+[
+"Don’t Go",
+null
+],
+[
+"Rock 'n' Roll (Will Take You to the Mountain)",
+null
+],
+[
+"Tranki",
+null
+],
+[
+"Pepper",
+null
+],
+[
+"Rumpta",
+null
+],
+[
+"Essa Ta Quente",
+null
+]
+]
+},
+{
+"nom": "Kordhell",
+"mb": [
+{
+"id": "e97e9533-a69b-431d-a88f-e9a519be6c0d",
+"n": "Kordhell",
+"s": 100,
+"p": "",
+"z": "Los Angeles",
+"d": "Mick Kenney alias for phonk music",
+"t": [
+[
+"drift phonk",
+2
+],
+[
+"phonk",
+0
+]
+],
+"m": 1
+}
+],
+"dz": [
+[
+"Electro",
+71
+],
+[
+"Rock",
+9
+],
+[
+"Rap/Hip Hop",
+8
+],
+[
+"Dance",
+2
+]
+],
+"titres": [
+[
+"Murder In My Mind",
+"QM4TW2218315"
+],
+[
+"Scopin",
+"QM4TX2229106"
+],
+[
+"Live Another Day",
+null
+],
+[
+"FATALITY",
+null
+],
+[
+"Killers From The Northside",
+null
+],
+[
+"LAND OF FIRE",
+null
+],
+[
+"MURDER PLOT",
+null
+],
+[
+"LIKE YXU WXULD KNXW (AUTUMN TREES)",
+null
+],
+[
+"MISS ME?",
+null
+],
+[
+"I'M THE DEVIL",
+null
+],
+[
+"Event Horizon (Super Slowed)",
+null
+],
+[
+"VUK VUK",
+null
+],
+[
+"I FEEL ALIVE",
+null
+],
+[
+"UNHOLY",
+null
+],
+[
+"DEADLY VERSES",
+null
+],
+[
+"Go Hard or Get Gone",
+null
+],
+[
+"wtf?!",
+null
+],
+[
+"9 In My Hand (FAST X Remix)",
+null
+],
+[
+"GETTING BUCK IN HELL",
+null
+],
+[
+"SEROTONIN (REMIX)",
+null
+],
+[
+"Come Play (Kordhell Remix) (from the series Arcane League of Legends)",
+null
+],
+[
+"Memphis Doom",
+null
+],
+[
+"HALLUCINATIONS",
+null
+],
+[
+"Death Bound",
+null
+],
+[
+"VYSE",
+null
+],
+[
+"Murder In My Mind (Slowed + Reverb)",
+null
+],
+[
+"Murder In My Mind (Sped Up)",
+null
+],
+[
+"LIKE YXU WXULD KNXW (AUTUMN TREES) (Slowed + Reverb)",
+null
+],
+[
+"LOVELY BASTARDS (Remix)",
+null
+],
+[
+"CHAMPIONSHIP RING",
+null
+]
+]
+},
+{
+"nom": "Justice",
+"mb": [
+{
+"id": "860b2707-6153-4e3a-aa57-74d2b42c55b5",
+"n": "Justice",
+"s": 100,
+"p": "FR",
+"z": "France",
+"d": "French electro house, Gaspard Augé & Xavier de Rosnay",
+"t": [
+[
+"electro house",
+8
+],
+[
+"electro",
+6
+],
+[
+"french electro",
+5
+],
+[
+"french",
+4
+],
+[
+"electronic",
+3
+],
+[
+"house",
+3
+],
+[
+"dance",
+2
+],
+[
+"france",
+2
+],
+[
+"français",
+2
+],
+[
+"french house",
+2
+],
+[
+"nu disco",
+2
+],
+[
+"rock",
+1
+],
+[
+"pop",
+1
+],
+[
+"drum and bass",
+1
+],
+[
+"electronica",
+1
+]
+],
+"m": 1
+}
+],
+"dz": [
+[
+"Electro",
+45
+],
+[
+"Dance",
+1
+],
+[
+"Rock",
+1
+],
+[
+"Pop",
+1
+]
+],
+"titres": [
+[
+"Flower In A Hurricane (feat. Tame Impala, SZA, King Gizzard & the Lizard Wizard) [From GTAVI: Original Score]",
+"FR6P12602660"
+],
+[
+"Flower In A Hurricane",
+"USAT22606646"
+],
+[
+"Starting From Zero (feat. Michael McDonald) [From GTAVI: Original Score]",
+null
+],
+[
+"Pusher (feat. Gesaffelstein) [From GTAVI: Original Score]",
+null
+],
+[
+"What You Want",
+null
+],
+[
+"Neverender",
+null
+],
+[
+"Speedboat Sunset [From GTAVI: Original Score]",
+null
+],
+[
+"Flower In A Hurricane (feat. Tame Impala, SZA, King Gizzard & the Lizard Wizard)",
+null
+],
+[
+"One Night/All Night",
+null
+],
+[
+"Ambulance Ride [From GTAVI: Original Score]",
+null
+],
+[
+"Genesis",
+null
+],
+[
+"Wake Me Up",
+null
+],
+[
+"D.A.N.C.E (Radio Edit)",
+null
+],
+[
+"D.A.N.C.E.",
+null
+],
+[
+"Generator",
+null
+],
+[
+"Afterimage",
+null
+],
+[
+"We Are Your Friends (Justice Vs Simian)",
+null
+],
+[
+"Stress",
+null
+],
+[
+"Dear Alan",
+null
+],
+[
+"DVNO",
+null
+],
+[
+"Randy",
+null
+],
+[
+"Neverender (Kaytranada Remix)",
+null
+],
+[
+"Let There Be Light",
+null
+],
+[
+"Incognito",
+null
+],
+[
+"Mannequin Love",
+null
+],
+[
+"The End",
+null
+],
+[
+"TTHHEE PPAARRTTYY",
+null
+],
+[
+"On'n'On",
+null
+],
+[
+"Waters of Nazareth",
+null
+],
+[
+"Pleasure",
+null
+]
+]
+},
+{
+"nom": "DJ Snake",
+"mb": [
+{
+"id": "31445b1e-96f3-4c7f-84ec-dd02e647e690",
+"n": "DJ Snake",
+"s": 92,
+"p": "FR",
+"z": "France",
+"d": "French EDM/trap producer William Grigahcine",
+"t": [
+[
+"dance",
+6
+],
+[
+"hip hop",
+4
+],
+[
+"edm",
+4
+],
+[
+"moombahton",
+3
+],
+[
+"trap",
+3
+],
+[
+"pop",
+2
+],
+[
+"electropop",
+2
+],
+[
+"contemporary r&b",
+2
+],
+[
+"electronic",
+1
+],
+[
+"drum and bass",
+1
+],
+[
+"dubstep",
+1
+],
+[
+"hardcore",
+1
+],
+[
+"deep house",
+1
+],
+[
+"electronica",
+1
+],
+[
+"breakbeat",
+1
+]
+],
+"m": 1
+}
+],
+"dz": [
+[
+"Dance",
+77
+],
+[
+"Electro",
+7
+],
+[
+"Rap/Hip Hop",
+5
+],
+[
+"Pop",
+5
+],
+[
+"Latino",
+4
+]
+],
+"titres": [
+[
+"Let Me Love You",
+"QMZSY1600015"
+],
+[
+"Turn Down for What",
+"USSM11308174"
+],
+[
+"You Know You Like It",
+null
+],
+[
+"Tonto",
+null
+],
+[
+"Loco Contigo",
+null
+],
+[
+"U Are My High",
+null
+],
+[
+"Noventa",
+null
+],
+[
+"In The Dark",
+null
+],
+[
+"Please Don't Change (feat. DJ Snake)",
+null
+],
+[
+"WORSHIP",
+null
+],
+[
+"Run It",
+null
+],
+[
+"Get Low",
+null
+],
+[
+"damn Right Pt. 2",
+null
+],
+[
+"SG",
+null
+],
+[
+"Paradise",
+null
+],
+[
+"Let Me Love You (Sean Paul Remix)",
+null
+],
+[
+"Teka",
+null
+],
+[
+"U Are My High",
+null
+],
+[
+"Paradise (VIP House Edit)",
+null
+],
+[
+"A Different Way",
+null
+],
+[
+"Loco Contigo (REMIX)",
+null
+],
+[
+"Something Wrong",
+null
+],
+[
+"Enzo",
+null
+],
+[
+"Let's Get Ill",
+null
+],
+[
+"Turn Down for What (feat. Juicy J, 2 Chainz & French Montana) (Official Remix)",
+null
+],
+[
+"Club Soda",
+null
+],
+[
+"Let Me Love You (Marshmello Remix)",
+null
+],
+[
+"Fuego",
+null
+],
+[
+"Let Me Love You (R3hab Remix)",
+null
+],
+[
+"Slow Down",
+null
+]
+]
+},
+{
+"nom": "Avicii",
+"mb": [
+{
+"id": "c85cfd6b-b1e9-4a50-bd55-eb725f04f7d5",
+"n": "Avicii",
+"s": 100,
+"p": "SE",
+"z": "Sweden",
+"d": "",
+"t": [
+[
+"progressive house",
+16
+],
+[
+"edm",
+11
+],
+[
+"electro house",
+8
+],
+[
+"electronic",
+4
+],
+[
+"house",
+4
+],
+[
+"electropop",
+4
+],
+[
+"dance-pop",
+4
+],
+[
+"dance",
+3
+],
+[
+"pop",
+2
+],
+[
+"club",
+2
+],
+[
+"house music",
+2
+],
+[
+"trance",
+1
+],
+[
+"electronica",
+1
+],
+[
+"tech house",
+1
+],
+[
+"funky house",
+1
+]
+],
+"m": 1
+}
+],
+"dz": [
+[
+"Dance",
+61
+],
+[
+"Pop",
+4
+],
+[
+"Electro",
+2
+]
+],
+"titres": [
+[
+"The Nights",
+"CH3131340464"
+],
+[
+"Levels (Radio Edit)",
+"SEUM71100962"
+],
+[
+"Hey Brother",
+null
+],
+[
+"Waiting For Love",
+null
+],
+[
+"I Could Be The One (Avicii Vs. Nicky Romero) (Radio Edit)",
+null
+],
+[
+"You Be Love",
+null
+],
+[
+"Lonely Together",
+null
+],
+[
+"Without You",
+null
+],
+[
+"Addicted To You",
+null
+],
+[
+"Levels (Original Version)",
+null
+],
+[
+"Heaven",
+null
+],
+[
+"You Make Me",
+null
+],
+[
+"Silhouettes (Original Radio Edit)",
+null
+],
+[
+"Wake Me Up (Avicii By Avicii)",
+null
+],
+[
+"For A Better Day",
+null
+],
+[
+"SOS",
+null
+],
+[
+"All You Need Is Love",
+null
+],
+[
+"Sunset Jesus",
+null
+],
+[
+"Dear Boy",
+null
+],
+[
+"Levels (Skrillex Remix)",
+null
+],
+[
+"Friend Of Mine",
+null
+],
+[
+"Feeling Good",
+null
+],
+[
+"Heart Upon My Sleeve",
+null
+],
+[
+"What Would I Change It To",
+null
+],
+[
+"Bad Reputation",
+null
+],
+[
+"Forever Yours (Tim’s 2016 Ibiza Version)",
+null
+],
+[
+"Lay Me Down",
+null
+],
+[
+"The Days",
+null
+],
+[
+"So Much Better (Avicii Remix)",
+null
+],
+[
+"Always On The Run",
+null
+]
+]
+},
+{
+"nom": "Kavinsky",
+"mb": [
+{
+"id": "eb6de5f6-98f8-4b5a-bfdc-f87fa4936baa",
+"n": "Kavinsky",
+"s": 100,
+"p": "FR",
+"z": "France",
+"d": "",
+"t": [
+[
+"synthwave",
+6
+],
+[
+"synth-pop",
+3
+],
+[
+"electro house",
+3
+],
+[
+"french house",
+3
+],
+[
+"french electro",
+3
+],
+[
+"electronic",
+1
+],
+[
+"synthpop",
+0
+],
+[
+"synth",
+0
+],
+[
+"italo house",
+0
+],
+[
+"outrun",
+0
+]
+],
+"m": 1
+}
+],
+"dz": [
+[
+"Electro",
+14
+]
+],
+"titres": [
+[
+"Nightcall",
+"FRS710900410"
+],
+[
+"Nightcall",
+"FR9W12445550"
+],
+[
+"Odd Look",
+null
+],
+[
+"Roadgame",
+null
+],
+[
+"Pacific Coast Highway",
+null
+],
+[
+"Plasma",
+null
+],
+[
+"Reborn",
+null
+],
+[
+"Trigger",
+null
+],
+[
+"Blizzard",
+null
+],
+[
+"Zenith",
+null
+],
+[
+"ProtoVision",
+null
+],
+[
+"First Blood",
+null
+],
+[
+"Pulsar",
+null
+],
+[
+"Odd Look",
+null
+],
+[
+"Zombie",
+null
+],
+[
+"Renegade",
+null
+],
+[
+"Testarossa (SebastiAn Remix)",
+null
+],
+[
+"Testarossa Autodrive",
+null
+],
+[
+"Rampage",
+null
+],
+[
+"Outsider (Donald Durand Rework)",
+null
+],
+[
+"Wayfarer",
+null
+],
+[
+"Nightcall (Dustin N'Guyen Remix)",
+null
+],
+[
+"Nightcall (Breakbot Remix)",
+null
+],
+[
+"Vigilante",
+null
+],
+[
+"Grand Canyon",
+null
+],
+[
+"Cameo (Gaspard Augé & Victor Le Masne Remix)",
+null
+],
+[
+"Horizon",
+null
+],
+[
+"Deadcruiser",
+null
+],
+[
+"Suburbia",
+null
+],
+[
+"Outsider",
+null
+]
+]
+},
+{
+"nom": "Angerfist",
+"mb": [
+{
+"id": "91d8e441-73a6-48a6-aed1-2bef4da87799",
+"n": "Angerfist",
+"s": 100,
+"p": "NL",
+"z": "Netherlands",
+"d": "Dutch hardcore techno producer and DJ Danny Masseling",
+"t": [
+[
+"hardcore",
+7
+],
+[
+"hardcore techno",
+6
+],
+[
+"gabber",
+6
+],
+[
+"electronic",
+1
+],
+[
+"nu style gabber",
+1
+],
+[
+"edm",
+-1
+]
+],
+"m": 1
+}
+],
+"dz": [
+[
+"Dance",
+74
+],
+[
+"Electro",
+5
+],
+[
+"Rock",
+2
+]
+],
+"titres": [
+[
+"Send Me To Hell",
+"NLFL71700525"
+],
+[
+"No Time To Lose",
+"NLFL72300754"
+],
+[
+"Geto Tremble",
+null
+],
+[
+"Pennywise (Deadly Guns Remix)",
+null
+],
+[
+"Psycho Killa",
+null
+],
+[
+"Gathering Of Gods",
+null
+],
+[
+"Five Day Bender",
+null
+],
+[
+"Bogota (2020 Refix)",
+null
+],
+[
+"Radical",
+null
+],
+[
+"Solid Stigma",
+null
+],
+[
+"Impact",
+null
+],
+[
+"Incoming",
+null
+],
+[
+"Die Hard",
+null
+],
+[
+"Overdosis",
+null
+],
+[
+"World On Fire",
+null
+],
+[
+"Infinite Void",
+null
+],
+[
+"Just Like That",
+null
+],
+[
+"The Untouchables",
+null
+],
+[
+"HOAX",
+null
+],
+[
+"The Promqueen's Finest Drug",
+null
+],
+[
+"The Heartless",
+null
+],
+[
+"Overdose Music (GridKiller Remix)",
+null
+],
+[
+"Knock Knock",
+null
+],
+[
+"Voices In My Head",
+null
+],
+[
+"Bogotá (Radio Edit)",
+null
+],
+[
+"Wiseguy",
+null
+],
+[
+"Beyond Strength",
+null
+],
+[
+"Just like me (Nosferatu Remix)",
+null
+],
+[
+"Face My Style",
+null
+],
+[
+"Take U Back",
+null
+]
+]
+},
+{
+"nom": "Frank Ocean",
+"mb": [
+{
+"id": "e520459c-dff4-491d-a6e4-c97be35e0044",
+"n": "Frank Ocean",
+"s": 100,
+"p": "US",
+"z": "United States",
+"d": "",
+"t": [
+[
+"contemporary r&b",
+4
+],
+[
+"pop",
+3
+],
+[
+"r&b",
+3
+],
+[
+"rnb",
+2
+],
+[
+"alternative r&b",
+2
+],
+[
+"hip hop",
+1
+],
+[
+"soul",
+1
+],
+[
+"neo soul",
+1
+],
+[
+"queer",
+1
+],
+[
+"server name",
+0
+]
+],
+"m": 1
+}
+],
+"dz": [
+[
+"Pop",
+13
+],
+[
+"Alternative",
+3
+]
+],
+"titres": [
+[
+"Pink + White",
+"QZ5C81600003"
+],
+[
+"Lost",
+"USUM71207186"
+],
+[
+"Novacane (Explicit Version)",
+null
+],
+[
+"Nights",
+null
+],
+[
+"Thinkin Bout You",
+null
+],
+[
+"Pink Matter",
+null
+],
+[
+"White Ferrari",
+null
+],
+[
+"Swim Good",
+null
+],
+[
+"Pyramids",
+null
+],
+[
+"Ivy",
+null
+],
+[
+"Bad Religion",
+null
+],
+[
+"Super Rich Kids",
+null
+],
+[
+"Moon River",
+null
+],
+[
+"Chanel",
+null
+],
+[
+"Self Control",
+null
+],
+[
+"Forrest Gump",
+null
+],
+[
+"Crack Rock",
+null
+],
+[
+"Sweet Life",
+null
+],
+[
+"In My Room",
+null
+],
+[
+"Godspeed",
+null
+],
+[
+"Seigfried",
+null
+],
+[
+"Solo",
+null
+],
+[
+"Nikes",
+null
+],
+[
+"Sierra Leone",
+null
+],
+[
+"Skyline To",
+null
+],
+[
+"Monks",
+null
+],
+[
+"Pretty Sweet",
+null
+],
+[
+"Pilot Jones",
+null
+],
+[
+"Biking",
+null
+],
+[
+"Cayendo (Side A - Acoustic)",
+null
+]
+]
+},
+{
+"nom": "SZA",
+"mb": [
+{
+"id": "272989c8-5535-492d-a25c-9f58803e027f",
+"n": "SZA",
+"s": 100,
+"p": "US",
+"z": "United States",
+"d": "",
+"t": [
+[
+"contemporary r&b",
+3
+],
+[
+"electronic",
+2
+],
+[
+"r&b",
+2
+],
+[
+"pop",
+1
+],
+[
+"american",
+1
+],
+[
+"neo-soul",
+1
+],
+[
+"soul",
+1
+],
+[
+"rnb",
+1
+],
+[
+"female vocals",
+1
+],
+[
+"neo soul",
+1
+],
+[
+"alternative rnb",
+1
+],
+[
+"hip hop soul",
+1
+],
+[
+"alternative r&b",
+1
+],
+[
+"chillwave",
+0
+]
+],
+"m": 1
+}
+],
+"dz": [
+[
+"R&B",
+14
+],
+[
+"Rap/Hip Hop",
+10
+],
+[
+"Alternative",
+5
+],
+[
+"Pop",
+5
+],
+[
+"Electro",
+4
+]
+],
+"titres": [
+[
+"Flower In A Hurricane (feat. Tame Impala, SZA, King Gizzard & the Lizard Wizard) [From GTAVI: Original Score]",
+"FR6P12602660"
+],
+[
+"luther",
+"USUG12408496"
+],
+[
+"Flower In A Hurricane",
+null
+],
+[
+"All The Stars (From \"Black Panther: The Album\")",
+null
+],
+[
+"Snooze",
+null
+],
+[
+"Kill Bill",
+null
+],
+[
+"Kiss Me More (feat. SZA)",
+null
+],
+[
+"Saturn",
+null
+],
+[
+"Good Days",
+null
+],
+[
+"is it cool? (feat. SZA)",
+null
+],
+[
+"30 For 30 (with Kendrick Lamar)",
+null
+],
+[
+"Low",
+null
+],
+[
+"Love Galore (feat. Travis Scott)",
+null
+],
+[
+"Normal Girl",
+null
+],
+[
+"The Weekend",
+null
+],
+[
+"Blind",
+null
+],
+[
+"BOY IN RED",
+null
+],
+[
+"Nobody Gets Me",
+null
+],
+[
+"Flower In A Hurricane (feat. Tame Impala, SZA, King Gizzard & the Lizard Wizard)",
+null
+],
+[
+"Ghost in the Machine (feat. Phoebe Bridgers)",
+null
+],
+[
+"Broken Clocks",
+null
+],
+[
+"gloria",
+null
+],
+[
+"Garden (Say It Like Dat)",
+null
+],
+[
+"Used (feat. Don Toliver)",
+null
+],
+[
+"girl, get up.",
+null
+],
+[
+"Drew Barrymore",
+null
+],
+[
+"2AM",
+null
+],
+[
+"Crybaby",
+null
+],
+[
+"Open Arms (feat. Travis Scott)",
+null
+],
+[
+"fue mejor",
+null
+]
+]
+},
+{
+"nom": "Stevie Wonder",
+"mb": [
+{
+"id": "1ee18fb3-18a6-4c7f-8ba0-bc41cdd0462e",
+"n": "Stevie Wonder",
+"s": 100,
+"p": "US",
+"z": "United States",
+"d": "",
+"t": [
+[
+"soul",
+11
+],
+[
+"funk",
+4
+],
+[
+"pop",
+3
+],
+[
+"contemporary r&b",
+3
+],
+[
+"rhythm & blues",
+3
+],
+[
+"film soundtrack",
+2
+],
+[
+"pop soul",
+2
+],
+[
+"rock",
+1
+],
+[
+"singer-songwriter",
+1
+],
+[
+"vegan",
+1
+],
+[
+"motown",
+1
+],
+[
+"grammy winner",
+1
+],
+[
+"r&b",
+1
+],
+[
+"rock and indie",
+0
+]
+],
+"m": 1
+}
+],
+"dz": [
+[
+"R&B",
+32
+],
+[
+"Pop",
+14
+],
+[
+"Films/Jeux vidéo",
+1
+]
+],
+"titres": [
+[
+"What Christmas Means To Me",
+"USMO16782670"
+],
+[
+"One Little Christmas Tree",
+"USUMG9900302"
+],
+[
+"Superstition",
+null
+],
+[
+"Signed, Sealed, Delivered (I'm Yours)",
+null
+],
+[
+"Someday At Christmas",
+null
+],
+[
+"As",
+null
+],
+[
+"I Just Called To Say I Love You",
+null
+],
+[
+"Sir Duke",
+null
+],
+[
+"Part-Time Lover",
+null
+],
+[
+"A Warm Little Home On A Hill",
+null
+],
+[
+"Don't You Worry 'Bout A Thing",
+null
+],
+[
+"Superstition",
+null
+],
+[
+"Rocket Love",
+null
+],
+[
+"All I Do",
+null
+],
+[
+"For Once In My Life",
+null
+],
+[
+"Part-Time Lover",
+null
+],
+[
+"I Wish",
+null
+],
+[
+"Isn't She Lovely",
+null
+],
+[
+"Master Blaster (Jammin')",
+null
+],
+[
+"Living For The City",
+null
+],
+[
+"Higher Ground",
+null
+],
+[
+"My Cherie Amour",
+null
+],
+[
+"Happy Birthday",
+null
+],
+[
+"Living For The City",
+null
+],
+[
+"You Are The Sunshine Of My Life",
+null
+],
+[
+"Do I Do",
+null
+],
+[
+"Knocks Me Off My Feet",
+null
+],
+[
+"Isn't She Lovely",
+null
+],
+[
+"Silver Bells",
+null
+],
+[
+"Overjoyed",
+null
+]
+]
+},
+{
+"nom": "Bee Gees",
+"mb": [
+{
+"id": "bf0f7e29-dfe1-416c-b5c6-f9ebc19ea810",
+"n": "Bee Gees",
+"s": 100,
+"p": "GB",
+"z": "United Kingdom",
+"d": "",
+"t": [
+[
+"disco",
+11
+],
+[
+"pop",
+9
+],
+[
+"soft rock",
+4
+],
+[
+"baroque pop",
+3
+],
+[
+"rock",
+2
+],
+[
+"dance",
+1
+],
+[
+"british",
+1
+],
+[
+"classic rock",
+1
+],
+[
+"psychedelic pop",
+1
+],
+[
+"pop rock",
+1
+],
+[
+"blue-eyed soul",
+1
+],
+[
+"classic pop and rock",
+1
+],
+[
+"uk",
+0
+],
+[
+"adult contemporary",
+0
+],
+[
+"english",
+0
+]
+],
+"m": 1
+}
+],
+"dz": [
+[
+"Pop",
+39
+],
+[
+"Disco",
+1
+],
+[
+"Dance",
+1
+]
+],
+"titres": [
+[
+"Stayin Alive",
+"USRH10721057"
+],
+[
+"How Deep Is Your Love",
+"NLF057790012"
+],
+[
+"Night Fever (From \"Saturday Night Fever\" Soundtrack)",
+null
+],
+[
+"More Than A Woman (From \"Saturday Night Fever\" Soundtrack)",
+null
+],
+[
+"Tragedy",
+null
+],
+[
+"To Love Somebody",
+null
+],
+[
+"You Should Be Dancing",
+null
+],
+[
+"Too Much Heaven",
+null
+],
+[
+"I Started A Joke",
+null
+],
+[
+"Spicks And Specks",
+null
+],
+[
+"Emotion",
+null
+],
+[
+"More Than A Woman (SG's Paradise Edit)",
+null
+],
+[
+"Nights On Broadway",
+null
+],
+[
+"For Whom The Bell Tolls",
+null
+],
+[
+"Wish You Were Here",
+null
+],
+[
+"Jive Talkin'",
+null
+],
+[
+"Love You Inside Out",
+null
+],
+[
+"How Can You Mend A Broken Heart",
+null
+],
+[
+"Alone",
+null
+],
+[
+"You Win Again",
+null
+],
+[
+"To Love Somebody (Live At The MGM Grand)",
+null
+],
+[
+"Stayin’ Alive (Serban Mix)",
+null
+],
+[
+"I Started A Joke",
+null
+],
+[
+"Islands In The Stream (Live At The MGM Grand/1997)",
+null
+],
+[
+"Our Love (Don't Throw It All Away) (Live - At The MGM Grand)",
+null
+],
+[
+"Run To Me",
+null
+],
+[
+"I've Gotta Get A Message To You",
+null
+],
+[
+"If I Can't Have You",
+null
+],
+[
+"Don't Forget To Remember",
+null
+],
+[
+"New York Mining Disaster 1941",
+null
+]
+]
+},
+{
+"nom": "Bob Marley & The Wailers",
+"mb": [
+{
+"id": "c296e10c-110a-4103-9e77-47bfebb7fb2e",
+"n": "Bob Marley & The Wailers",
+"s": 100,
+"p": "JM",
+"z": "Jamaica",
+"d": "",
+"t": [
+[
+"reggae",
+24
+],
+[
+"roots reggae",
+11
+],
+[
+"ska",
+3
+],
+[
+"rocksteady",
+2
+],
+[
+"dub",
+1
+],
+[
+"classic rock",
+1
+],
+[
+"reggae music",
+1
+],
+[
+"jamaican ska",
+1
+],
+[
+"jamaican",
+0
+],
+[
+"soul",
+0
+],
+[
+"ambient dub",
+0
+],
+[
+"english",
+0
+],
+[
+"jamaica",
+0
+],
+[
+"banbarra",
+0
+],
+[
+"classic pop and rock",
+-1
+]
+],
+"m": 1
+}
+],
+"dz": [
+[
+"Reggae",
+65
+],
+[
+"Dance",
+4
+],
+[
+"Electro",
+1
+]
+],
+"titres": [
+[
+"Could You Be Loved",
+"USIR28000016"
+],
+[
+"Jamming",
+"USIR27700013"
+],
+[
+"Three Little Birds",
+null
+],
+[
+"Is This Love",
+null
+],
+[
+"One Love / People Get Ready",
+null
+],
+[
+"Waiting In Vain",
+null
+],
+[
+"Natural Mystic",
+null
+],
+[
+"Stir It Up",
+null
+],
+[
+"Satisfy My Soul",
+null
+],
+[
+"Buffalo Soldier",
+null
+],
+[
+"No Woman, No Cry (Live At The Lyceum, London/1975)",
+null
+],
+[
+"One Drop",
+null
+],
+[
+"Turn Your Lights Down Low",
+null
+],
+[
+"Sun Is Shining",
+null
+],
+[
+"Redemption Song",
+null
+],
+[
+"Exodus",
+null
+],
+[
+"I Shot The Sheriff",
+null
+],
+[
+"Iron Lion Zion",
+null
+],
+[
+"Zimbabwe",
+null
+],
+[
+"Get Up, Stand Up",
+null
+],
+[
+"Rastaman Live Up",
+null
+],
+[
+"Easy Skanking",
+null
+],
+[
+"Ambush In The Night",
+null
+],
+[
+"Forever Loving Jah",
+null
+],
+[
+"Punky Reggae Party (12\" Version)",
+null
+],
+[
+"Coming In From The Cold",
+null
+],
+[
+"Stir It Up (Jamaican Version)",
+null
+],
+[
+"Kaya",
+null
+],
+[
+"Pimper's Paradise",
+null
+],
+[
+"Sun Is Shining",
+null
+]
+]
+},
+{
+"nom": "Sean Paul",
+"mb": [
+{
+"id": "c3da3346-2643-48a7-93cd-011f6834b3d7",
+"n": "Sean Paul",
+"s": 100,
+"p": "JM",
+"z": "Jamaica",
+"d": "Jamaican reggae/dancehall",
+"t": [
+[
+"dancehall",
+11
+],
+[
+"pop",
+6
+],
+[
+"ragga",
+5
+],
+[
+"reggae",
+4
+],
+[
+"electropop",
+4
+],
+[
+"dance-pop",
+4
+],
+[
+"hip hop",
+2
+],
+[
+"dance",
+1
+],
+[
+"rnb",
+0
+],
+[
+"reggaeton",
+0
+],
+[
+"hip hop rnb and dance hall",
+0
+],
+[
+"caribbean",
+0
+],
+[
+"r&b",
+0
+],
+[
+"pop reggae",
+0
+],
+[
+"gg",
+0
+]
+],
+"m": 1
+}
+],
+"dz": [
+[
+"Reggae",
+52
+],
+[
+"Pop",
+22
+],
+[
+"Rap/Hip Hop",
+9
+],
+[
+"Dance",
+8
+],
+[
+"Reggaeton",
+2
+]
+],
+"titres": [
+[
+"Temperature",
+"USAT20505520"
+],
+[
+"Get Busy",
+"USAT21700967"
+],
+[
+"No Lie",
+null
+],
+[
+"(When You Gonna) Give It Up to Me (Radio Version)",
+null
+],
+[
+"I'm Still In Love With You",
+null
+],
+[
+"We Be Burnin'",
+null
+],
+[
+"Ba Ba Bad Remix",
+null
+],
+[
+"Like Glue",
+null
+],
+[
+"Gimme the Light",
+null
+],
+[
+"Born To Love Ya",
+null
+],
+[
+"Break It Off (Album Version)",
+null
+],
+[
+"Hey DJ (Remix)",
+null
+],
+[
+"Get Busy (Odd Mob Club Mix)",
+null
+],
+[
+"Got 2 Luv U (feat. Alexis Jordan)",
+null
+],
+[
+"She Doesn't Mind",
+null
+],
+[
+"Contra La Pared",
+null
+],
+[
+"Give It Up to Me",
+null
+],
+[
+"Mad Love",
+null
+],
+[
+"Get Busy (Club Mix)",
+null
+],
+[
+"Boasty",
+null
+],
+[
+"Let Me Love You (Sean Paul Remix)",
+null
+],
+[
+"Hey Sexy Lady",
+null
+],
+[
+"PUSH 2 START (REMIX)",
+null
+],
+[
+"Niña Bonita",
+null
+],
+[
+"Hold My Hand (I'll Be There) [feat. Keri Hilson]",
+null
+],
+[
+"Top Shotter",
+null
+],
+[
+"UP",
+null
+],
+[
+"Terminator (Remix)",
+null
+],
+[
+"Feel Alright",
+null
+],
+[
+"So Fine",
+null
+]
+]
+},
+{
+"nom": "Bad Bunny",
+"mb": [
+{
+"id": "89aa5ecb-59ad-46f5-b3eb-2d424e941f19",
+"n": "Bad Bunny",
+"s": 100,
+"p": "PR",
+"z": "Puerto Rico",
+"d": "",
+"t": [
+[
+"reggaeton",
+7
+],
+[
+"trap latino",
+5
+],
+[
+"latin",
+3
+],
+[
+"latin trap",
+3
+],
+[
+"hip hop",
+1
+],
+[
+"pop",
+0
+],
+[
+"spanish",
+0
+],
+[
+"english",
+0
+],
+[
+"latin urban",
+0
+]
+],
+"m": 1
+}
+],
+"dz": [
+[
+"Latino",
+42
+],
+[
+"Rap/Hip Hop",
+28
+],
+[
+"Reggaeton",
+15
+],
+[
+"Dance",
+2
+],
+[
+"Cumbia",
+1
+]
+],
+"titres": [
+[
+"DtMF",
+"QMFMF2447070"
+],
+[
+"NUEVAYoL",
+"QMFMF2447055"
+],
+[
+"BAILE INoLVIDABLE",
+null
+],
+[
+"EoO",
+null
+],
+[
+"Tití Me Preguntó",
+null
+],
+[
+"VOY A LLeVARTE PA PR",
+null
+],
+[
+"MONACO",
+null
+],
+[
+"I Like It",
+null
+],
+[
+"DÁKITI",
+null
+],
+[
+"un x100to",
+null
+],
+[
+"Me Porto Bonito",
+null
+],
+[
+"MOJABI GHOST",
+null
+],
+[
+"LA CANCIÓN",
+null
+],
+[
+"Diles",
+null
+],
+[
+"Moscow Mule",
+null
+],
+[
+"Ojitos Lindos",
+null
+],
+[
+"WELTiTA",
+null
+],
+[
+"VeLDÁ",
+null
+],
+[
+"PERRO NEGRO",
+null
+],
+[
+"Yo Perreo Sola",
+null
+],
+[
+"CAFé CON RON",
+null
+],
+[
+"Safaera",
+null
+],
+[
+"Party",
+null
+],
+[
+"Otro Atardecer",
+null
+],
+[
+"Callaita",
+null
+],
+[
+"Otra Noche en Miami",
+null
+],
+[
+"La Romana",
+null
+],
+[
+"KLOuFRENS",
+null
+],
+[
+"EL CLúB",
+null
+],
+[
+"Lo Siento BB:/",
+null
+]
+]
+},
+{
+"nom": "J Balvin",
+"mb": [
+{
+"id": "5bdeb32d-56a5-4b6d-a768-264101fa0a0a",
+"n": "J Balvin",
+"s": 100,
+"p": "CO",
+"z": "Colombia",
+"d": "",
+"t": [
+[
+"reggaeton",
+9
+],
+[
+"hip hop",
+6
+],
+[
+"latin",
+5
+],
+[
+"pop",
+2
+],
+[
+"latin pop",
+2
+],
+[
+"spanish",
+0
+],
+[
+"columbia",
+0
+],
+[
+"kolumbien",
+-1
+],
+[
+"spanisch",
+-1
+],
+[
+"latin urban",
+-1
+],
+[
+"rnb",
+-1
+]
+],
+"m": 1
+}
+],
+"dz": [
+[
+"Rap/Hip Hop",
+52
+],
+[
+"Latino",
+19
+],
+[
+"Pop",
+11
+],
+[
+"Dance",
+6
+],
+[
+"Reggaeton",
+6
+]
+],
+"titres": [
+[
+"I Like It",
+"USAT21801431"
+],
+[
+"LA CANCIÓN",
+"USUM71911618"
+],
+[
+"Azul",
+null
+],
+[
+"X (feat. Maluma & Ozuna)",
+null
+],
+[
+"Mi Gente",
+null
+],
+[
+"No Me Conoce (Remix)",
+null
+],
+[
+"6 AM",
+null
+],
+[
+"QUE PRETENDES",
+null
+],
+[
+"Sensualidad",
+null
+],
+[
+"UN PESO",
+null
+],
+[
+"AM Remix",
+null
+],
+[
+"Ginza",
+null
+],
+[
+"COLMILLO",
+null
+],
+[
+"Tonto",
+null
+],
+[
+"Relación (Remix)",
+null
+],
+[
+"Una Locura",
+null
+],
+[
+"UN DIA (ONE DAY)",
+null
+],
+[
+"Say My Name",
+null
+],
+[
+"Loco Contigo",
+null
+],
+[
+"Qué Más Pues?",
+null
+],
+[
+"Ay Vamos",
+null
+],
+[
+"RITMO (Bad Boys For Life)",
+null
+],
+[
+"X",
+null
+],
+[
+"Si Tu Novio Te Deja Sola",
+null
+],
+[
+"Con Altura (feat. El Guincho)",
+null
+],
+[
+"Ma préférée",
+null
+],
+[
+"Poblado (Remix)",
+null
+],
+[
+"PORFA (Remix)",
+null
+],
+[
+"Ahora Dice",
+null
+],
+[
+"Bonita",
+null
+]
+]
+},
+{
+"nom": "Burna Boy",
+"mb": [
+{
+"id": "78a19169-ac75-4868-b504-7e2e073118e0",
+"n": "Burna Boy",
+"s": 100,
+"p": "NG",
+"z": "Nigeria",
+"d": "Nigerian rapper, singer-songwriter, and record producer",
+"t": [
+[
+"reggae",
+1
+],
+[
+"english",
+1
+],
+[
+"dancehall",
+1
+],
+[
+"afrobeats",
+1
+],
+[
+"afro fusion",
+1
+],
+[
+"afrobeat",
+0
+]
+],
+"m": 1
+}
+],
+"dz": [
+[
+"Musique africaine",
+21
+],
+[
+"Rap/Hip Hop",
+11
+],
+[
+"Pop",
+6
+],
+[
+"Alternative",
+6
+],
+[
+"Dance",
+3
+]
+],
+"titres": [
+[
+"Dai Dai",
+"USQX92602558"
+],
+[
+"On the Low",
+"USAT21812249"
+],
+[
+"Bigger",
+null
+],
+[
+"WE PRAY (Single Version)",
+null
+],
+[
+"Only You",
+null
+],
+[
+"Ye",
+null
+],
+[
+"Alone",
+null
+],
+[
+"4 Kampé II",
+null
+],
+[
+"Last Last",
+null
+],
+[
+"For My Hand (feat. Ed Sheeran)",
+null
+],
+[
+"Tested, Approved & Trusted",
+null
+],
+[
+"Laho II",
+null
+],
+[
+"Location",
+null
+],
+[
+"Anybody",
+null
+],
+[
+"Sittin' On Top Of The World",
+null
+],
+[
+"City Boys",
+null
+],
+[
+"Gbona",
+null
+],
+[
+"Talibans II",
+null
+],
+[
+"Collateral Damage",
+null
+],
+[
+"Do I (Remix)",
+null
+],
+[
+"Dai Dai",
+null
+],
+[
+"just like me",
+null
+],
+[
+"Common Person",
+null
+],
+[
+"Bank On It",
+null
+],
+[
+"WE PRAY (TWICE Version)",
+null
+],
+[
+"Miss You Bad",
+null
+],
+[
+"23",
+null
+],
+[
+"Tshwala Bam (feat. S.N.E)",
+null
+],
+[
+"Coming Home",
+null
+],
+[
+"Update",
+null
+]
+]
+},
+{
+"nom": "Rema",
+"mb": [
+{
+"id": "720c46ba-a0e4-4b58-aee2-3bd70c70901f",
+"n": "Rema",
+"s": 86,
+"p": "NG",
+"z": "Nigeria",
+"d": "Nigerian singer and rapper",
+"t": [
+[
+"afrobeat",
+1
+],
+[
+"trap",
+1
+],
+[
+"afrobeats",
+1
+],
+[
+"nuno",
+1
+],
+[
+"afrorave",
+1
+]
+],
+"m": 1
+}
+],
+"dz": [
+[
+"Rap/Hip Hop",
+7
+],
+[
+"Musique africaine",
+5
+],
+[
+"R&B",
+4
+],
+[
+"Pop",
+2
+],
+[
+"Soul & Funk",
+2
+]
+],
+"titres": [
+[
+"Calm Down",
+"NGA3B2214021"
+],
+[
+"YAYO",
+"NGUM72400024"
+],
+[
+"Big Shot",
+null
+],
+[
+"Velvet",
+null
+],
+[
+"Calm Down",
+null
+],
+[
+"Oh No",
+null
+],
+[
+"TANZANIA",
+null
+],
+[
+"Baby (Is it a Crime)",
+null
+],
+[
+"Bang Bang",
+null
+],
+[
+"Soweto",
+null
+],
+[
+"BUBALU",
+null
+],
+[
+"Goals",
+null
+],
+[
+"Dumebi",
+null
+],
+[
+"TEA",
+null
+],
+[
+"Feel Alright",
+null
+],
+[
+"Soundgasm",
+null
+],
+[
+"Who’s Dat Girl",
+null
+],
+[
+"Charm",
+null
+],
+[
+"Fi Kan We Kan",
+null
+],
+[
+"FUN",
+null
+],
+[
+"AZAMAN",
+null
+],
+[
+"Best",
+null
+],
+[
+"Trouble Maker",
+null
+],
+[
+"NOW I KNOW",
+null
+],
+[
+"Woman",
+null
+],
+[
+"BENIN BOYS",
+null
+],
+[
+"Don't Leave",
+null
+],
+[
+"Bounce",
+null
+],
+[
+"Wine",
+null
+],
+[
+"Red Potion",
+null
+]
+]
+},
+{
+"nom": "Wizkid",
+"mb": [
+{
+"id": "efc5d365-a448-4e2f-9b5f-4a7c84be725c",
+"n": "Wizkid",
+"s": 100,
+"p": "NG",
+"z": "Nigeria",
+"d": "alias for Ayodeji Ibrahim Balogun. Nigerian singer and songwriter.",
+"t": [
+[
+"afropop",
+3
+],
+[
+"pop",
+2
+],
+[
+"afrobeat",
+2
+],
+[
+"tryt",
+2
+],
+[
+"afrobeats",
+1
+]
+],
+"m": 1
+}
+],
+"dz": [
+[
+"Rap/Hip Hop",
+13
+],
+[
+"Musique africaine",
+11
+],
+[
+"R&B",
+10
+],
+[
+"Dance",
+7
+],
+[
+"Pop",
+5
+]
+],
+"titres": [
+[
+"Essence (feat. Tems)",
+"USRC12003059"
+],
+[
+"PONGO",
+"USSD12600045"
+],
+[
+"Essence (feat. Justin Bieber & Tems)",
+null
+],
+[
+"Man On A Mission (feat. Wizkid)",
+null
+],
+[
+"Call Me Every Day (feat. Wizkid)",
+null
+],
+[
+"Blessed (feat. Damian Marley)",
+null
+],
+[
+"Nights In The Sun (feat. Wizkid)",
+null
+],
+[
+"Jogodo",
+null
+],
+[
+"Feel Alright",
+null
+],
+[
+"Joro",
+null
+],
+[
+"Final (Baba Nla)",
+null
+],
+[
+"Ojuelegba",
+null
+],
+[
+"Gimme Dat",
+null
+],
+[
+"Link Up (Spider-Verse Remix Spider-Man: Across the Spider-Verse)",
+null
+],
+[
+"MMS",
+null
+],
+[
+"Kai!",
+null
+],
+[
+"KANA",
+null
+],
+[
+"Ginger (feat. Burna Boy)",
+null
+],
+[
+"DYNAMITE",
+null
+],
+[
+"Stay For The Night",
+null
+],
+[
+"Alive (feat. Wizkid)",
+null
+],
+[
+"MONEY CONSTANT",
+null
+],
+[
+"Caro",
+null
+],
+[
+"Piece of My Heart (feat. Brent Faiyaz)",
+null
+],
+[
+"IDK (feat. Zlatan)",
+null
+],
+[
+"Mood (feat. BNXN)",
+null
+],
+[
+"Jam",
+null
+],
+[
+"Come Closer (feat. Drake)",
+null
+],
+[
+"BROWN SKIN GIRL",
+null
+],
+[
+"True Love (feat. Tay Iwar & Projexx)",
+null
+]
+]
+},
+{
+"nom": "Hans Zimmer",
+"mb": [
+{
+"id": "e6de1f3b-6484-491c-88dd-6d619f142abc",
+"n": "Hans Zimmer",
+"s": 100,
+"p": "US",
+"z": "United States",
+"d": "German score composer",
+"t": [
+[
+"soundtrack",
+16
+],
+[
+"orchestral",
+11
+],
+[
+"modern classical",
+11
+],
+[
+"film composer",
+9
+],
+[
+"cinematic classical",
+6
+],
+[
+"classical",
+4
+],
+[
+"german",
+4
+],
+[
+"composer",
+4
+],
+[
+"contemporary classical",
+4
+],
+[
+"film score",
+3
+],
+[
+"instrumental",
+2
+],
+[
+"soundtrack composer",
+2
+],
+[
+"score",
+2
+],
+[
+"european",
+2
+],
+[
+"video game music",
+2
+]
+],
+"m": 1
+}
+],
+"dz": [
+[
+"Films/Jeux vidéo",
+82
+],
+[
+"Classique",
+10
+],
+[
+"Pop",
+3
+],
+[
+"Alternative",
+2
+],
+[
+"Jeunesse",
+2
+]
+],
+"titres": [
+[
+"Cornfield Chase",
+"USNLR1400774"
+],
+[
+"Time",
+"USRE11000577"
+],
+[
+"Mountains",
+null
+],
+[
+"Oogway Ascends",
+null
+],
+[
+"Davy Jones",
+null
+],
+[
+"The Kraken",
+null
+],
+[
+"Desert Chant (from \"Dune: Part Three\")",
+null
+],
+[
+"No Time for Caution",
+null
+],
+[
+"Day One (Interstellar Theme)",
+null
+],
+[
+"Pirates of The Caribbean Orchestra Suite: Part 1, I Don't Think Now Is The Best Time / At Wit's End (Live)",
+null
+],
+[
+"Main Titles (You’ve Been Called Back to Top Gun)",
+null
+],
+[
+"Jack Sparrow",
+null
+],
+[
+"Stay",
+null
+],
+[
+"Leaving Caladan",
+null
+],
+[
+"Kiss the Ring",
+null
+],
+[
+"Pirates of the Caribbean Suite: Part 2 (Live)",
+null
+],
+[
+"Detach",
+null
+],
+[
+"One Day (From \"Pirates of the Caribbean: At World's End\"/Score)",
+null
+],
+[
+"F1",
+null
+],
+[
+"S.T.A.Y.",
+null
+],
+[
+"Coward",
+null
+],
+[
+"Christmas Surprise",
+null
+],
+[
+"Holy War",
+null
+],
+[
+"Beginnings Are Such Delicate Times",
+null
+],
+[
+"Afraid of Time",
+null
+],
+[
+"Ripples in the Sand",
+null
+],
+[
+"Dream of Arrakis",
+null
+],
+[
+"First Step",
+null
+],
+[
+"Homeland (Main Title)",
+null
+],
+[
+"Tick-Tock",
+null
+]
+]
+},
+{
+"nom": "Ludovico Einaudi",
+"mb": [
+{
+"id": "fa34b363-79df-434f-a5b8-be4e6898543f",
+"n": "Ludovico Einaudi",
+"s": 100,
+"p": "IT",
+"z": "Italy",
+"d": "Italian composer and pianist",
+"t": [
+[
+"classical",
+12
+],
+[
+"modern classical",
+7
+],
+[
+"piano",
+5
+],
+[
+"italian",
+3
+],
+[
+"composer",
+2
+],
+[
+"instrumental",
+1
+],
+[
+"ambient",
+1
+],
+[
+"pianist",
+1
+],
+[
+"contemporary classical",
+1
+],
+[
+"minimalism",
+1
+],
+[
+"italian composer",
+1
+],
+[
+"western classical",
+1
+]
+],
+"m": 1
+}
+],
+"dz": [
+[
+"Classique",
+88
+],
+[
+"Films/Jeux vidéo",
+10
+],
+[
+"Electro",
+1
+],
+[
+"Pop",
+1
+]
+],
+"titres": [
+[
+"Einaudi: Experience",
+"ITB281200070"
+],
+[
+"Quattro Passi (Excerpt From)",
+"ITC950500508"
+],
+[
+"Jay",
+null
+],
+[
+"Walk",
+null
+],
+[
+"Primavera",
+null
+],
+[
+"L'insieme delle cose",
+null
+],
+[
+"Sometimes It Snows In April (arr. piano)",
+null
+],
+[
+"Indian Yellow",
+null
+],
+[
+"Andare",
+null
+],
+[
+"Memory One",
+null
+],
+[
+"Divenire",
+null
+],
+[
+"Sotto Vento",
+null
+],
+[
+"Life",
+null
+],
+[
+"Einaudi: Golden Butterflies Var. 1 (Day 7)",
+null
+],
+[
+"Discovery At Night",
+null
+],
+[
+"I Giorni",
+null
+],
+[
+"Le Onde",
+null
+],
+[
+"Fly",
+null
+],
+[
+"The Tree",
+null
+],
+[
+"Einaudi: Campfire Var. 1 (Day 5)",
+null
+],
+[
+"Bever",
+null
+],
+[
+"Einaudi: Ancora",
+null
+],
+[
+"Adieux",
+null
+],
+[
+"Einaudi: Low Mist Var. 1 (Day 7)",
+null
+],
+[
+"Circles (based on Ludovico Einaudi \"Experience\")",
+null
+],
+[
+"The Braid",
+null
+],
+[
+"Luminous",
+null
+],
+[
+"Einaudi: Fuori Dal Mondo (Remastered 2020)",
+null
+],
+[
+"Night",
+null
+],
+[
+"Wind Song",
+null
+]
+]
+},
+{
+"nom": "Miles Davis",
+"mb": [
+{
+"id": "561d854a-6a28-4aa7-8c99-323e6ce46c2a",
+"n": "Miles Davis",
+"s": 100,
+"p": "US",
+"z": "United States",
+"d": "jazz trumpeter, bandleader, songwriter",
+"t": [
+[
+"jazz",
+28
+],
+[
+"jazz fusion",
+14
+],
+[
+"modal jazz",
+11
+],
+[
+"cool jazz",
+10
+],
+[
+"hard bop",
+7
+],
+[
+"post-bop",
+4
+],
+[
+"bebop",
+3
+],
+[
+"rock",
+1
+],
+[
+"classical",
+1
+],
+[
+"blues",
+1
+],
+[
+"funk",
+1
+],
+[
+"jazz-funk",
+1
+],
+[
+"trumpet",
+0
+],
+[
+"jazz rock",
+0
+],
+[
+"jazz-rock",
+0
+]
+],
+"m": 1
+}
+],
+"dz": [
+[
+"Jazz",
+95
+],
+[
+"Pop",
+3
+],
+[
+"Rock",
+1
+],
+[
+"Films/Jeux vidéo",
+1
+]
+],
+"titres": [
+[
+"It Never Entered My Mind",
+"USFI85900063"
+],
+[
+"Blue in Green (feat. John Coltrane & Bill Evans)",
+"USSM15900115"
+],
+[
+"So What (feat. John Coltrane, Cannonball Adderley & Bill Evans)",
+null
+],
+[
+"On Green Dolphin Street (feat. John Coltrane, Cannonball Adderley & Bill Evans)",
+null
+],
+[
+"All Blues (feat. John Coltrane, Cannonball Adderley & Bill Evans)",
+null
+],
+[
+"Summertime",
+null
+],
+[
+"The Pan Piper",
+null
+],
+[
+"Maiysha (So Long) (feat. Erykah Badu)",
+null
+],
+[
+"Au bar du Petit Bac (Bande originale du film \"Ascenseur pour l'échafaud\")",
+null
+],
+[
+"Portia",
+null
+],
+[
+"Flamenco Sketches (feat. John Coltrane, Cannonball Adderley & Bill Evans)",
+null
+],
+[
+"Freddie Freeloader (feat. John Coltrane, Cannonball Adderley, Wynton Kelly & Paul Chambers)",
+null
+],
+[
+"'Round Midnight (feat. John Coltrane, Red Garland, Paul Chambers & Philly Joe Jones)",
+null
+],
+[
+"Tutu",
+null
+],
+[
+"When I Fall In Love",
+null
+],
+[
+"Générique (Bande originale du film \"Ascenseur pour l'échafaud\")",
+null
+],
+[
+"Bye Bye Blackbird (feat. John Coltrane, Red Garland, Paul Chambers & Philly Joe Jones)",
+null
+],
+[
+"It Never Entered My Mind",
+null
+],
+[
+"Stella By Starlight (feat. John Coltrane & Bill Evans)",
+null
+],
+[
+"Mystery",
+null
+],
+[
+"My Funny Valentine (Rudy Van Gelder Remaster 2007)",
+null
+],
+[
+"Solea",
+null
+],
+[
+"Will O' the Wisp",
+null
+],
+[
+"Saeta",
+null
+],
+[
+"Moon Dreams",
+null
+],
+[
+"Directions (Live In Copenhagen, 1969)",
+null
+],
+[
+"Florence sur les Champs-Élysées (Bande originale du film \"Ascenseur pour l'échafaud\")",
+null
+],
+[
+"Boplicity",
+null
+],
+[
+"Nature Boy",
+null
+],
+[
+"Blue in Green (Studio Sequence)",
+null
+]
+]
+},
+{
+"nom": "Johnny Cash",
+"mb": [
+{
+"id": "d43d12a1-2dc9-4257-a2fd-0a3bb1081b86",
+"n": "Johnny Cash",
+"s": 100,
+"p": "US",
+"z": "United States",
+"d": "country music legend",
+"t": [
+[
+"country",
+27
+],
+[
+"rockabilly",
+9
+],
+[
+"folk",
+7
+],
+[
+"country gospel",
+6
+],
+[
+"americana",
+5
+],
+[
+"blues",
+4
+],
+[
+"outlaw country",
+4
+],
+[
+"gospel",
+3
+],
+[
+"rock and roll",
+2
+],
+[
+"composers",
+1
+],
+[
+"gospel music",
+1
+],
+[
+"classic country",
+1
+],
+[
+"singers",
+1
+],
+[
+"country music",
+1
+],
+[
+"guitarists",
+1
+]
+],
+"m": 1
+}
+],
+"dz": [
+[
+"Country",
+92
+],
+[
+"Rock",
+3
+],
+[
+"Pop",
+2
+],
+[
+"Films/Jeux vidéo",
+1
+],
+[
+"Rap/Hip Hop",
+1
+]
+],
+"titres": [
+[
+"Highwayman",
+"USSM19904362"
+],
+[
+"Hurt",
+"USDJ20200650"
+],
+[
+"Ring of Fire",
+null
+],
+[
+"God's Gonna Cut You Down",
+null
+],
+[
+"I Walk the Line",
+null
+],
+[
+"Folsom Prison Blues (Live at Folsom State Prison, Folsom, CA - January 1968)",
+null
+],
+[
+"The Little Drummer Boy",
+null
+],
+[
+"(Ghost) Riders in the Sky (Live at Nassau Coliseum, Uniondale, NY - March 1990)",
+null
+],
+[
+"Folsom Prison Blues",
+null
+],
+[
+"One Piece at a Time",
+null
+],
+[
+"(Ghost) Riders in the Sky",
+null
+],
+[
+"Ain't No Grave (Album Version)",
+null
+],
+[
+"The Ballad of Boot Hill",
+null
+],
+[
+"I've Been Everywhere (Album Version)",
+null
+],
+[
+"American Remains",
+null
+],
+[
+"Man in Black",
+null
+],
+[
+"Jackson (with June Carter Cash)",
+null
+],
+[
+"The Man Comes Around",
+null
+],
+[
+"One",
+null
+],
+[
+"Girl from the North Country",
+null
+],
+[
+"I Won't Back Down (Album Version)",
+null
+],
+[
+"A Boy Named Sue (Live at San Quentin State Prison, San Quentin, CA - February 1969)",
+null
+],
+[
+"Silent Night",
+null
+],
+[
+"Cocaine Blues (Live at Folsom State Prison, Folsom, CA - January 1968)",
+null
+],
+[
+"Silver Stallion",
+null
+],
+[
+"Personal Jesus (Album Version)",
+null
+],
+[
+"Sunday Morning Coming Down (Live)",
+null
+],
+[
+"Born and Raised in Black and White",
+null
+],
+[
+"Big River",
+null
+],
+[
+"Sixteen Tons",
+null
+]
+]
+},
+{
+"nom": "Jacques Brel",
+"mb": [
+{
+"id": "91eda19b-1437-42cd-b7af-69df24b7f275",
+"n": "Jacques Brel",
+"s": 100,
+"p": "BE",
+"z": "Belgium",
+"d": "",
+"t": [
+[
+"chanson française",
+3
+],
+[
+"belgian",
+2
+],
+[
+"french",
+1
+],
+[
+"singer-songwriter",
+1
+],
+[
+"chanson",
+1
+],
+[
+"european",
+1
+],
+[
+"variété française",
+1
+],
+[
+"chanson à texte",
+1
+],
+[
+"classic pop and rock",
+0
+]
+],
+"m": 1
+}
+],
+"dz": [
+[
+"Pop",
+48
+],
+[
+"Latino",
+1
+],
+[
+"Jazz",
+1
+]
+],
+"titres": [
+[
+"Quand on n'a que l'amour",
+"FRZ015600690"
+],
+[
+"Ne me quitte pas",
+"FRZ035900280"
+],
+[
+"Amsterdam (Live, Olympia / 1964)",
+null
+],
+[
+"Ne me quitte pas (Remastered)",
+null
+],
+[
+"Les remparts de Varsovie",
+null
+],
+[
+"Vesoul",
+null
+],
+[
+"Les bourgeois",
+null
+],
+[
+"La Valse à mille temps",
+null
+],
+[
+"Amsterdam",
+null
+],
+[
+"La chanson des vieux amants",
+null
+],
+[
+"Ces gens-là",
+null
+],
+[
+"Orly",
+null
+],
+[
+"Bruxelles",
+null
+],
+[
+"Amsterdam (Live Olympia 1966)",
+null
+],
+[
+"Amsterdam (Live, Olympia / 1964)",
+null
+],
+[
+"Ces Gens-Là",
+null
+],
+[
+"Ne me quitte pas (Version alternative 1)",
+null
+],
+[
+"Les marquises",
+null
+],
+[
+"Le plat pays",
+null
+],
+[
+"Quand on n'a que l'amour (Arrangements différents)",
+null
+],
+[
+"Madeleine",
+null
+],
+[
+"Pourquoi faut-il que les hommes s'ennuient (From \"Un roi sans divertissement\" Soundtrack)",
+null
+],
+[
+"Les marquises",
+null
+],
+[
+"Mathilde",
+null
+],
+[
+"Quand on n'a que l'amour (Arrangements différents)",
+null
+],
+[
+"Les Vieux",
+null
+],
+[
+"La quête",
+null
+],
+[
+"La Valse à mille temps (Ré-enregistrement 1972)",
+null
+],
+[
+"Ne me quite pas",
+null
+],
+[
+"Les biches",
+null
+]
+]
+},
+{
+"nom": "Charles Aznavour",
+"mb": [
+{
+"id": "5f264b87-d5f6-487d-aa3e-ae4c5f0c6fc9",
+"n": "Charles Aznavour",
+"s": 100,
+"p": "FR",
+"z": "France",
+"d": "",
+"t": [
+[
+"french",
+5
+],
+[
+"chanteur",
+2
+],
+[
+"chanson",
+2
+],
+[
+"armenian",
+2
+],
+[
+"1950s",
+1
+],
+[
+"1960s",
+1
+],
+[
+"chanson française",
+1
+],
+[
+"1970s",
+1
+],
+[
+"cabaret",
+1
+],
+[
+"chanson à texte",
+1
+],
+[
+"traditional pop",
+1
+],
+[
+"composer",
+1
+],
+[
+"compositeur",
+1
+],
+[
+"singer",
+1
+],
+[
+"european",
+1
+]
+],
+"m": 1
+}
+],
+"dz": [
+[
+"Pop",
+100
+]
+],
+"titres": [
+[
+"La bohème",
+"FRZ116500180"
+],
+[
+"Hier encore",
+"FRZ116400470"
+],
+[
+"Emmenez-moi",
+null
+],
+[
+"Entre nous (Mix 2026)",
+null
+],
+[
+"Parce que tu crois",
+null
+],
+[
+"For Me... Formidable",
+null
+],
+[
+"My Own Child For Christmas From You (Un enfant de toi pour Noël / English Version)",
+null
+],
+[
+"Je t'attends",
+null
+],
+[
+"Comme ils disent",
+null
+],
+[
+"Entre nous",
+null
+],
+[
+"Mes emmerdes (Remastered 2014)",
+null
+],
+[
+"Que c'est triste Venise",
+null
+],
+[
+"Et pourtant (Bande originale du film \"Cherchez l'idole\")",
+null
+],
+[
+"Sa jeunesse",
+null
+],
+[
+"Je m'voyais déjà",
+null
+],
+[
+"Mourir d'aimer",
+null
+],
+[
+"Les deux guitares",
+null
+],
+[
+"Noël à Paris",
+null
+],
+[
+"Les comédiens (Remasterisé En 2001)",
+null
+],
+[
+"Désormais",
+null
+],
+[
+"Il te suffisait que je t'aime",
+null
+],
+[
+"Emmenez-moi",
+null
+],
+[
+"Hier encore",
+null
+],
+[
+"Sa jeunesse (Réenregistrement 1964)",
+null
+],
+[
+"Quand on s'aime",
+null
+],
+[
+"Allez ! Vaï Marseille !",
+null
+],
+[
+"L'amour c'est comme un jour",
+null
+],
+[
+"Entre nous (Instrumental)",
+null
+],
+[
+"Parce que tu crois",
+null
+],
+[
+"Venecia Sin Ti (Que c'est triste Venise / Spanish Version)",
+null
+]
+]
+},
+{
+"nom": "Kassav'",
+"mb": [
+{
+"id": "0efa01aa-2725-48af-a7df-273faa718ed6",
+"n": "Kassav’",
+"s": 100,
+"p": "FR",
+"z": "France",
+"d": "",
+"t": [
+[
+"zouk",
+3
+],
+[
+"80s",
+1
+],
+[
+"90s",
+1
+]
+],
+"m": 1
+}
+],
+"dz": [
+[
+"Pop",
+13
+],
+[
+"Electro",
+3
+],
+[
+"Musique africaine",
+1
+]
+],
+"titres": [
+[
+"Mwen Alé",
+"FRZ089200430"
+],
+[
+"Kay-Manman",
+"FR30R1401031"
+],
+[
+"Kolé Séré",
+null
+],
+[
+"Wèp",
+null
+],
+[
+"Pa bizwen palé",
+null
+],
+[
+"Kavalié o Dam",
+null
+],
+[
+"Mwen di ou awa",
+null
+],
+[
+"Sé Dam Bonjou",
+null
+],
+[
+"Milans",
+null
+],
+[
+"Mi Tche Mwen",
+null
+],
+[
+"Zouk-la Sé Sel Médikaman Nou Ni",
+null
+],
+[
+"Ou Lè",
+null
+],
+[
+"Oh Madiana",
+null
+],
+[
+"Mové Jou",
+null
+],
+[
+"Rétè",
+null
+],
+[
+"Bel Kréati",
+null
+],
+[
+"Ki Jan Ke Fe",
+null
+],
+[
+"Mwen Malad'aw",
+null
+],
+[
+"Siyé Bwa (Bob Sinclar remix)",
+null
+],
+[
+"Ou Lé",
+null
+],
+[
+"Sye bwa",
+null
+],
+[
+"Soulajé Yo",
+null
+],
+[
+"Siwo",
+null
+],
+[
+"Ola Ou Ye",
+null
+],
+[
+"Mi Tchè-Mwen",
+null
+],
+[
+"Zouk-La-Se Sel Medikaman Nou Ni",
+null
+],
+[
+"Sa Ki Ta La",
+null
+],
+[
+"Miste La Via",
+null
+],
+[
+"Hello Dous",
+null
+],
+[
+"En Mouvmen",
+null
+]
+]
+}
+]
+}

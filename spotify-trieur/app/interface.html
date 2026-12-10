@@ -1,0 +1,759 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trieur Spotify</title>
+<style>
+:root {
+  --bg: #14121a; --panel: #1e1b27; --panel-2: #272333; --line: #353044;
+  --text: #f2eef8; --muted: #a9a2b8; --accent: #ffb454; --accent-ink: #2a1a00;
+  --violet: #a594ff; --ok: #6fd08c; --danger: #ff8078; --radius: 14px;
+}
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: #f6f4fa; --panel: #ffffff; --panel-2: #f0edf6; --line: #ddd7e8;
+    --text: #1d1a26; --muted: #625c72; --accent: #b55d00; --accent-ink: #ffffff;
+    --violet: #5b46d6; --ok: #1f8a48; --danger: #c93a31;
+  }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: var(--bg); color: var(--text);
+  font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  min-height: 100vh;
+}
+a { color: var(--violet); }
+button, input, select { font: inherit; color: inherit; }
+header {
+  display: flex; align-items: center; gap: 1rem; padding: .9rem 1.4rem;
+  border-bottom: 1px solid var(--line);
+}
+.logo { font-weight: 750; font-size: 1.15rem; letter-spacing: -.01em; display: flex; align-items: center; gap: .55rem; }
+.logo .ver { font-size: .74rem; font-weight: 500; color: var(--muted); letter-spacing: 0; align-self: flex-end; margin-bottom: .12rem; }
+.logo-mark { width: 26px; height: 26px; border-radius: 8px; background: var(--accent); display: grid; place-items: center; }
+.logo-mark i { display: block; width: 3px; border-radius: 2px; background: var(--accent-ink); }
+.logo-mark span { display: flex; gap: 3px; align-items: flex-end; height: 14px; }
+header .spacer { flex: 1; }
+.user { color: var(--muted); font-size: .92rem; display: flex; align-items: center; gap: .5rem; }
+.user img { width: 26px; height: 26px; border-radius: 50%; object-fit: cover; }
+main { max-width: 1180px; margin: 0 auto; padding: 1.6rem 1.4rem 7rem; }
+h1 { font-size: 1.65rem; line-height: 1.2; margin: 0 0 .4rem; letter-spacing: -.02em; }
+h2 { font-size: 1.12rem; margin: 0 0 .3rem; }
+p { margin: .4rem 0 .8rem; }
+.lead { color: var(--muted); max-width: 46rem; }
+.steps { display: flex; gap: .4rem; flex-wrap: wrap; margin: 0 0 1.6rem; padding: 0; list-style: none; font-size: .86rem; }
+.steps li { padding: .28rem .75rem; border-radius: 99px; background: var(--panel); color: var(--muted); border: 1px solid var(--line); }
+.steps li.on { background: var(--accent); color: var(--accent-ink); border-color: transparent; font-weight: 650; }
+.steps li.done { color: var(--text); }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.2rem 1.3rem; margin: 0 0 1.1rem; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem; align-items: start; }
+@media (max-width: 860px) { .grid2 { grid-template-columns: 1fr; } }
+.btn {
+  border: 1px solid var(--line); background: var(--panel-2); border-radius: 10px;
+  padding: .55rem 1rem; cursor: pointer; font-weight: 600;
+}
+.btn:hover { border-color: var(--muted); }
+.btn.primary { background: var(--accent); color: var(--accent-ink); border-color: transparent; }
+.btn.primary:hover { filter: brightness(1.07); }
+.btn.big { font-size: 1.05rem; padding: .8rem 1.5rem; }
+.btn.ghost { background: transparent; }
+.btn.small { padding: .3rem .65rem; font-size: .86rem; font-weight: 550; }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+:focus-visible { outline: 2px solid var(--violet); outline-offset: 2px; }
+input[type=text], input[type=number], input[type=search], select {
+  background: var(--bg); border: 1px solid var(--line); border-radius: 9px; padding: .5rem .7rem; width: 100%;
+}
+input[type=checkbox] { accent-color: var(--accent); width: 1.05rem; height: 1.05rem; flex: none; }
+.notice { border-radius: 10px; padding: .75rem .95rem; margin: .8rem 0; border: 1px solid var(--line); background: var(--panel-2); }
+.notice.warn { border-color: var(--accent); }
+.notice.bad { border-color: var(--danger); }
+.notice.good { border-color: var(--ok); }
+.muted { color: var(--muted); }
+.small { font-size: .87rem; }
+ol.guide { padding-left: 1.3rem; margin: .6rem 0; }
+ol.guide li { margin: .65rem 0; }
+code, .copy { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: .92em; }
+.copy { display: inline-flex; align-items: center; gap: .5rem; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: .25rem .3rem .25rem .6rem; flex-wrap: wrap; }
+.row { display: flex; gap: .7rem; align-items: center; flex-wrap: wrap; }
+.list { max-height: 24rem; overflow: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); }
+.list label { display: flex; align-items: center; gap: .7rem; padding: .5rem .75rem; border-bottom: 1px solid var(--line); cursor: pointer; }
+.list label:last-child { border-bottom: 0; }
+.list label:hover { background: var(--panel-2); }
+.list label.off { opacity: .45; cursor: not-allowed; }
+.list img, .list .noimg { width: 34px; height: 34px; border-radius: 6px; object-fit: cover; flex: none; background: var(--panel-2); }
+.list .name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.list .count { color: var(--muted); font-size: .86rem; font-variant-numeric: tabular-nums; }
+.bar { height: 10px; border-radius: 99px; background: var(--panel-2); overflow: hidden; margin: .35rem 0 .2rem; }
+.bar i { display: block; height: 100%; width: 0; background: var(--accent); border-radius: 99px; transition: width .4s; }
+.bar.v i { background: var(--violet); }
+.stats { display: flex; gap: .8rem; flex-wrap: wrap; margin: .2rem 0 1rem; }
+.stat { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: .6rem .9rem; min-width: 8.5rem; }
+.stat b { display: block; font-size: 1.45rem; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.stat span { color: var(--muted); font-size: .84rem; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.seg button { border: 0; background: transparent; padding: .42rem .85rem; cursor: pointer; font-weight: 600; }
+.seg button.on { background: var(--accent); color: var(--accent-ink); }
+.options { display: flex; gap: 1.2rem; flex-wrap: wrap; align-items: center; }
+.options label { display: flex; gap: .45rem; align-items: center; font-size: .93rem; }
+.preview { display: grid; grid-template-columns: minmax(270px, 350px) minmax(0, 1fr); gap: 1rem; align-items: start; }
+.preview > * { min-width: 0; }
+@media (max-width: 900px) { .preview { grid-template-columns: minmax(0, 1fr); } }
+.dests { display: flex; flex-direction: column; gap: .5rem; }
+.dest { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: .6rem .75rem; cursor: pointer; display: flex; gap: .6rem; align-items: flex-start; }
+.dest.sel { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.dest.empty { opacity: .55; }
+.dest .info { flex: 1; min-width: 0; }
+.dest .title { font-weight: 650; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dest .sub { color: var(--muted); font-size: .8rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dest .n { font-variant-numeric: tabular-nums; font-weight: 700; }
+.tag { display: inline-block; font-size: .72rem; padding: .08rem .45rem; border-radius: 99px; border: 1px solid var(--line); color: var(--muted); white-space: nowrap; }
+.tag.exist { border-color: var(--violet); color: var(--violet); }
+.tag.new { border-color: var(--ok); color: var(--ok); }
+.panel-head { display: flex; flex-direction: column; gap: .6rem; margin-bottom: .7rem; }
+.tracks { border: 1px solid var(--line); border-radius: 10px; background: var(--bg); max-height: 62vh; overflow: auto; }
+.track { display: flex; gap: .65rem; align-items: center; padding: .42rem .7rem; border-bottom: 1px solid var(--line); }
+.track:last-child { border-bottom: 0; }
+.track .t { flex: 1; min-width: 0; }
+.track .t1 { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.track .t2 { color: var(--muted); font-size: .8rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.track .art { background: none; border: 0; padding: 0; color: var(--violet); cursor: pointer; font-size: inherit; text-align: left; }
+.track .art:hover { text-decoration: underline; }
+.footbar {
+  position: fixed; left: 0; right: 0; bottom: 0; background: var(--panel); border-top: 1px solid var(--line);
+  padding: .8rem 1.4rem; display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; z-index: 5;
+}
+.footbar .grow { flex: 1; }
+.results a { font-weight: 600; }
+.results li { margin: .35rem 0; }
+dialog { background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: var(--radius); max-width: 32rem; width: calc(100% - 2rem); padding: 1.3rem; }
+dialog::backdrop { background: rgba(0, 0, 0, .55); }
+.hidden { display: none !important; }
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">
+    <div class="logo-mark" aria-hidden="true"><span><i style="height:7px"></i><i style="height:14px"></i><i style="height:10px"></i></span></div>
+    Trieur Spotify <span class="ver" id="ver"></span>
+  </div>
+  <div class="spacer"></div>
+  <div class="user" id="user"></div>
+  <button class="btn small ghost" id="quit" title="Arrêter l'application">Quitter</button>
+</header>
+<main>
+  <ol class="steps" id="steps"></ol>
+  <div id="view"></div>
+</main>
+<dialog id="dialog"></dialog>
+
+<script>
+"use strict";
+const JETON = "__JETON__";
+const $ = (sel, root) => (root || document).querySelector(sel);
+const view = $("#view");
+const fmt = n => (n == null ? "?" : Number(n).toLocaleString("fr-FR"));
+const plural = (n, one, many) => (n > 1 ? many : one);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+
+// Une image qui ne se charge pas (hors ligne, pochette supprimée) laisse place au carré neutre.
+document.addEventListener("error", e => {
+  const el = e.target;
+  if (!el || el.tagName !== "IMG") return;
+  if (el.closest(".list")) {
+    const vide = document.createElement("span");
+    vide.className = "noimg";
+    el.replaceWith(vide);
+  } else el.remove();
+}, true);
+
+const S = {
+  etat: null, playlists: [], likes: null,
+  sources: new Set(), cibles: new Set(), detail: true, filtre: "",
+  opts: { niveau: "detail", taille_min: 8, par_artiste: true, ignorer_tries: true },
+  plan: null, dests: [], assign: [], sel: null, coches: new Set(), recherche: "", modifie: false, public: false,
+  minuteur: null, ordre: 0,
+};
+
+try {
+  const memo = JSON.parse(localStorage.getItem("trieur") || "{}");
+  if (Array.isArray(memo.sources)) S.sources = new Set(memo.sources);
+  if (Array.isArray(memo.cibles)) S.cibles = new Set(memo.cibles);
+  if (typeof memo.detail === "boolean") S.detail = memo.detail;
+  if (memo.opts) Object.assign(S.opts, memo.opts);
+} catch (e) {}
+function memoriser() {
+  try {
+    localStorage.setItem("trieur", JSON.stringify({ sources: [...S.sources], cibles: [...S.cibles], detail: S.detail, opts: S.opts }));
+  } catch (e) {}
+}
+
+async function api(path, body) {
+  const opt = { headers: { "X-Trieur-Jeton": JETON } };
+  if (body !== undefined) {
+    opt.method = "POST";
+    opt.headers["Content-Type"] = "application/json";
+    opt.body = JSON.stringify(body);
+  }
+  let rep;
+  try { rep = await fetch(path, opt); }
+  catch (e) { throw new Error("L'application ne répond plus. Vérifie que sa fenêtre est toujours ouverte, puis recharge cette page."); }
+  let data = null;
+  try { data = await rep.json(); } catch (e) {}
+  if (!rep.ok) {
+    const err = new Error((data && data.erreur) || ("Erreur " + rep.status));
+    err.status = rep.status;
+    throw err;
+  }
+  return data;
+}
+
+function etapes(active) {
+  const noms = ["Connexion", "Choix", "Analyse", "Aperçu", "Création"];
+  $("#steps").innerHTML = noms.map((n, i) => `<li class="${i === active ? "on" : (i < active ? "done" : "")}">${i + 1}. ${n}</li>`).join("");
+}
+function erreurHtml(message) { return `<div class="notice bad" role="alert">${esc(message)}</div>`; }
+function arreterMinuteur() { if (S.minuteur) { clearTimeout(S.minuteur); S.minuteur = null; } }
+
+function entete() {
+  const u = S.etat && S.etat.utilisateur;
+  $("#user").innerHTML = u
+    ? `${u.image ? `<img src="${esc(u.image)}" alt="">` : ""}<span>${esc(u.name)}</span><button class="btn small ghost" id="logout">Déconnexion</button>`
+    : "";
+  const b = $("#logout");
+  if (b) b.onclick = async () => { await api("/api/deconnexion", {}); demarrer(); };
+}
+
+$("#quit").onclick = async () => {
+  if (!confirm("Arrêter le Trieur Spotify ?")) return;
+  try { await api("/api/quitter", {}); } catch (e) {}
+  arreterMinuteur();
+  $("#steps").innerHTML = "";
+  view.innerHTML = `<div class="card"><h1>Application arrêtée</h1><p class="lead">Tu peux fermer cet onglet. Pour la relancer, rouvre le fichier « Lancer ».</p></div>`;
+};
+
+/* ------------------------------------------------------------------ démarrage */
+async function demarrer() {
+  arreterMinuteur();
+  try { S.etat = await api("/api/etat"); }
+  catch (e) { view.innerHTML = erreurHtml(e.message); return; }
+  entete();
+  const e = S.etat;
+  $("#ver").textContent = e.version ? "version " + e.version : "";
+  if (!e.configure) return vueConfig();
+  if (!e.connecte) return vueConnexion();
+  if (e.tache && !e.tache.termine) return e.tache.type === "analyse" ? vueAnalyse() : vueCreation();
+  return vueChoix();
+}
+
+/* ------------------------------------------------------------------ 1. configuration */
+function vueConfig(message) {
+  etapes(0);
+  const uri = S.etat.uri_redirection;
+  view.innerHTML = `
+    <h1>Relie l'appli à ton compte Spotify</h1>
+    <p class="lead">À faire une seule fois, environ 5 minutes. Spotify demande à chaque personne de déclarer sa propre « application » pour avoir le droit de lire et créer ses playlists.</p>
+    <div class="notice warn"><b>Il faut un abonnement Spotify Premium.</b> Depuis 2026, Spotify bloque les applications personnelles des comptes gratuits.</div>
+    <div class="card">
+      <ol class="guide">
+        <li>Ouvre le <a href="https://developer.spotify.com/dashboard" target="_blank" rel="noopener">tableau de bord développeur Spotify</a> et connecte-toi avec ton compte Spotify habituel.</li>
+        <li>Clique sur <b>Create app</b>.</li>
+        <li>Remplis le formulaire :
+          <ul>
+            <li><b>App name</b> et <b>App description</b> : ce que tu veux, par exemple « Trieur ».</li>
+            <li><b>Redirect URIs</b> : colle exactement cette adresse, puis clique sur <b>Add</b> :<br>
+              <span class="copy"><span id="uri">${esc(uri)}</span><button class="btn small" id="copier">Copier</button></span></li>
+            <li>Si on te demande quelle API tu utilises, coche <b>Web API</b>.</li>
+          </ul>
+          Accepte les conditions puis clique sur <b>Save</b>.</li>
+        <li>Sur la page de ton application, copie le <b>Client ID</b> et colle-le ici :</li>
+      </ol>
+      <div class="row">
+        <input type="text" id="cid" placeholder="Client ID (32 caractères)" autocomplete="off" spellcheck="false" style="max-width:26rem">
+        <button class="btn primary" id="save">Enregistrer</button>
+      </div>
+      <p class="small muted">Le Client ID n'est pas un mot de passe. Ne colle jamais le « Client secret » : l'appli n'en a pas besoin.</p>
+      <div id="msg">${message ? erreurHtml(message) : ""}</div>
+    </div>`;
+  $("#copier").onclick = async () => {
+    try { await navigator.clipboard.writeText(uri); $("#copier").textContent = "Copié"; }
+    catch (e) { const r = document.createRange(); r.selectNodeContents($("#uri")); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+  };
+  const envoyer = async () => {
+    try { await api("/api/config", { client_id: $("#cid").value }); demarrer(); }
+    catch (e) { $("#msg").innerHTML = erreurHtml(e.message); }
+  };
+  $("#save").onclick = envoyer;
+  $("#cid").onkeydown = ev => { if (ev.key === "Enter") envoyer(); };
+}
+
+function vueConnexion() {
+  etapes(0);
+  view.innerHTML = `
+    <h1>Connecte-toi à Spotify</h1>
+    <p class="lead">Spotify va te demander d'autoriser l'application à lire tes playlists et tes titres likés, et à créer des playlists. L'appli ne supprime jamais rien et ne modifie pas ta playlist d'origine.</p>
+    ${S.etat.probleme ? erreurHtml(S.etat.probleme) : ""}
+    <div class="card">
+      <div class="row">
+        <a class="btn primary big" href="/login" style="text-decoration:none">Se connecter à Spotify</a>
+        <button class="btn ghost" id="changer">Changer de Client ID (${esc(S.etat.client_id)})</button>
+      </div>
+      <p class="small muted" style="margin-top:1rem">Message « INVALID_CLIENT: Invalid redirect URI » ? L'adresse de redirection enregistrée chez Spotify doit être exactement <code>${esc(S.etat.uri_redirection)}</code>.</p>
+    </div>`;
+  $("#changer").onclick = () => vueConfig();
+}
+
+/* ------------------------------------------------------------------ 2. choix */
+async function vueChoix(rafraichir) {
+  etapes(1);
+  view.innerHTML = `<div class="card"><p>Chargement de tes playlists…</p></div>`;
+  try {
+    const data = await api("/api/playlists" + (rafraichir ? "?rafraichir=1" : ""));
+    S.playlists = data.playlists;
+    S.likes = data.likes;
+  } catch (e) {
+    if (e.status === 401) return demarrer();
+    view.innerHTML = erreurHtml(e.message) + `<button class="btn" id="re">Réessayer</button>`;
+    $("#re").onclick = () => vueChoix(true);
+    return;
+  }
+  const lisibles = new Set(S.playlists.filter(p => p.readable).map(p => p.id));
+  S.sources = new Set([...S.sources].filter(id => id === "liked" || lisibles.has(id)));
+  S.cibles = new Set([...S.cibles].filter(id => lisibles.has(id) && !S.sources.has(id)));
+  const autres = S.playlists.filter(p => !p.readable).length;
+
+  view.innerHTML = `
+    <h1>Que veux-tu trier ?</h1>
+    <p class="lead">L'appli lit les titres, cherche le genre de chaque artiste, puis te propose un rangement que tu pourras corriger avant de valider. Rien n'est créé tant que tu n'as pas confirmé.</p>
+    <div class="grid2">
+      <div class="card">
+        <h2>1. Les titres à trier</h2>
+        <p class="small muted">Coche ta grosse playlist en vrac, tes titres likés, ou plusieurs à la fois.</p>
+        <input type="search" id="f" placeholder="Chercher une playlist…" value="${esc(S.filtre)}" style="margin-bottom:.6rem">
+        <div class="list" id="lsrc"></div>
+      </div>
+      <div class="card">
+        <h2>2. Tes playlists déjà rangées par genre <span class="muted small">(facultatif)</span></h2>
+        <p class="small muted">Coche celles où tu as déjà commencé à trier : l'appli les complétera (même artiste, même genre) au lieu d'en créer d'autres. Ne coche pas les playlists mélangées (soirée, sport…).</p>
+        <div class="list" id="lcib"></div>
+      </div>
+    </div>
+    <div class="card">
+      <label class="row" style="align-items:flex-start;cursor:pointer">
+        <input type="checkbox" id="detail" ${S.detail ? "checked" : ""} style="margin-top:.25rem">
+        <span style="flex:1"><b>Recherche précise des genres</b> (recommandé)<br>
+        <span class="small muted">Distingue Rap FR / Rap US, House, Techno, Rock alternatif… La première analyse prend en général 5 à 10 minutes pour 2 000 titres ; les fois suivantes c'est immédiat. Décochée : genres larges seulement.</span></span>
+      </label>
+    </div>
+    ${autres ? `<p class="small muted">${fmt(autres)} ${plural(autres, "playlist créée par quelqu'un d'autre n'est pas affichée", "playlists créées par d'autres ne sont pas affichées")} : Spotify ne laisse plus les applications en lire le contenu.</p>` : ""}
+    <div id="msg"></div>
+    <div class="footbar">
+      <span id="resume" class="muted"></span><span class="grow"></span>
+      ${S.etat.analyse_prete ? `<button class="btn" id="revoir">Revoir le dernier résultat</button>` : ""}
+      <button class="btn ghost" id="recharger">Actualiser la liste</button>
+      <button class="btn primary big" id="go">Lancer l'analyse</button>
+    </div>`;
+
+  const ligne = (id, nom, total, image, coche, bloque) => `
+    <label class="${bloque ? "off" : ""}">
+      <input type="checkbox" value="${esc(id)}" ${coche ? "checked" : ""} ${bloque ? "disabled" : ""}>
+      ${image ? `<img src="${esc(image)}" alt="" loading="lazy">` : `<span class="noimg"></span>`}
+      <span class="name">${esc(nom)}</span><span class="count">${fmt(total)}</span>
+    </label>`;
+  function dessiner() {
+    const q = S.filtre.trim().toLowerCase();
+    const liste = S.playlists.filter(p => p.readable && (!q || p.name.toLowerCase().includes(q)));
+    let src = "";
+    if (S.likes !== null && (!q || "titres likés".includes(q))) src += ligne("liked", "♥ Titres likés", S.likes, null, S.sources.has("liked"), false);
+    src += liste.map(p => ligne(p.id, p.name, p.total, p.image, S.sources.has(p.id), false)).join("");
+    $("#lsrc").innerHTML = src || `<p class="muted" style="padding:.8rem">Aucune playlist trouvée.</p>`;
+    const cib = S.playlists.filter(p => p.readable).map(p => ligne(p.id, p.name, p.total, p.image, S.cibles.has(p.id), S.sources.has(p.id))).join("");
+    $("#lcib").innerHTML = cib || `<p class="muted" style="padding:.8rem">Aucune playlist.</p>`;
+    let total = 0;
+    for (const id of S.sources) total += id === "liked" ? (S.likes || 0) : ((S.playlists.find(p => p.id === id) || {}).total || 0);
+    $("#resume").textContent = S.sources.size ? `${fmt(total)} ${plural(total, "titre", "titres")} à trier` + (S.cibles.size ? ` · ${S.cibles.size} ${plural(S.cibles.size, "playlist à compléter", "playlists à compléter")}` : "") : "Coche au moins une playlist à trier";
+    $("#go").disabled = !S.sources.size;
+  }
+  dessiner();
+  $("#f").oninput = ev => { S.filtre = ev.target.value; dessiner(); };
+  $("#lsrc").onchange = ev => {
+    const id = ev.target.value;
+    if (ev.target.checked) { S.sources.add(id); S.cibles.delete(id); } else S.sources.delete(id);
+    memoriser(); dessiner();
+  };
+  $("#lcib").onchange = ev => {
+    const id = ev.target.value;
+    if (ev.target.checked) S.cibles.add(id); else S.cibles.delete(id);
+    memoriser(); dessiner();
+  };
+  $("#detail").onchange = ev => { S.detail = ev.target.checked; memoriser(); };
+  $("#recharger").onclick = () => vueChoix(true);
+  if ($("#revoir")) $("#revoir").onclick = () => chargerPlan();
+  $("#go").onclick = async () => {
+    try {
+      await api("/api/analyser", { sources: [...S.sources], cibles: [...S.cibles], detail: S.detail });
+      vueAnalyse();
+    } catch (e) { $("#msg").innerHTML = erreurHtml(e.message); }
+  };
+}
+
+/* ------------------------------------------------------------------ 3. analyse */
+function duree(secondes) {
+  if (secondes < 50) return "moins d'une minute";
+  const m = Math.round(secondes / 60);
+  return `environ ${m} ${plural(m, "minute", "minutes")}`;
+}
+function vueAnalyse() {
+  etapes(2);
+  view.innerHTML = `
+    <h1>Analyse en cours</h1>
+    <p class="lead">Tu peux laisser tourner et faire autre chose. Rien n'est modifié sur ton compte pendant l'analyse.</p>
+    <div class="card" id="prog"></div>
+    <div id="msg"></div>
+    <div class="footbar"><span class="muted" id="eta"></span><span class="grow"></span>
+      <button class="btn" id="stop">Voir le résultat maintenant</button></div>`;
+  $("#stop").onclick = async () => {
+    $("#stop").disabled = true; $("#stop").textContent = "Arrêt en cours…";
+    try { await api("/api/arreter", {}); } catch (e) {}
+  };
+  const barre = (titre, fait, total, classe, note) => `
+    <div style="margin:.5rem 0 1rem"><div class="row"><b>${titre}</b><span class="muted small">${fmt(fait)} / ${fmt(total)}${note ? " · " + note : ""}</span></div>
+    <div class="bar ${classe || ""}"><i style="width:${total ? Math.min(100, 100 * fait / total) : 100}%"></i></div></div>`;
+  let departDeezer = null;
+  async function tic() {
+    let t;
+    try { t = (await api("/api/progression")).tache; }
+    catch (e) { $("#msg").innerHTML = erreurHtml(e.message); S.minuteur = setTimeout(tic, 3000); return; }
+    if (!t) return vueChoix();
+    $("#msg").innerHTML = "";
+    const c = t.compteurs || {};
+    let html = "";
+    if (t.phase === "lecture") {
+      html = barre("Lecture de tes titres sur Spotify", c.titres_lus || 0, Math.max(c.titres_total || 0, c.titres_lus || 0), "", esc(t.message));
+      $("#stop").classList.add("hidden");
+    } else {
+      $("#stop").classList.remove("hidden");
+      html = `<p><b>${fmt(c.artistes)}</b> ${plural(c.artistes, "artiste", "artistes")} dans tes titres.</p>`;
+      html += barre("Genres larges (Deezer)", c.dz_fait || 0, c.dz_total || 0, "", c.dz_total ? "" : "déjà en mémoire");
+      if (c.mb_total) html += barre("Genres précis et pays (MusicBrainz)", c.mb_fait || 0, c.mb_total, "v", (c.mb_fait || 0) < c.mb_total ? "tes artistes les plus présents d'abord" : "");
+      // Les deux recherches avancent en même temps : il reste le temps de la plus longue.
+      // MusicBrainz est interrogé par paquets, c'est l'appli qui estime son temps restant ;
+      // pour Deezer, on se fie à la vitesse observée (sinon à une valeur habituelle).
+      const dzFait = c.dz_fait || 0;
+      if (!departDeezer) departDeezer = { quand: Date.now(), fait: dzFait };
+      const avance = dzFait - departDeezer.fait;
+      const parArtiste = avance >= 10 ? (Date.now() - departDeezer.quand) / 1000 / avance : 0.35;
+      const reste = Math.max(c.mb_reste_s || 0, Math.max(0, (c.dz_total || 0) - dzFait) * parArtiste);
+      $("#eta").textContent = t.termine ? "" : (t.arret_demande ? "Arrêt en cours…" : "Temps restant : " + duree(reste));
+    }
+    $("#prog").innerHTML = html;
+    if (t.termine) {
+      if (t.erreur) {
+        $("#msg").innerHTML = erreurHtml(t.erreur) + `<button class="btn" id="retour">Revenir au choix</button>`;
+        $("#retour").onclick = () => demarrer();
+        $("#stop").classList.add("hidden");
+        return;
+      }
+      return chargerPlan();
+    }
+    S.minuteur = setTimeout(tic, 1000);
+  }
+  arreterMinuteur();
+  tic();
+}
+
+/* ------------------------------------------------------------------ 4. aperçu */
+async function chargerPlan() {
+  arreterMinuteur();
+  etapes(3);
+  view.innerHTML = `<div class="card"><p>Préparation de l'aperçu…</p></div>`;
+  try { S.plan = await api("/api/plan", S.opts); }
+  catch (e) {
+    view.innerHTML = erreurHtml(e.message) + `<button class="btn" id="retour">Revenir au choix</button>`;
+    $("#retour").onclick = () => vueChoix();
+    return;
+  }
+  S.dests = S.plan.destinations.map(d => ({ cle: d.key, nom: d.name, playlist_id: d.playlist_id, existante: d.existing, cible: d.target, genre: d.kind, actuel: d.current_count, portee: d.scope, inclus: true }));
+  S.assign = new Array(S.plan.tracks.length).fill(null);
+  S.plan.destinations.forEach(d => d.tracks.forEach(i => { S.assign[i] = d.key; }));
+  S.modifie = false; S.coches = new Set(); S.recherche = "";
+  const premier = S.dests.find(d => compter(d.cle) > 0);
+  S.sel = premier ? premier.cle : null;
+  vueApercu();
+}
+function compter(cle) { let n = 0; for (const a of S.assign) if (a === cle) n++; return n; }
+function comptes() { const m = new Map(); for (const a of S.assign) m.set(a, (m.get(a) || 0) + 1); return m; }
+function dest(cle) { return S.dests.find(d => d.cle === cle); }
+
+function vueApercu() {
+  etapes(3);
+  const r = S.plan.summary;
+  const ign = r.skipped || {};
+  const ignores = (ign.fichiers_locaux || 0) + (ign.podcasts || 0) + (ign.vides || 0);
+  view.innerHTML = `
+    <h1>Voici le rangement proposé</h1>
+    <p class="lead">Vérifie, corrige ce qui ne te plaît pas, puis valide en bas. Clique sur une playlist pour voir ses titres ; tu peux en déplacer, renommer une playlist ou la fusionner avec une autre.</p>
+    <div class="stats">
+      <div class="stat"><b>${fmt(r.to_sort)}</b><span>${plural(r.to_sort, "titre à ranger", "titres à ranger")}</span></div>
+      <div class="stat"><b>${fmt(r.already_sorted)}</b><span>déjà dans tes playlists</span></div>
+      <div class="stat"><b>${fmt(r.unclassified)}</b><span>sans genre trouvé</span></div>
+      ${ign.doublons ? `<div class="stat"><b>${fmt(ign.doublons)}</b><span>${plural(ign.doublons, "doublon ignoré", "doublons ignorés")}</span></div>` : ""}
+      ${ignores ? `<div class="stat"><b>${fmt(ignores)}</b><span>non gérés (fichiers locaux, podcasts)</span></div>` : ""}
+    </div>
+    ${r.artists_without_detail ? `<div class="notice warn">La recherche des genres précis n'est pas allée au bout : il reste <b>${fmt(r.artists_without_detail)}</b> ${plural(r.artists_without_detail, "artiste", "artistes")} sur ${fmt(r.artists)} à vérifier. En attendant, leurs titres sont rangés d'après leur genre large. Pour compléter, reviens à la sélection et relance l'analyse : ce qui est déjà trouvé est gardé en mémoire.</div>` : ""}
+    ${r.to_sort ? "" : `<div class="notice good"><b>Tout est déjà rangé.</b> Les titres de ta sélection sont déjà dans les playlists que tu as cochées : il n'y a rien à ajouter.</div>`}
+    <div class="card">
+      <div class="options">
+        <span><span class="small muted">Niveau de détail</span><br>
+          <span class="seg" id="niveau"><button data-v="simple" class="${S.opts.niveau === "simple" ? "on" : ""}">Grandes familles</button><button data-v="detail" class="${S.opts.niveau !== "simple" ? "on" : ""}">Détaillé</button></span></span>
+        <label>Taille minimum d'une playlist <input type="number" id="tmin" min="1" max="200" value="${esc(S.opts.taille_min)}" style="width:5rem"></label>
+        <label><input type="checkbox" id="opart" ${S.opts.par_artiste ? "checked" : ""}> Un artiste déjà rangé garde sa playlist</label>
+        <label><input type="checkbox" id="opign" ${S.opts.ignorer_tries ? "checked" : ""}> Ignorer les titres déjà rangés</label>
+      </div>
+      <p class="small muted" style="margin:.7rem 0 0">Les genres avec moins de titres que la taille minimum sont regroupés dans « Divers ».</p>
+    </div>
+    <div class="preview">
+      <div><div class="dests" id="dests"></div>
+        <button class="btn small" id="ajout" style="margin-top:.6rem">+ Nouvelle playlist vide</button></div>
+      <div class="card" id="panneau" style="margin:0"></div>
+    </div>
+    <div id="msg"></div>
+    <div class="footbar">
+      <span id="bilan"></span><span class="grow"></span>
+      <label class="small"><input type="checkbox" id="pub" ${S.public ? "checked" : ""}> Playlists publiques</label>
+      <button class="btn ghost" id="retour">Changer la sélection</button>
+      <button class="btn primary big" id="valider">Créer les playlists</button>
+    </div>`;
+  $("#niveau").onclick = ev => { const v = ev.target.dataset.v; if (v && v !== S.opts.niveau) changerOption("niveau", v); };
+  $("#tmin").onchange = ev => changerOption("taille_min", Math.max(1, parseInt(ev.target.value, 10) || 1));
+  $("#opart").onchange = ev => changerOption("par_artiste", ev.target.checked);
+  $("#opign").onchange = ev => changerOption("ignorer_tries", ev.target.checked);
+  $("#pub").onchange = ev => { S.public = ev.target.checked; };
+  $("#retour").onclick = () => { if (!S.modifie || confirm("Tes corrections sur cet aperçu seront perdues. Continuer ?")) vueChoix(); };
+  $("#valider").onclick = confirmer;
+  $("#ajout").onclick = () => { const cle = nouvelleDest(); if (cle) { S.sel = cle; dessinerDests(); dessinerPanneau(); } };
+  $("#dests").onclick = ev => {
+    const el = ev.target.closest(".dest");
+    if (!el) return;
+    if (ev.target.matches("input[type=checkbox]")) {
+      dest(el.dataset.cle).inclus = ev.target.checked; dessinerDests(); return;
+    }
+    S.sel = el.dataset.cle; S.coches = new Set(); S.recherche = "";
+    dessinerDests(); dessinerPanneau();
+  };
+  dessinerDests();
+  dessinerPanneau();
+}
+
+async function changerOption(nom, valeur) {
+  if (S.modifie && !confirm("Recalculer le rangement efface tes corrections manuelles. Continuer ?")) return vueApercu();
+  S.opts[nom] = valeur;
+  memoriser();
+  chargerPlan();
+}
+
+function rattacher(d) {
+  // Une destination qui porte le nom d'une de tes playlists la complète au lieu d'en créer une autre.
+  const nom = d.nom.trim().toLowerCase();
+  const deja = S.playlists.find(p => p.mine && p.name.trim().toLowerCase() === nom);
+  d.playlist_id = deja ? deja.id : null;
+  d.existante = !!deja;
+  d.actuel = deja ? deja.total : null;
+}
+
+function nouvelleDest() {
+  const nom = (prompt("Nom de la nouvelle playlist :") || "").trim().slice(0, 100);
+  if (!nom) return null;
+  const existe = S.dests.find(d => d.nom.trim().toLowerCase() === nom.toLowerCase());
+  if (existe) return existe.cle;
+  const cle = "n:" + (++S.ordre);
+  const d = { cle, nom, playlist_id: null, existante: false, cible: false, genre: "genre", actuel: null, portee: "", inclus: true };
+  rattacher(d);
+  S.dests.push(d);
+  S.modifie = true;
+  return cle;
+}
+
+function infoDest(d) {
+  if (d.cible) return `Playlist existante (${fmt(d.actuel)} ${plural(d.actuel, "titre", "titres")} déjà dedans)${d.portee ? ` · reconnue comme « ${esc(d.portee)} »` : ""}.`;
+  if (d.existante) return "Tu as déjà une playlist de ce nom : elle sera complétée, sans doublons. Change le nom pour en créer une nouvelle à la place.";
+  if (d.genre === "none") return "Titres dont le genre n'a pas été trouvé. Déplace-les à la main, ou garde-les à part.";
+  if (d.genre === "misc") return "Genres trop petits pour avoir leur propre playlist.";
+  return "Nouvelle playlist.";
+}
+
+function dessinerDests() {
+  const c = comptes();
+  const artistes = cle => {
+    const m = new Map();
+    S.assign.forEach((a, i) => { if (a === cle) { const n = S.plan.tracks[i].a.split(", ")[0]; m.set(n, (m.get(n) || 0) + 1); } });
+    return [...m.entries()].sort((x, y) => y[1] - x[1]).slice(0, 4).map(x => x[0]).join(", ");
+  };
+  $("#dests").innerHTML = S.dests.map(d => {
+    const n = c.get(d.cle) || 0;
+    const etiquette = d.existante
+      ? `<span class="tag exist">existante${d.actuel != null ? " · " + fmt(d.actuel) + " déjà" : ""}</span>`
+      : `<span class="tag new">nouvelle</span>`;
+    return `<div class="dest ${d.cle === S.sel ? "sel" : ""} ${n ? "" : "empty"}" data-cle="${esc(d.cle)}">
+      <input type="checkbox" ${d.inclus ? "checked" : ""} ${n ? "" : "disabled"} title="Créer / compléter cette playlist" aria-label="Inclure ${esc(d.nom)}">
+      <div class="info"><div class="title">${esc(d.nom)}</div>
+        <div class="sub">${n ? esc(artistes(d.cle)) : "aucun titre à ajouter"}</div>
+        <div style="margin-top:.25rem">${etiquette}</div></div>
+      <div class="n">${n ? "+" + fmt(n) : ""}</div></div>`;
+  }).join("");
+  let titres = 0, nouvelles = 0, completees = 0;
+  for (const d of S.dests) {
+    const n = c.get(d.cle) || 0;
+    if (!n || !d.inclus) continue;
+    titres += n;
+    if (d.existante) completees++; else nouvelles++;
+  }
+  $("#bilan").innerHTML = `<b>${fmt(titres)}</b> ${plural(titres, "titre", "titres")} · <b>${nouvelles}</b> ${plural(nouvelles, "nouvelle playlist", "nouvelles playlists")}${completees ? ` · <b>${completees}</b> ${plural(completees, "complétée", "complétées")}` : ""}`;
+  $("#valider").disabled = !titres;
+}
+
+function dessinerPanneau() {
+  const p = $("#panneau");
+  const d = dest(S.sel);
+  if (!d) { p.innerHTML = `<p class="muted">Choisis une playlist à gauche.</p>`; return; }
+  const indices = [];
+  S.assign.forEach((a, i) => { if (a === d.cle) indices.push(i); });
+  const q = S.recherche.trim().toLowerCase();
+  const visibles = q ? indices.filter(i => (S.plan.tracks[i].n + " " + S.plan.tracks[i].a + " " + S.plan.tracks[i].g).toLowerCase().includes(q)) : indices;
+  const autres = S.dests.filter(x => x.cle !== d.cle);
+  const options = autres.map(x => `<option value="${esc(x.cle)}">${esc(x.nom)}</option>`).join("") + `<option value="+">+ Nouvelle playlist…</option>`;
+  p.innerHTML = `
+    <div class="panel-head">
+      <div class="row">
+        ${d.cible ? `<h2 style="flex:1">${esc(d.nom)}</h2>` : `<input type="text" id="nom" value="${esc(d.nom)}" maxlength="100" aria-label="Nom de la playlist" style="flex:1;font-weight:650">`}
+        <span class="muted small">${fmt(indices.length)} ${plural(indices.length, "titre", "titres")} à ajouter</span>
+      </div>
+      <div class="small muted" id="info">${infoDest(d)}</div>
+      <div class="row">
+        <input type="search" id="rech" placeholder="Filtrer (titre, artiste, genre)…" value="${esc(S.recherche)}" style="flex:1;min-width:12rem">
+        <button class="btn small" id="tout">Tout cocher</button>
+      </div>
+      <div class="row">
+        <span class="small" id="nsel"></span>
+        <select id="vers" style="flex:1;min-width:10rem" aria-label="Playlist de destination">${options}</select>
+        <button class="btn small primary" id="deplacer">Déplacer la sélection</button>
+        <button class="btn small" id="fusion" title="Déplacer tous les titres de cette playlist">Tout déplacer</button>
+      </div>
+    </div>
+    <div class="tracks" id="tracks">${visibles.length ? visibles.map(i => {
+      const t = S.plan.tracks[i];
+      const noms = t.a.split(", ");
+      return `<div class="track"><input type="checkbox" data-i="${i}" ${S.coches.has(i) ? "checked" : ""} aria-label="Sélectionner ${esc(t.n)}">
+        <div class="t"><div class="t1">${esc(t.n)} <span class="muted">—</span> <button class="art" data-k="${esc(t.k)}" title="Cocher tous les titres de cet artiste">${esc(noms[0])}</button>${noms.length > 1 ? `<span class="muted">, ${esc(noms.slice(1).join(", "))}</span>` : ""}</div>
+        <div class="t2">${t.i ? "⚠ plusieurs playlists possibles · " : ""}${esc(t.r)}</div></div>
+        ${t.g ? `<span class="tag">${esc(t.g)}</span>` : ""}</div>`;
+    }).join("") : `<p class="muted" style="padding:.9rem">Aucun titre${q ? " pour ce filtre" : ""}.</p>`}</div>`;
+  const majSel = () => { $("#nsel").textContent = S.coches.size ? `${S.coches.size} ${plural(S.coches.size, "titre coché", "titres cochés")} →` : "Déplacer vers :"; $("#deplacer").disabled = !S.coches.size; };
+  majSel();
+  if ($("#nom")) $("#nom").onchange = ev => {
+    const v = ev.target.value.trim().slice(0, 100);
+    const pris = v && S.dests.some(x => x !== d && x.nom.trim().toLowerCase() === v.toLowerCase());
+    if (pris) alert("Une autre playlist de l'aperçu porte déjà ce nom. Pour les réunir, utilise « Tout déplacer ».");
+    if (!v || pris) { ev.target.value = d.nom; return; }
+    d.nom = v; rattacher(d); S.modifie = true;
+    $("#info").innerHTML = infoDest(d);
+    dessinerDests();
+  };
+  $("#rech").oninput = ev => { S.recherche = ev.target.value; const pos = ev.target.selectionStart; dessinerPanneau(); const r = $("#rech"); r.focus(); r.setSelectionRange(pos, pos); };
+  $("#tout").onclick = () => { const tous = visibles.every(i => S.coches.has(i)); visibles.forEach(i => tous ? S.coches.delete(i) : S.coches.add(i)); dessinerPanneau(); };
+  $("#tracks").onclick = ev => {
+    if (ev.target.matches("input[type=checkbox]")) {
+      const i = Number(ev.target.dataset.i);
+      if (ev.target.checked) S.coches.add(i); else S.coches.delete(i);
+      majSel();
+    } else if (ev.target.matches(".art")) {
+      const k = ev.target.dataset.k;
+      indices.forEach(i => { if (S.plan.tracks[i].k === k) S.coches.add(i); });
+      dessinerPanneau();
+    }
+  };
+  const bouger = liste => {
+    let cle = $("#vers").value;
+    if (cle === "+") { cle = nouvelleDest(); if (!cle) return; }
+    if (!cle || cle === d.cle || !liste.length) return;
+    liste.forEach(i => { S.assign[i] = cle; });
+    S.coches = new Set(); S.modifie = true;
+    dessinerDests(); dessinerPanneau();
+  };
+  $("#deplacer").onclick = () => bouger([...S.coches]);
+  $("#fusion").onclick = () => { if (indices.length && confirm(`Déplacer les ${indices.length} titres de « ${d.nom} » ?`)) bouger(indices); };
+}
+
+function confirmer() {
+  const c = comptes();
+  const envoi = [];
+  let titres = 0, nouvelles = 0;
+  for (const d of S.dests) {
+    const n = c.get(d.cle) || 0;
+    if (!n || !d.inclus) continue;
+    const uris = [];
+    S.assign.forEach((a, i) => { if (a === d.cle) uris.push(S.plan.tracks[i].u); });
+    envoi.push({ nom: d.nom, playlist_id: d.playlist_id, uris });
+    titres += n;
+    if (!d.existante) nouvelles++;
+  }
+  const dlg = $("#dialog");
+  dlg.innerHTML = `
+    <h2>On y va ?</h2>
+    <p>L'appli va ajouter <b>${fmt(titres)}</b> ${plural(titres, "titre", "titres")} dans <b>${envoi.length}</b> ${plural(envoi.length, "playlist", "playlists")}${nouvelles ? `, dont <b>${nouvelles}</b> ${plural(nouvelles, "nouvelle", "nouvelles")}` : ""}.</p>
+    <p class="small muted">Tes playlists d'origine ne sont pas modifiées et aucun titre n'est supprimé. Les titres déjà présents dans une playlist ne sont pas ajoutés en double. Les nouvelles playlists seront ${S.public ? "publiques" : "privées"}.</p>
+    <div class="row" style="justify-content:flex-end"><button class="btn" id="non">Annuler</button><button class="btn primary" id="oui">Créer les playlists</button></div>`;
+  dlg.showModal();
+  $("#non").onclick = () => dlg.close();
+  $("#oui").onclick = async () => {
+    dlg.close();
+    try { await api("/api/appliquer", { destinations: envoi, public: S.public }); vueCreation(); }
+    catch (e) { $("#msg").innerHTML = erreurHtml(e.message); }
+  };
+}
+
+/* ------------------------------------------------------------------ 5. création */
+function vueCreation() {
+  etapes(4);
+  view.innerHTML = `
+    <h1 id="titre">Création des playlists…</h1>
+    <p class="lead" id="sous">Laisse cette page ouverte jusqu'à la fin.</p>
+    <div class="card" id="prog"></div>
+    <div id="msg"></div>`;
+  const liste = res => (res && res.length) ? `<ul class="results">${res.map(x => `<li><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.nom)}</a> — ${fmt(x.ajoutes)} ${plural(x.ajoutes, "titre ajouté", "titres ajoutés")}${x.creee ? ` <span class="tag new">nouvelle</span>` : ` <span class="tag exist">complétée</span>`}${x.deja_presents ? ` <span class="muted small">(${fmt(x.deja_presents)} déjà dedans)</span>` : ""}</li>`).join("")}</ul>` : "";
+  async function tic() {
+    let t;
+    try { t = (await api("/api/progression")).tache; }
+    catch (e) { $("#msg").innerHTML = erreurHtml(e.message); S.minuteur = setTimeout(tic, 3000); return; }
+    if (!t) return vueChoix();
+    const c = t.compteurs || {};
+    const total = Math.max(c.a_ajouter || 0, c.ajoutes || 0);
+    if (!t.termine) {
+      $("#prog").innerHTML = `<div class="row"><b>${esc(t.message || "Préparation")}</b><span class="muted small">${fmt(c.ajoutes || 0)} / ${fmt(total)} titres · ${fmt(c.playlists_faites || 0)} / ${fmt(c.playlists_total || 0)} playlists</span></div>
+        <div class="bar"><i style="width:${total ? 100 * (c.ajoutes || 0) / total : 0}%"></i></div>`;
+      S.minuteur = setTimeout(tic, 800);
+      return;
+    }
+    const pied = `<div class="row" style="margin-top:1rem"><button class="btn primary" id="encore">Trier autre chose</button></div>`;
+    if (t.erreur) {
+      $("#titre").textContent = "Interrompu avant la fin";
+      $("#sous").textContent = "Ce qui a déjà été ajouté est conservé. Tu peux relancer : rien ne sera ajouté en double.";
+      $("#prog").innerHTML = erreurHtml(t.erreur) + liste(t.resultat) + `<div class="row" style="margin-top:1rem"><button class="btn primary" id="relance">Reprendre l'aperçu</button><button class="btn" id="encore">Revenir au choix</button></div>`;
+      $("#relance").onclick = () => (S.plan ? vueApercu() : chargerPlan());
+    } else {
+      const ajoutes = (t.resultat || []).reduce((s, x) => s + x.ajoutes, 0);
+      $("#titre").textContent = "C'est rangé !";
+      $("#sous").textContent = `${fmt(ajoutes)} ${plural(ajoutes, "titre ajouté", "titres ajoutés")} dans ${(t.resultat || []).length} ${plural((t.resultat || []).length, "playlist", "playlists")}. Elles sont dans ta bibliothèque Spotify.`;
+      $("#prog").innerHTML = `<div class="notice good">Tes playlists d'origine n'ont pas été modifiées.</div>` + liste(t.resultat) + pied;
+    }
+    $("#encore").onclick = () => demarrer();
+  }
+  arreterMinuteur();
+  tic();
+}
+
+demarrer();
+</script>
+</body>
+</html>
