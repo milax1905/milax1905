@@ -30,13 +30,18 @@ import webbrowser
 from collections import Counter
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
+try:
+    import zlib
+except ImportError:      # Python sans zlib : on se passe simplement des réponses compressées
+    zlib = None
+
 APP_DIR = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, APP_DIR)
 
 import genres  # noqa: E402
 import tri  # noqa: E402
 
-VERSION = "1.0"
+VERSION = "1.1"
 
 # --- Adresses des services (modifiables par variables d'environnement pour les tests)
 SPOTIFY_API = os.environ.get("TRIEUR_SPOTIFY_API", "https://api.spotify.com/v1").rstrip("/")
@@ -44,6 +49,7 @@ SPOTIFY_ACCOUNTS = os.environ.get("TRIEUR_SPOTIFY_COMPTES", "https://accounts.sp
 DEEZER_API = os.environ.get("TRIEUR_DEEZER_API", "https://api.deezer.com").rstrip("/")
 MUSICBRAINZ_API = os.environ.get("TRIEUR_MUSICBRAINZ_API", "https://musicbrainz.org/ws/2").rstrip("/")
 MUSICBRAINZ_INTERVAL = float(os.environ.get("TRIEUR_MB_INTERVALLE", "1.1"))
+MUSICBRAINZ_PAUSE = float(os.environ.get("TRIEUR_MB_PAUSE", "2"))     # attente avant de reposer une question
 DEEZER_INTERVAL = float(os.environ.get("TRIEUR_DEEZER_INTERVALLE", "0.13"))
 SPOTIFY_INTERVAL = float(os.environ.get("TRIEUR_SPOTIFY_INTERVALLE", "0.2"))
 
@@ -145,6 +151,14 @@ SSL_CONTEXT = _ssl_context()
 NETWORK_ERRORS = (OSError, http.client.HTTPException)
 
 
+def _inflate(headers, raw):
+    """Décompresse une réponse reçue en gzip (on ne le demande qu'à MusicBrainz)."""
+    encoding = (headers.get("Content-Encoding") or "").lower() if headers is not None else ""
+    if raw and zlib is not None and encoding in ("gzip", "x-gzip"):
+        return zlib.decompress(raw, 16 + zlib.MAX_WBITS)
+    return raw
+
+
 def http_call(method, url, headers=None, body=None, timeout=30):
     """Renvoie (statut, en-têtes, octets). Lève NETWORK_ERRORS si le réseau lâche."""
     headers = dict(headers or {})
@@ -152,13 +166,17 @@ def http_call(method, url, headers=None, body=None, timeout=30):
     request = urllib.request.Request(url, data=body, method=method, headers=headers)
     try:
         with urllib.request.urlopen(request, timeout=timeout, context=SSL_CONTEXT) as response:
-            return response.status, response.headers, response.read()
+            status, answer, raw = response.status, response.headers, response.read()
     except urllib.error.HTTPError as error:
         try:
-            raw = error.read()
+            raw = _inflate(error.headers, error.read())
         except Exception:
             raw = b""
         return error.code, error.headers, raw
+    try:
+        return status, answer, _inflate(answer, raw)
+    except Exception:       # réponse coupée en route
+        raise OSError("réponse compressée illisible")
 
 
 def network_reason(error):
@@ -690,31 +708,114 @@ class Deezer(object):
         return result
 
 
+# --- MusicBrainz : une requête par seconde au maximum, mais chacune porte sur un paquet d'artistes
+MB_WINDOW = 40        # artistes traités ensemble, les plus présents d'abord
+MB_URL_BATCH = 40     # pages d'artistes Spotify par requête
+MB_ISRC_BATCH = 40    # codes ISRC par requête
+MB_ID_BATCH = 50      # identifiants d'artistes par requête
+MB_NAME_BATCH = 8     # noms d'artistes par requête
+MB_ISRC_FIRST = 2     # codes ISRC essayés d'abord pour chaque artiste...
+MB_ISRC_MORE = 4      # ...et ceux essayés ensuite si les premiers n'ont rien donné
+MB_PAGE = 100         # résultats par réponse (le maximum accepté)
+MB_HOMONYMS = 25      # fiches gardées au plus pour un même nom
+MB_GIVE_UP = 2        # requêtes restées sans réponse à la suite avant d'abandonner
+MB_REFUSALS = 4       # requêtes refusées à la suite avant d'abandonner
+SPOTIFY_ARTIST_URL = "https://open.spotify.com/artist/"
+_SPOTIFY_ID = re.compile(r"^[0-9A-Za-z]{22}$")
+_ISRC = re.compile(r"^[A-Z]{2}[A-Z0-9]{3}[0-9]{7}$")
+_MBID = re.compile(r"^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$")
+
+
+def _exact_key(name):
+    """Clé pour reconnaître exactement un nom d'artiste.
+
+    Les noms sans aucune lettre latine (japonais, cyrillique, arabe...) n'ont pas de clé
+    « latine » : on compare alors le nom lui-même, sinon ils se ressembleraient tous.
+    """
+    key = genres.name_key(name)
+    if key:
+        return key
+    text = genres.normalize(name) or str(name or "").casefold()
+    return "=" + "".join(text.split())
+
+
+def _int(value):
+    try:
+        return int(value)
+    except (TypeError, ValueError):
+        return 0
+
+
 class MusicBrainz(object):
-    """Étiquettes de genre et pays d'un artiste. Une requête par seconde maximum."""
+    """Étiquettes de genre et pays des artistes.
+
+    MusicBrainz n'accepte qu'une requête par seconde : on regroupe donc les artistes.
+    Paquet après paquet, les artistes les plus présents d'abord :
+      1. on les retrouve par leur page Spotify (un lien direct, sans confusion entre homonymes) ;
+      2. sinon par le code ISRC de leurs titres ;
+      3. on demande les fiches (étiquettes, pays) de tous ceux qu'on a retrouvés.
+    À la fin, 4. on cherche les autres par leur nom, plusieurs noms à la fois.
+    """
 
     def __init__(self):
         self.limiter = RateLimiter(MUSICBRAINZ_INTERVAL)
+        self.requests = 0       # questions posées (pour estimer le temps restant)
+        self.seconds = 0.0      # temps passé à les poser, attentes comprises
+        self.down = 0           # questions restées sans réponse, à la suite
+        self.refusals = 0       # questions refusées, à la suite
+        self.refused = False    # la dernière question a-t-elle été refusée ?
+
+    # --- une question
+    def _halted(self, stop):
+        return ((stop is not None and stop.is_set())
+                or self.down >= MB_GIVE_UP or self.refusals >= MB_REFUSALS)
+
+    @staticmethod
+    def _pause(seconds, stop):
+        if stop is None:
+            time.sleep(seconds)
+        else:
+            stop.wait(seconds)      # on n'attend pas pour rien si l'arrêt est demandé
 
     def _get(self, path, params, stop=None):
-        """Renvoie le JSON ({} si introuvable), ou None si le service est injoignable."""
+        """Renvoie le JSON ({} si introuvable), ou None si la question n'a pas eu de réponse."""
+        self.refused = False
+        if self._halted(stop):
+            return None
         url = "%s%s?%s" % (MUSICBRAINZ_API, path, urllib.parse.urlencode(params))
-        for attempt in range(5):
-            if stop is not None and stop.is_set():
+        headers = {"User-Agent": USER_AGENT, "Accept": "application/json"}
+        if zlib is not None:
+            headers["Accept-Encoding"] = "gzip"      # les réponses groupées sont volumineuses
+        started = time.monotonic()
+        try:
+            for attempt in range(5):
+                if stop is not None and stop.is_set():
+                    return None
+                self.limiter.wait()
+                try:
+                    status, _, raw = http_call("GET", url, headers, timeout=40)
+                except NETWORK_ERRORS:
+                    self._pause(MUSICBRAINZ_PAUSE * (1 + attempt), stop)
+                    continue
+                if status in (429, 503) or status >= 500:      # MusicBrainz demande de ralentir
+                    self._pause(MUSICBRAINZ_PAUSE * (1 + attempt), stop)
+                    continue
+                data = parse_json(raw)
+                if status == 200 and not isinstance(data, dict):   # réponse coupée en route
+                    self._pause(MUSICBRAINZ_PAUSE * (1 + attempt), stop)
+                    continue
+                if status in (200, 404):
+                    self.down = self.refusals = 0
+                    return data if status == 200 else {}
+                self.refused = True                            # inutile d'insister
+                self.refusals += 1
+                log("MusicBrainz a refusé une question (HTTP %s) sur %s" % (status, path))
                 return None
-            self.limiter.wait()
-            try:
-                status, _, raw = http_call("GET", url, {"User-Agent": USER_AGENT, "Accept": "application/json"},
-                                           timeout=25)
-            except NETWORK_ERRORS:
-                time.sleep(2 + 2 * attempt)
-                continue
-            if status in (429, 503) or status >= 500:      # MusicBrainz demande de ralentir
-                time.sleep(2 + 2 * attempt)
-                continue
-            data = parse_json(raw)
-            return data if status == 200 and isinstance(data, dict) else {}
-        return None
+            self.down += 1
+            return None
+        finally:
+            self.requests += 1
+            self.seconds += time.monotonic() - started
 
     @staticmethod
     def _card(artist):
@@ -728,58 +829,340 @@ class MusicBrainz(object):
             "t": [[t["name"], t.get("count") or 0] for t in tags], "m": 1,
         }
 
-    def find_artist(self, name, isrcs=(), stop=None):
-        """Cherche un artiste. Renvoie ses fiches ([] si inconnu), ou None si injoignable.
+    # --- 1. par la page Spotify
+    def _links(self, spotify_ids, stop):
+        """Artistes MusicBrainz reliés à ces pages d'artistes Spotify : {id Spotify: [id MusicBrainz]}.
 
-        On cherche d'abord par nom (et par ancien nom). S'il y a des homonymes, ou
-        si rien ne correspond, on retrouve le bon artiste grâce au code ISRC d'un
-        de ses titres.
+        Renvoie None si le service n'a pas répondu.
         """
-        wanted = genres.name_key(name)
-        phrase = name.replace("\\", "\\\\").replace('"', '\\"')
-        data = self._get("/artist", {"query": 'artist:"%s" OR alias:"%s"' % (phrase, phrase),
-                                     "fmt": "json", "limit": 25}, stop)
+        params = [("resource", SPOTIFY_ARTIST_URL + spotify_id) for spotify_id in spotify_ids]
+        data = self._get("/url", params + [("inc", "artist-rels"), ("fmt", "json")], stop)
         if data is None:
             return None
-        cards = []
-        for artist in data.get("artists") or []:
-            if not isinstance(artist, dict):
+        # plusieurs adresses demandées : une liste ; une seule : sa fiche, directement
+        entries = data.get("urls") if isinstance(data.get("urls"), list) else [data]
+        links = {}
+        for entry in entries:
+            resource = entry.get("resource") if isinstance(entry, dict) else None
+            if not isinstance(resource, str) or not resource.startswith(SPOTIFY_ARTIST_URL):
                 continue
-            names = [artist.get("name")] + [a.get("name") for a in (artist.get("aliases") or [])
-                                            if isinstance(a, dict)]
-            if any(genres.name_key(n) == wanted for n in names if n):
-                cards.append(self._card(artist))
-        if len(cards) == 1:
-            return cards
-        for isrc in list(isrcs)[:2]:
-            found = self._get("/recording", {"query": "isrc:%s" % isrc, "fmt": "json", "limit": 10}, stop)
-            if found is None:
+            found = links.setdefault(resource[len(SPOTIFY_ARTIST_URL):], [])
+            for relation in entry.get("relations") or []:
+                artist = relation.get("artist") if isinstance(relation, dict) else None
+                if not isinstance(artist, dict) or relation.get("ended"):
+                    continue
+                if _MBID.match(str(artist.get("id") or "")) and artist["id"] not in found:
+                    found.append(artist["id"])
+        return links
+
+    # --- 2. par les codes ISRC
+    def _recordings(self, codes, stop):
+        """Enregistrements qui portent un de ces codes ISRC, ou None si le service n'a pas répondu."""
+        query = " OR ".join("isrc:" + code for code in codes)
+        found = []
+        for _ in range(4):      # un même code est parfois porté par plusieurs enregistrements
+            params = {"query": query, "fmt": "json", "limit": MB_PAGE}
+            if found:
+                params["offset"] = len(found)
+            data = self._get("/recording", params, stop)
+            if data is None:
+                return None
+            page = [r for r in data.get("recordings") or [] if isinstance(r, dict)]
+            found.extend(page)
+            if not page or len(found) >= _int(data.get("count")):
                 break
-            votes = Counter()
-            for recording in found.get("recordings") or []:
-                credits = [c for c in (recording.get("artist-credit") or []) if isinstance(c, dict)]
-                chosen = None
-                for credit in credits:
-                    artist = credit.get("artist") or {}
-                    if wanted in (genres.name_key(credit.get("name")), genres.name_key(artist.get("name"))):
-                        chosen = artist
-                        break
-                if chosen is None and len(credits) == 1 and not cards:
-                    chosen = credits[0].get("artist") or {}
-                if chosen and chosen.get("id"):
-                    votes[chosen["id"]] += 1
-            if not votes:
+        return found
+
+    @staticmethod
+    def _credited(recording, wanted):
+        """Artiste crédité sur cet enregistrement : (identifiant, porte-t-il le nom cherché ?)."""
+        credits = [c for c in recording.get("artist-credit") or [] if isinstance(c, dict)]
+        people = [(c, c["artist"] if isinstance(c.get("artist"), dict) else {}) for c in credits]
+        for credit, artist in people:
+            names = [credit.get("name"), artist.get("name")]
+            names += [a.get("name") for a in artist.get("aliases") or [] if isinstance(a, dict)]
+            if any(_exact_key(n) == wanted for n in names if n):
+                return artist.get("id"), True
+        if len(people) == 1:        # un seul artiste, sous un autre nom : gardé en dernier recours
+            return people[0][1].get("id"), False
+        return None, False
+
+    def _identify(self, window, stop):
+        """Retrouve les artistes de ce paquet : remplit « ids » (et « loose », le dernier recours)."""
+        # 1. Par leur page Spotify.
+        pages = []
+        for item in window:
+            if item["spotify"] and item["spotify"] not in pages:
+                pages.append(item["spotify"])
+        for start in range(0, len(pages), MB_URL_BATCH):
+            chunk = pages[start:start + MB_URL_BATCH]
+            links = self._links(chunk, stop)
+            for item in window:
+                if item["spotify"] not in chunk:
+                    continue
+                if links is None:
+                    item["sure"] = False
+                    continue
+                found = links.get(item["spotify"]) or []
+                if len(found) == 1:
+                    item["ids"] = found
+                else:               # page partagée par des homonymes : les codes ISRC départageront
+                    item["shared"] = found[:4]
+        # 2. Par le code ISRC de leurs titres : d'abord les premiers codes, puis quelques autres.
+        for first, last in ((0, MB_ISRC_FIRST), (MB_ISRC_FIRST, MB_ISRC_FIRST + MB_ISRC_MORE)):
+            asking = {}
+            for item in window:
+                if not item["ids"]:
+                    for code in item["isrcs"][first:last]:
+                        asking.setdefault(code, []).append(item)
+            codes = list(asking)
+            for start in range(0, len(codes), MB_ISRC_BATCH):
+                chunk = codes[start:start + MB_ISRC_BATCH]
+                recordings = self._recordings(chunk, stop)
+                if recordings is None:
+                    for code in chunk:
+                        for item in asking[code]:
+                            item["sure"] = False
+                    continue
+                for recording in recordings:
+                    carried = {str(code).upper().replace("-", "") for code in recording.get("isrcs") or []}
+                    for code in chunk:
+                        if code not in carried:
+                            continue
+                        for item in asking[code]:
+                            artist_id, same_name = self._credited(recording, item["wanted"])
+                            if _MBID.match(str(artist_id or "")):
+                                item["votes" if same_name else "others"][artist_id] += 1
+            for item in window:
+                if item["ids"] or not item["votes"]:
+                    continue
+                best = max(item["votes"].values())
+                winners = [artist_id for artist_id, count in item["votes"].items() if count == best]
+                # à égalité (doublons chez MusicBrainz), on garde les fiches : le classement choisira
+                item["ids"] = ([i for i in winners if i in item["shared"]] or winners)[:3]
+        for item in window:
+            if item["ids"]:
                 continue
-            artist_id = votes.most_common(1)[0][0]
-            for card in cards:
-                if card["id"] == artist_id:
-                    return [card]
-            full = self._get("/artist/%s" % urllib.parse.quote(artist_id, safe=""),
-                             {"inc": "tags", "fmt": "json"}, stop)
-            if full and full.get("id"):
-                return [self._card(full)]
-            break
-        return cards
+            if item["shared"]:
+                item["ids"] = item["shared"]
+            elif item["others"]:
+                item["loose"] = item["others"].most_common(1)[0][0]
+
+    # --- 3. les fiches
+    def _cards(self, artist_ids, stop):
+        """Fiches de ces artistes : ({identifiant: fiche}, toutes les réponses sont-elles arrivées ?)."""
+        cards, complete = {}, True
+        for start in range(0, len(artist_ids), MB_ID_BATCH):
+            chunk = artist_ids[start:start + MB_ID_BATCH]
+            data = self._get("/artist", {"query": " OR ".join("arid:" + i for i in chunk),
+                                         "fmt": "json", "limit": MB_PAGE}, stop)
+            if data is None:
+                complete = False
+                continue
+            for artist in data.get("artists") or []:
+                if isinstance(artist, dict) and artist.get("id") in chunk:
+                    card = self._card(artist)
+                    card["s"] = 100             # retrouvé par son identifiant : c'est bien lui
+                    cards[artist["id"]] = card
+            # La recherche a quelques heures de retard sur la base : un artiste tout juste
+            # ajouté se demande à part.
+            missing = [i for i in chunk if i not in cards]
+            for artist_id in missing[:3]:
+                full = self._get("/artist/" + artist_id, {"inc": "tags", "fmt": "json"}, stop)
+                if full is None:
+                    complete = False
+                elif full.get("id"):
+                    cards[artist_id] = self._card(full)
+            if len(missing) > 3:
+                complete = False
+        return cards, complete
+
+    # --- 4. par le nom
+    def _name_query(self, names, stop):
+        """Une question pour plusieurs noms : ({nom: [fiches à ce nom exact]}, a-t-on tout vu ?).
+
+        Renvoie (None, False) si le service n'a pas répondu.
+        """
+        parts = []
+        for name in names:
+            phrase = name.replace("\\", "\\\\").replace('"', '\\"')
+            parts.append('artist:"%s" OR alias:"%s"' % (phrase, phrase))
+        # 100 résultats même pour un seul nom : pour un nom courant, les artistes qui le portent
+        # exactement ne sont pas toujours dans les 25 premiers.
+        data = self._get("/artist", {"query": " OR ".join(parts), "fmt": "json", "limit": MB_PAGE}, stop)
+        if data is None:
+            return None, False
+        artists = [a for a in data.get("artists") or [] if isinstance(a, dict)]
+        found = {name: [] for name in names}
+        by_key = {_exact_key(name): name for name in names}
+        for artist in artists:
+            labels = [artist.get("name")] + [a.get("name") for a in (artist.get("aliases") or [])
+                                              if isinstance(a, dict)]
+            for key in {_exact_key(label) for label in labels if label}:
+                if key in by_key and len(found[by_key[key]]) < MB_HOMONYMS:
+                    found[by_key[key]].append(self._card(artist))
+        return found, len(names) == 1 or _int(data.get("count")) <= len(artists)
+
+    def _names(self, names, stop):
+        """Fiches qui portent exactement chacun de ces noms : {nom: [fiches]}.
+
+        On pose la question pour tous les noms à la fois. Si la réponse est coupée (un nom très
+        courant ramène des centaines de résultats), les noms restés sans fiche sont redemandés :
+        ensemble, puis un par un. Un nom absent du résultat n'a pas pu être vérifié.
+        """
+        answers = {}
+        found, complete = self._name_query(names, stop)
+        if found is None:
+            if len(names) < 2 or not self.refused:
+                return answers
+            rest = list(names)          # question refusée, peut-être à cause d'un seul nom
+        else:
+            rest = []
+            for name in names:
+                if found[name] or complete:
+                    answers[name] = found[name]
+                else:
+                    rest.append(name)
+            if 1 < len(rest) < len(names):      # sans les noms courants, la réponse tient souvent en entier
+                found, complete = self._name_query(rest, stop)
+                if found is not None:
+                    for name in rest:
+                        if found[name] or complete:
+                            answers[name] = found[name]
+                    rest = [name for name in rest if name not in answers]
+        for name in rest:
+            found, _ = self._name_query([name], stop)
+            if found is not None:
+                answers[name] = found[name]
+        return answers
+
+    @staticmethod
+    def _name_batches(names):
+        """Paquets d'au plus MB_NAME_BATCH noms, sans fabriquer d'adresse trop longue."""
+        batch, size = [], 0
+        for name in names:
+            cost = 2 * len(urllib.parse.quote_plus(name)) + 40
+            if batch and (len(batch) >= MB_NAME_BATCH or size + cost > 3000):
+                yield batch
+                batch, size = [], 0
+            batch.append(name)
+            size += cost
+        if batch:
+            yield batch
+
+    # --- l'ensemble
+    def find_artists(self, artists, on_found, stop=None, on_progress=None):
+        """Cherche plusieurs artistes, les premiers de la liste d'abord.
+
+        artists     : [{"key", "name", "spotify" (identifiant Spotify ou None), "isrcs"}, ...]
+        on_found    : appelé avec (clé, fiches) dès que la réponse pour un artiste est connue ;
+                      fiches vaut [] si MusicBrainz ne le connaît pas.
+        on_progress : appelé avec une estimation du temps restant, en secondes.
+
+        Un artiste pour lequel le service n'a pas répondu n'est pas signalé : on le redemandera
+        une prochaine fois. Renvoie True si tout a pu être demandé, False si on s'est arrêté
+        avant (arrêt demandé, ou service injoignable).
+        """
+        self.down = self.refusals = 0
+        todo = []
+        for artist in artists:
+            name = str(artist.get("name") or "").strip()
+            spotify = str(artist.get("spotify") or "")
+            codes = []
+            for code in artist.get("isrcs") or ():
+                code = str(code or "").upper().replace("-", "").strip()
+                if _ISRC.match(code) and code not in codes:
+                    codes.append(code)
+            todo.append({"key": artist["key"], "name": name, "wanted": _exact_key(name),
+                         "spotify": spotify if _SPOTIFY_ID.match(spotify) else None,
+                         "isrcs": codes, "ids": [], "shared": [], "loose": None, "sure": True,
+                         "votes": Counter(), "others": Counter()})
+
+        tail = []           # artistes à chercher par leur nom, à la fin
+        seen = {"artists": 0, "requests": 0, "named": 0, "name_requests": 0}
+        asked_before, seconds_before = self.requests, self.seconds
+
+        def report():
+            if on_progress is None:
+                return
+            asked = self.requests - asked_before
+            pace = max(MUSICBRAINZ_INTERVAL, (self.seconds - seconds_before) / asked if asked else 1.5)
+            waiting = len(todo) - seen["artists"]
+            # d'après ce qu'on a observé jusqu'ici, sinon d'après des valeurs habituelles
+            per_artist = seen["requests"] / float(seen["artists"]) if seen["artists"] else 0.1
+            share = len(tail) / float(seen["artists"]) if seen["artists"] else 0.4
+            per_name = seen["name_requests"] / float(seen["named"]) if seen["named"] else 0.3
+            names_left = len(tail) - seen["named"] + waiting * share
+            on_progress((waiting * per_artist + names_left * per_name) * pace)
+
+        report()
+        for start in range(0, len(todo), MB_WINDOW):
+            if self._halted(stop):
+                return False
+            window = todo[start:start + MB_WINDOW]
+            mark = self.requests
+            self._identify(window, stop)
+            wanted_ids = []
+            for item in window:
+                for artist_id in item["ids"]:
+                    if artist_id not in wanted_ids:
+                        wanted_ids.append(artist_id)
+            cards, complete = self._cards(wanted_ids, stop)
+            for item in window:
+                found = [cards[i] for i in item["ids"] if i in cards]
+                if found:
+                    on_found(item["key"], found)
+                else:
+                    if item["ids"] and not complete:
+                        item["sure"] = False
+                    tail.append(item)
+            seen["artists"] += len(window)
+            seen["requests"] += self.requests - mark
+            report()
+
+        groups = {}         # des homonymes de la bibliothèque se cherchent une seule fois
+        for item in tail:
+            groups.setdefault(item["wanted"], []).append(item)
+        labels = {group[0]["name"]: group for group in groups.values()}
+        for batch in self._name_batches([name for name in labels if name]):
+            if self._halted(stop):
+                return False
+            mark = self.requests
+            answers = self._names(batch, stop)
+            # Dernier recours quand personne ne porte ce nom : l'artiste crédité, seul et sous
+            # un autre nom, sur un de ses titres.
+            loose = []
+            for name in batch:
+                for item in labels[name]:
+                    if answers.get(name) == [] and item["loose"] and item["loose"] not in loose:
+                        loose.append(item["loose"])
+            loose_cards, loose_complete = self._cards(loose, stop)
+            for name in batch:
+                for item in labels[name]:
+                    seen["named"] += 1
+                    if name not in answers:
+                        continue
+                    found = answers[name]
+                    if not found and item["loose"]:
+                        if item["loose"] in loose_cards:
+                            found = [loose_cards[item["loose"]]]
+                        elif not loose_complete:
+                            continue
+                    if found or item["sure"]:
+                        on_found(item["key"], found)
+            seen["name_requests"] += self.requests - mark
+            report()
+        for item in labels.get("", ()):         # artiste sans nom : rien à chercher
+            if item["sure"]:
+                on_found(item["key"], [])
+        return not self._halted(stop)
+
+    def find_artist(self, name, isrcs=(), stop=None, spotify_id=None):
+        """Cherche un seul artiste. Renvoie ses fiches ([] si inconnu), ou None si injoignable."""
+        answers = {}
+        self.find_artists([{"key": 0, "name": name, "spotify": spotify_id, "isrcs": list(isrcs)}],
+                          lambda key, cards: answers.update({key: cards}), stop)
+        return answers.get(0)
 
 
 class GenreCache(object):
@@ -787,6 +1170,10 @@ class GenreCache(object):
 
     FOUND_DAYS = 180
     EMPTY_DAYS = 30
+    # Depuis la version 1.1, MusicBrainz est interrogé aussi par la page Spotify de l'artiste.
+    # Les réponses plus anciennes qui n'avaient rien trouvé, ou hésitaient entre des homonymes,
+    # sont redemandées une fois avec cette méthode.
+    METHODS = {"mb": 2}
 
     def __init__(self, path):
         self._path = path
@@ -800,6 +1187,9 @@ class GenreCache(object):
     def _fresh(self, entry, field):
         value = entry.get(field)
         if value is None:
+            return False
+        if (field in self.METHODS and entry.get(field + "_v") != self.METHODS[field]
+                and not (isinstance(value, list) and len(value) == 1)):
             return False
         age = time.time() - float(entry.get(field + "_t") or 0)
         return age < (self.FOUND_DAYS if value else self.EMPTY_DAYS) * DAY
@@ -819,6 +1209,8 @@ class GenreCache(object):
             entry["n"] = name
             entry[field] = value
             entry[field + "_t"] = int(time.time())
+            if field in self.METHODS:
+                entry[field + "_v"] = self.METHODS[field]
             self._dirty += 1
 
     def save(self, force=False):
@@ -976,7 +1368,7 @@ class App(object):
         mb_queue = [k for k in primary if not self.cache.has(k, "mb")] if detail else []
         job.update(phase="genres", message="Recherche du genre de chaque artiste",
                    artistes=len(primary), dz_total=len(dz_queue), dz_fait=0,
-                   mb_total=len(mb_queue), mb_fait=0, mb_intervalle=MUSICBRAINZ_INTERVAL)
+                   mb_total=len(mb_queue), mb_fait=0, mb_reste_s=0)
         log("analyse : %d titres, %d artistes, %d à chercher sur Deezer, %d sur MusicBrainz"
             % (len(pool), len(primary), len(dz_queue), len(mb_queue)))
 
@@ -999,15 +1391,34 @@ class App(object):
                 job.add(counter)
                 self.cache.save()
 
+        def musicbrainz_worker():
+            # Les artistes les plus présents d'abord, par paquets (voir la classe MusicBrainz).
+            wanted = [{"key": key, "name": index[key]["name"],
+                       "spotify": None if key.startswith("n:") else key,
+                       "isrcs": [t["isrc"] for t in index[key]["tracks"] if t.get("isrc")]}
+                      for key in mb_queue]
+
+            def on_found(key, cards):
+                self.cache.put(key, index[key]["name"], "mb", cards)
+                job.add("mb_fait")
+                self.cache.save()
+
+            try:
+                self.musicbrainz.find_artists(wanted, on_found, job.stop,
+                                              lambda seconds: job.update(mb_reste_s=int(seconds)))
+            except Exception:
+                log("recherche mb : erreur\n%s" % traceback.format_exc())
+            job.update(mb_reste_s=0)
+            missing = sum(1 for key in mb_queue if not self.cache.has(key, "mb"))
+            if missing and not job.stop.is_set():
+                log("MusicBrainz n'a pas répondu pour %d artistes sur %d" % (missing, len(mb_queue)))
+
         threads = [threading.Thread(
             target=worker, daemon=True,
             args=(dz_queue, "dz", "dz_fait", lambda e: self.deezer.artist_genres(e["name"], e["tracks"])))
             for _ in range(3)]
         if mb_queue:
-            threads.append(threading.Thread(
-                target=worker, daemon=True,
-                args=(mb_queue, "mb", "mb_fait", lambda e: self.musicbrainz.find_artist(
-                          e["name"], [t["isrc"] for t in e["tracks"] if t.get("isrc")], job.stop))))
+            threads.append(threading.Thread(target=musicbrainz_worker, daemon=True))
         for thread in threads:
             thread.start()
         for thread in threads:
@@ -1021,8 +1432,15 @@ class App(object):
             raise SpotifyError("Lance d'abord une analyse.")
         classes = tri.classify_all(analysis["index"], self.cache.get)
         owned = [p for p in (self.playlists or []) if p.get("mine")]
-        return tri.build_plan(analysis["pool"], analysis["targets"], classes, owned, options,
+        plan = tri.build_plan(analysis["pool"], analysis["targets"], classes, owned, options,
                               analysis["skipped"])
+        # Artistes dont le genre précis n'a pas été cherché jusqu'au bout (recherche arrêtée
+        # avant la fin, ou MusicBrainz injoignable) : l'aperçu le signale.
+        primary = [key for key, entry in analysis["index"].items() if entry["count"] > 0]
+        plan["summary"]["artists"] = len(primary)
+        plan["summary"]["artists_without_detail"] = (
+            sum(1 for key in primary if not self.cache.has(key, "mb")) if analysis["detail"] else 0)
+        return plan
 
     # --- création des playlists
     def _add_all(self, job, playlist_id, uris):

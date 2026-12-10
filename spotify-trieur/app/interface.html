@@ -31,6 +31,7 @@ header {
   border-bottom: 1px solid var(--line);
 }
 .logo { font-weight: 750; font-size: 1.15rem; letter-spacing: -.01em; display: flex; align-items: center; gap: .55rem; }
+.logo .ver { font-size: .74rem; font-weight: 500; color: var(--muted); letter-spacing: 0; align-self: flex-end; margin-bottom: .12rem; }
 .logo-mark { width: 26px; height: 26px; border-radius: 8px; background: var(--accent); display: grid; place-items: center; }
 .logo-mark i { display: block; width: 3px; border-radius: 2px; background: var(--accent-ink); }
 .logo-mark span { display: flex; gap: 3px; align-items: flex-end; height: 14px; }
@@ -135,7 +136,7 @@ dialog::backdrop { background: rgba(0, 0, 0, .55); }
 <header>
   <div class="logo">
     <div class="logo-mark" aria-hidden="true"><span><i style="height:7px"></i><i style="height:14px"></i><i style="height:10px"></i></span></div>
-    Trieur Spotify
+    Trieur Spotify <span class="ver" id="ver"></span>
   </div>
   <div class="spacer"></div>
   <div class="user" id="user"></div>
@@ -239,6 +240,7 @@ async function demarrer() {
   catch (e) { view.innerHTML = erreurHtml(e.message); return; }
   entete();
   const e = S.etat;
+  $("#ver").textContent = e.version ? "version " + e.version : "";
   if (!e.configure) return vueConfig();
   if (!e.connecte) return vueConnexion();
   if (e.tache && !e.tache.termine) return e.tache.type === "analyse" ? vueAnalyse() : vueCreation();
@@ -341,7 +343,7 @@ async function vueChoix(rafraichir) {
       <label class="row" style="align-items:flex-start;cursor:pointer">
         <input type="checkbox" id="detail" ${S.detail ? "checked" : ""} style="margin-top:.25rem">
         <span style="flex:1"><b>Recherche précise des genres</b> (recommandé)<br>
-        <span class="small muted">Distingue Rap FR / Rap US, House, Techno, Rock alternatif… Compte 1 à 2 secondes par artiste la première fois, soit souvent 10 à 20 minutes pour 2 000 titres ; les fois suivantes c'est immédiat. Décochée : genres larges seulement, en 2 à 3 minutes.</span></span>
+        <span class="small muted">Distingue Rap FR / Rap US, House, Techno, Rock alternatif… La première analyse prend en général 5 à 10 minutes pour 2 000 titres ; les fois suivantes c'est immédiat. Décochée : genres larges seulement.</span></span>
       </label>
     </div>
     ${autres ? `<p class="small muted">${fmt(autres)} ${plural(autres, "playlist créée par quelqu'un d'autre n'est pas affichée", "playlists créées par d'autres ne sont pas affichées")} : Spotify ne laisse plus les applications en lire le contenu.</p>` : ""}
@@ -418,7 +420,7 @@ function vueAnalyse() {
   const barre = (titre, fait, total, classe, note) => `
     <div style="margin:.5rem 0 1rem"><div class="row"><b>${titre}</b><span class="muted small">${fmt(fait)} / ${fmt(total)}${note ? " · " + note : ""}</span></div>
     <div class="bar ${classe || ""}"><i style="width:${total ? Math.min(100, 100 * fait / total) : 100}%"></i></div></div>`;
-  let depart = null;
+  let departDeezer = null;
   async function tic() {
     let t;
     try { t = (await api("/api/progression")).tache; }
@@ -434,13 +436,15 @@ function vueAnalyse() {
       $("#stop").classList.remove("hidden");
       html = `<p><b>${fmt(c.artistes)}</b> ${plural(c.artistes, "artiste", "artistes")} dans tes titres.</p>`;
       html += barre("Genres larges (Deezer)", c.dz_fait || 0, c.dz_total || 0, "", c.dz_total ? "" : "déjà en mémoire");
-      if (c.mb_total) html += barre("Genres précis et pays (MusicBrainz)", c.mb_fait || 0, c.mb_total, "v", "");
-      // vitesse réelle de MusicBrainz (il demande parfois de ralentir), sinon la vitesse théorique
-      if (!depart) depart = { quand: Date.now(), fait: c.mb_fait || 0 };
-      const avance = (c.mb_fait || 0) - depart.fait;
-      let parArtiste = c.mb_intervalle || 1.1;
-      if (avance >= 5) parArtiste = Math.max(parArtiste, (Date.now() - depart.quand) / 1000 / avance);
-      const reste = Math.max(0, (c.mb_total || 0) - (c.mb_fait || 0)) * parArtiste + Math.max(0, (c.dz_total || 0) - (c.dz_fait || 0)) * 0.15;
+      if (c.mb_total) html += barre("Genres précis et pays (MusicBrainz)", c.mb_fait || 0, c.mb_total, "v", (c.mb_fait || 0) < c.mb_total ? "tes artistes les plus présents d'abord" : "");
+      // Les deux recherches avancent en même temps : il reste le temps de la plus longue.
+      // MusicBrainz est interrogé par paquets, c'est l'appli qui estime son temps restant ;
+      // pour Deezer, on se fie à la vitesse observée (sinon à une valeur habituelle).
+      const dzFait = c.dz_fait || 0;
+      if (!departDeezer) departDeezer = { quand: Date.now(), fait: dzFait };
+      const avance = dzFait - departDeezer.fait;
+      const parArtiste = avance >= 10 ? (Date.now() - departDeezer.quand) / 1000 / avance : 0.35;
+      const reste = Math.max(c.mb_reste_s || 0, Math.max(0, (c.dz_total || 0) - dzFait) * parArtiste);
       $("#eta").textContent = t.termine ? "" : (t.arret_demande ? "Arrêt en cours…" : "Temps restant : " + duree(reste));
     }
     $("#prog").innerHTML = html;
@@ -497,6 +501,7 @@ function vueApercu() {
       ${ign.doublons ? `<div class="stat"><b>${fmt(ign.doublons)}</b><span>${plural(ign.doublons, "doublon ignoré", "doublons ignorés")}</span></div>` : ""}
       ${ignores ? `<div class="stat"><b>${fmt(ignores)}</b><span>non gérés (fichiers locaux, podcasts)</span></div>` : ""}
     </div>
+    ${r.artists_without_detail ? `<div class="notice warn">La recherche des genres précis n'est pas allée au bout : il reste <b>${fmt(r.artists_without_detail)}</b> ${plural(r.artists_without_detail, "artiste", "artistes")} sur ${fmt(r.artists)} à vérifier. En attendant, leurs titres sont rangés d'après leur genre large. Pour compléter, reviens à la sélection et relance l'analyse : ce qui est déjà trouvé est gardé en mémoire.</div>` : ""}
     ${r.to_sort ? "" : `<div class="notice good"><b>Tout est déjà rangé.</b> Les titres de ta sélection sont déjà dans les playlists que tu as cochées : il n'y a rien à ajouter.</div>`}
     <div class="card">
       <div class="options">

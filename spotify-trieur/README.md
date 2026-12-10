@@ -58,10 +58,10 @@ Ne partage jamais le « Client secret » : l'appli n'en a pas besoin et ne te le
 1. **Coche ce que tu veux trier** : ta grosse playlist, tes titres likés, ou plusieurs.
 2. **Coche tes playlists déjà rangées par genre** (facultatif). Ne coche pas les playlists
    « mélangées » (soirée, sport…), sinon l'appli y enverrait les autres titres des mêmes artistes.
-3. Lance l'analyse. La recherche précise prend 1 à 2 secondes par artiste la première fois
-   (souvent 10 à 20 minutes pour 2 000 titres). Les résultats sont gardés en mémoire : les fois suivantes,
-   c'est immédiat. Tu peux cliquer sur « Voir le résultat maintenant » sans attendre la fin : les artistes
-   que tu écoutes le plus sont cherchés en premier.
+3. Lance l'analyse. La première fois, elle prend en général 5 à 10 minutes pour 2 000 titres (un bon
+   millier d'artistes). Les résultats sont gardés en mémoire : les fois suivantes, c'est immédiat. Tu peux
+   cliquer sur « Voir le résultat maintenant » sans attendre la fin : les artistes les plus présents dans
+   tes titres sont cherchés en premier, et relancer l'analyse plus tard reprend là où elle s'est arrêtée.
 4. **Vérifie l'aperçu.** Choisis le niveau de détail (grandes familles ou détaillé) et la taille
    minimum d'une playlist ; clique sur une playlist pour voir ses titres, les déplacer, la renommer
    ou la fusionner avec une autre. Un clic sur le nom d'un artiste coche tous ses titres.
@@ -76,14 +76,18 @@ Spotify ne communique plus les genres aux applications personnelles (changement 
 interroge donc deux bases publiques et gratuites, sans compte ni clé :
 
 - **[MusicBrainz](https://musicbrainz.org)** : étiquettes de genre et pays de chaque artiste. C'est
-  ce qui permet de séparer Rap FR / Rap US / Rap UK ou House / Techno. Limité à une requête par seconde.
+  ce qui permet de séparer Rap FR / Rap US / Rap UK ou House / Techno. Ce service n'accepte qu'une
+  question par seconde : l'appli regroupe donc les artistes par paquets de quelques dizaines. Elle les
+  retrouve par leur page Spotify, sinon par le code ISRC de leurs titres, et en dernier par leur nom.
 - **[Deezer](https://developers.deezer.com/api)** : genre le plus fréquent sur les albums de l'artiste,
   plus large, utilisé en complément et en secours.
 
 Deux indices complètent ces bases pour reconnaître les artistes francophones : le code ISRC des titres
 (il indique le pays du label) et la langue des titres.
 
-Seuls le nom de l'artiste, un titre et son code d'enregistrement (ISRC) sont envoyés à ces services.
+Ce qui est envoyé à ces services se limite à des informations publiques sur les artistes : leur nom,
+l'adresse de leur page Spotify (pour MusicBrainz), un titre et le code d'enregistrement (ISRC) de quelques
+titres. Rien sur toi ni sur ton compte.
 
 ### Limites à connaître
 
@@ -118,6 +122,9 @@ Tout reste sur ton ordinateur, dans le dossier `donnees/` :
 - `journal.txt` : le journal technique.
 
 Pour tout effacer, supprime le dossier `donnees/`. Pour retirer l'accès côté Spotify : *Compte Spotify > Applications*.
+
+**Passer à une nouvelle version :** ferme l'appli, décompresse la nouvelle version, puis copie le dossier
+`donnees` de l'ancien dossier dans le nouveau. Ta connexion Spotify et les genres déjà trouvés sont conservés.
 
 ## Pour les curieux
 

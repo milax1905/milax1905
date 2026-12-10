@@ -24,5 +24,8 @@ POUR COMMENCER
 4. L'application s'ouvre dans ton navigateur et te guide pas à pas.
    Laisse la fenêtre noire ouverte pendant que tu l'utilises.
 
+Nouvelle version ? Ferme l'application, puis copie le dossier « donnees » de l'ancien
+dossier dans le nouveau : ta connexion et les genres déjà trouvés sont conservés.
+
 Le mode d'emploi complet est dans le fichier README.md.
 En cas d'erreur, le détail est écrit dans donnees/journal.txt.

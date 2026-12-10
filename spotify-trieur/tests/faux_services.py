@@ -11,6 +11,7 @@ sur les vrais services par tests/capturer_donnees.py.
 """
 
 import base64
+import gzip
 import hashlib
 import json
 import os
@@ -18,6 +19,7 @@ import random
 import re
 import threading
 import urllib.parse
+import uuid
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -27,9 +29,16 @@ ME = "moi1234567"
 
 FRENCH_RAP = ["Ninho", "Jul", "PNL", "Damso", "Nekfeu", "SCH", "Gazo", "Booba"]
 # Artistes pour lesquels la recherche par nom du faux MusicBrainz ne suffit pas : « Dave » a un
-# homonyme mieux classé, « Zola » n'est pas trouvé sous ce nom. L'appli doit retrouver le bon
-# artiste grâce au code ISRC d'un de ses titres. Sur le faux Deezer, ils ont un homonyme peu suivi.
+# homonyme mieux classé, « Zola » n'est pas trouvé sous ce nom. Leur page Spotify n'y est pas
+# reliée non plus : l'appli doit retrouver le bon artiste grâce au code ISRC d'un de ses titres.
+# Sur le faux Deezer, ils ont un homonyme peu suivi.
 HOMONYMS = ("Dave", "Zola")
+# Sur le faux MusicBrainz, comme sur le vrai, tous les artistes ne se retrouvent pas de la même façon :
+# deux sur trois par leur page Spotify, un sur trois par les codes ISRC de leurs titres seulement
+# (rang 1, 4, 7...), et parmi ceux-là un sur trois par son nom seulement (rang 4, 13, 22...).
+SPOTIFY_PAGE = "https://open.spotify.com/artist/"
+# Un nom très courant : la recherche par nom ramène tant de résultats que la réponse est coupée.
+COMMON_NAME = "Future"
 # Artiste dont le nom est écrit autrement sur le faux Deezer.
 OTHER_SPELLING = {"Queen": "Queen (UK)"}
 ELECTRO = ["Daft Punk", "David Guetta", "Martin Garrix", "Justice"]
@@ -38,6 +47,11 @@ ELECTRO = ["Daft Punk", "David Guetta", "Martin Garrix", "Justice"]
 def make_id(prefix, number):
     rng = random.Random("%s-%d" % (prefix, number))
     return "".join(rng.choice(ALPHABET) for _ in range(22))
+
+
+def fake_mbid(text):
+    """Un identifiant MusicBrainz inventé, toujours le même pour un texte donné."""
+    return str(uuid.uuid5(uuid.NAMESPACE_URL, "faux-musicbrainz/" + text))
 
 
 class World(object):
@@ -58,6 +72,17 @@ class World(object):
         self.rate_limited = False
         self.expired_once = False
         self.mb_failed_once = False
+        self.mb_down = False             # True : le faux MusicBrainz répond toujours 503
+        self.mb_calls = []               # (chemin, paramètres) de chaque question posée
+        self.mb_cards = {}               # identifiant MusicBrainz -> fiche
+        self.mb_links = {}               # adresse d'une page Spotify -> [identifiants MusicBrainz]
+        self.mb_ended_links = {}         # idem, pour des liens qui ne sont plus valables
+        self.mb_no_isrc = set()          # artistes dont les codes ISRC sont inconnus
+        self.mb_credit = {}              # nom -> artiste crédité à sa place sur ses enregistrements
+        self.mb_copies = 1               # enregistrements portant le même code ISRC
+        self.mb_flood = {COMMON_NAME: 150}   # nom -> nombre de résultats sans rapport
+        self.mb_twins = {}               # nom -> nombre d'homonymes exacts en plus
+        self.mb_refused = set()          # noms dont la recherche est refusée (HTTP 400)
 
         self.artists = {}        # nom -> fiche de la capture
         self.artist_ids = {}     # nom -> id Spotify
@@ -79,6 +104,13 @@ class World(object):
                 albums.extend([genre_id] * count)
             self.dz_albums[1000 + index] = albums
             self.dz_albums[900000 + index] = [100, 100, 100]     # un homonyme peu connu, autre genre
+            cards = artist.get("mb") or []
+            for card in cards:
+                self.mb_cards[card["id"]] = card
+            if index % 9 == 4 and name not in HOMONYMS:
+                self.mb_no_isrc.add(name)
+            if cards and index % 3 != 1 and name not in HOMONYMS:
+                self.mb_links[SPOTIFY_PAGE + self.artist_ids[name]] = [cards[0]["id"]]
             ids = []
             titles = artist["titres"][:per_artist] if per_artist else artist["titres"]
             for title, isrc in titles:
@@ -95,6 +127,11 @@ class World(object):
                     self.isrc_artists.setdefault(isrc.upper(), []).append(1000 + index)
                 ids.append(track_id)
             self.by_artist[name] = ids
+        for name in HOMONYMS:
+            card = self.homonym(name)
+            self.mb_cards[card["id"]] = card
+        # un ancien lien, plus valable, vers un homonyme : l'appli ne doit pas en tenir compte
+        self.mb_ended_links[SPOTIFY_PAGE + self.artist_ids["Ninho"]] = [self.homonym("Dave")["id"]]
         # quelques featurings : un artiste invité sur un titre sur neuf
         names = list(self.artists)
         rng = random.Random(7)
@@ -118,6 +155,12 @@ class World(object):
         self._add_playlist("Soirée 🔥", ME, mixed)
         self._add_playlist("Top 50 d'un inconnu", "autre987654", everything[:50])
         self.liked = everything[40:160]
+
+    @staticmethod
+    def homonym(name):
+        """Un autre artiste du même nom sur le faux MusicBrainz (autre pays, autre genre)."""
+        return {"id": fake_mbid("homonyme-" + name), "n": name, "s": 100, "p": "ZA", "z": "South Africa",
+                "d": "homonyme", "t": [["kwaito", 3]]}
 
     def _add_playlist(self, name, owner, track_ids, special=False):
         playlist_id = make_id("playlist", len(self.playlists))
@@ -220,7 +263,7 @@ class Handler(BaseHTTPRequestHandler):
         if path.startswith("/dz/"):
             return self._deezer(path[3:], query)
         if path.startswith("/mb/"):
-            return self._musicbrainz(path[3:], query)
+            return self._musicbrainz(path[3:], urllib.parse.parse_qsl(parsed.query, keep_blank_values=True))
         return self._send(404, {"error": "inconnu"})
 
     # --- connexion Spotify
@@ -406,8 +449,9 @@ class Handler(BaseHTTPRequestHandler):
 
     # --- MusicBrainz
     @staticmethod
-    def _mb_artist(card, alias=None):
-        data = {"id": card.get("id") or "mbid-" + card["n"], "name": card["n"], "score": card["s"],
+    def _mb_artist(card, alias=None, score=None):
+        data = {"id": card["id"], "name": card["n"], "sort-name": card["n"],
+                "score": card["s"] if score is None else score,
                 "country": card["p"] or None, "area": {"name": card["z"]} if card["z"] else None,
                 "disambiguation": card["d"],
                 "tags": [{"name": t[0], "count": t[1]} for t in card["t"]]}
@@ -415,41 +459,100 @@ class Handler(BaseHTTPRequestHandler):
             data["aliases"] = [{"name": alias}]
         return data
 
-    def _musicbrainz(self, path, query):
+    def _mb_reply(self, status, data):
+        """Comme le vrai service : la réponse est compressée si l'appli l'accepte."""
+        if "gzip" not in (self.headers.get("Accept-Encoding") or ""):
+            return self._send(status, data)
+        body = gzip.compress(json.dumps(data).encode("utf-8"))
+        self.send_response(status)
+        self.send_header("Content-Type", "application/json")
+        self.send_header("Content-Encoding", "gzip")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+    def _mb_named(self, name):
+        """Résultats de la recherche d'un nom : les fiches à ce nom, puis des résultats sans rapport."""
         world = self.world
-        if not world.mb_failed_once:      # MusicBrainz répond souvent 503 : l'appli doit réessayer
+        cards = list((world.artists.get(name) or {}).get("mb") or [])
+        if name == "Zola":
+            cards = []          # introuvable sous ce nom
+        elif name in HOMONYMS:
+            cards = [world.homonym(name)] + cards
+        for number in range(world.mb_twins.get(name, 0)):
+            cards.append(dict(world.homonym(name), id=fake_mbid("jumeau-%s-%d" % (name, number)), s=90 - number))
+        found = [self._mb_artist(card, alias=name) for card in cards]
+        found.append({"id": fake_mbid("hommage-" + name), "name": name + " Tribute Band", "score": 60, "tags": []})
+        for number in range(world.mb_flood.get(name, 0)):
+            found.append({"id": fake_mbid("%s-%d" % (name, number)), "name": "%s Club %03d" % (name, number),
+                          "score": 50, "tags": []})
+        return found
+
+    def _mb_page(self, key, items, query):
+        offset = int(query.get("offset") or 0)
+        limit = min(100, int(query.get("limit") or 25))
+        return self._mb_reply(200, {"created": "2026-01-01T00:00:00.000Z", "count": len(items), "offset": offset,
+                                    key: items[offset:offset + limit]})
+
+    def _musicbrainz(self, path, pairs):
+        world = self.world
+        query = dict(pairs)
+        with world.lock:
+            world.mb_calls.append((path, pairs))
+            first = not world.mb_failed_once
             world.mb_failed_once = True
-            return self._send(503, {"error": "rate limited"})
+        if first or world.mb_down:      # MusicBrainz répond souvent 503 : l'appli doit réessayer
+            return self._mb_reply(503, {"error": "rate limited"})
+        search = query.get("query") or ""
+        if path == "/url":
+            # une ou plusieurs adresses ; celles que le service ne connaît pas sont passées sous silence
+            resources = [value for key, value in pairs if key == "resource"]
+            found = []
+            for resource in resources:
+                relations = []
+                for ended, links in ((False, world.mb_links), (True, world.mb_ended_links)):
+                    for artist_id in links.get(resource) or []:
+                        card = world.mb_cards[artist_id]
+                        relations.append({"target-type": "artist", "type": "free streaming", "direction": "backward",
+                                          "ended": ended,
+                                          "artist": {"id": card["id"], "name": card["n"], "sort-name": card["n"],
+                                                     "disambiguation": card["d"]}})
+                if relations:
+                    found.append({"id": fake_mbid(resource), "resource": resource, "relations": relations})
+            if len(resources) == 1:
+                return self._mb_reply(200, found[0]) if found else self._mb_reply(404, {"error": "Not Found"})
+            return self._mb_reply(200, {"url-count": len(found), "url-offset": 0, "urls": found})
+        if path == "/artist" and search.startswith("arid:"):
+            wanted = re.findall(r"arid:([0-9a-f-]+)", search)
+            found = [self._mb_artist(world.mb_cards[i], score=100) for i in wanted if i in world.mb_cards]
+            return self._mb_page("artists", found, query)
         if path == "/artist":
-            match = re.match(r'^artist:"(.*)" OR alias:"(.*)"$', query.get("query") or "")
-            name = match.group(1).replace('\\"', '"').replace("\\\\", "\\") if match else ""
-            cards = (world.artists.get(name) or {}).get("mb") or []
-            if name == "Zola":
-                cards = []          # introuvable sous ce nom
-            elif name in HOMONYMS:
-                wrong = {"id": "mbid-homonyme-" + name, "n": name, "s": 100, "p": "ZA", "z": "South Africa",
-                         "d": "homonyme", "t": [["kwaito", 3]]}
-                cards = [wrong] + list(cards)
-            artists = [self._mb_artist(card, alias=name) for card in cards]
-            artists.append({"id": "mbid-autre", "name": name + " Tribute Band", "score": 60, "tags": []})
-            return self._send(200, {"artists": artists})
+            pattern = r'artist:"((?:[^"\\]|\\.)*)" OR alias:"(?:[^"\\]|\\.)*"'
+            names = [name.replace('\\"', '"').replace("\\\\", "\\") for name in re.findall(pattern, search)]
+            if not names or any(name in world.mb_refused for name in names):
+                return self._mb_reply(400, {"error": "Invalid query"})
+            found = [item for name in names for item in self._mb_named(name)]
+            return self._mb_page("artists", found, query)
         if path == "/recording":
-            isrc = (query.get("query") or "").replace("isrc:", "").upper()
+            codes = [code.upper() for code in re.findall(r"isrc:([A-Za-z0-9]+)", search)]
+            found = []
             for name, artist in world.artists.items():
-                if any(t[1] and t[1].upper() == isrc for t in artist["titres"]) and artist.get("mb"):
-                    card = artist["mb"][0]
-                    credit = {"name": name, "artist": {"id": card.get("id") or "mbid-" + card["n"],
-                                                       "name": card["n"]}}
-                    return self._send(200, {"recordings": [{"title": "x", "artist-credit": [credit]}]})
-            return self._send(200, {"recordings": []})
+                if name in world.mb_no_isrc or not artist.get("mb"):
+                    continue
+                card = world.mb_credit.get(name) or artist["mb"][0]
+                for title, isrc in artist["titres"]:
+                    if isrc and isrc.upper() in codes:
+                        for copy in range(world.mb_copies):
+                            credit = {"name": card["n"], "artist": {"id": card["id"], "name": card["n"],
+                                                                    "sort-name": card["n"]}}
+                            found.append({"id": fake_mbid("%s-%d" % (isrc, copy)), "title": title, "score": 100,
+                                          "isrcs": [isrc.upper()], "artist-credit": [credit]})
+            return self._mb_page("recordings", found, query)
         match = re.match(r"^/artist/(.+)$", path)
         if match:
-            for artist in world.artists.values():
-                for card in artist.get("mb") or []:
-                    if (card.get("id") or "mbid-" + card["n"]) == match.group(1):
-                        return self._send(200, self._mb_artist(card))
-            return self._send(404, {"error": "Not Found"})
-        return self._send(404, {"error": "inconnu"})
+            card = world.mb_cards.get(match.group(1))
+            return self._mb_reply(200, self._mb_artist(card)) if card else self._mb_reply(404, {"error": "Not Found"})
+        return self._mb_reply(404, {"error": "inconnu"})
 
 
 def start(world):
@@ -468,6 +571,7 @@ def environment(base, data_dir, port=None):
         "TRIEUR_SPOTIFY_API": base + "/v1", "TRIEUR_SPOTIFY_COMPTES": base + "/comptes",
         "TRIEUR_DEEZER_API": base + "/dz", "TRIEUR_MUSICBRAINZ_API": base + "/mb",
         "TRIEUR_MB_INTERVALLE": "0", "TRIEUR_DEEZER_INTERVALLE": "0", "TRIEUR_SPOTIFY_INTERVALLE": "0",
+        "TRIEUR_MB_PAUSE": "0",
         "TRIEUR_DONNEES": data_dir, "TRIEUR_SANS_NAVIGATEUR": "1", "PYTHONUNBUFFERED": "1",
     })
     if port:

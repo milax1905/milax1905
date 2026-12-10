@@ -179,9 +179,19 @@ class FullFlow(Scenario):
         self.assertEqual(data["likes"], len(world.liked))
 
         before = {name: list(world.uris(name)) for name in ("Tout en vrac", "Rap FR", "Électro")}
-        self.analyse(["Tout en vrac"], ["Rap FR", "Électro"])
+        job = self.analyse(["Tout en vrac"], ["Rap FR", "Électro"])
+        # tous les artistes ont été cherchés sur MusicBrainz, par paquets : bien moins d'une question
+        # par artiste (pages Spotify, codes ISRC, fiches, puis les noms qui restent)
+        artists = len(world.artists)
+        self.assertEqual((job["compteurs"]["mb_fait"], job["compteurs"]["mb_total"]), (artists, artists))
+        self.assertEqual(job["compteurs"]["mb_reste_s"], 0)
+        asked = [path for path, _ in world.mb_calls]
+        self.assertLess(len(asked), 25)
+        for path in ("/url", "/recording", "/artist"):
+            self.assertIn(path, asked)
         plan = self.plan()
         summary = plan["summary"]
+        self.assertEqual((summary["artists"], summary["artists_without_detail"]), (artists, 0))
         unique = len(world.tracks)
         self.assertEqual(summary["source_total"], unique)
         self.assertEqual(summary["skipped"]["doublons"], 5)
@@ -255,6 +265,36 @@ class FullFlow(Scenario):
         names = [d["name"] for d in plan["destinations"]]
         self.assertIn("Rap", names)
         self.assertNotIn("Rap FR", names)
+
+    def test_musicbrainz_unavailable_then_back(self):
+        world = self.world
+        world.mb_down = True
+        self.connect()
+        job = self.analyse(["Tout en vrac"])
+        # l'appli n'insiste pas : deux questions restées sans réponse (cinq essais chacune), puis elle
+        # continue avec les genres larges de Deezer et signale dans l'aperçu ce qui manque
+        self.assertEqual(len(world.mb_calls), 10)
+        self.assertEqual(job["compteurs"]["mb_fait"], 0)
+        plan = self.plan()
+        artists = len(world.artists)
+        self.assertEqual((plan["summary"]["artists"], plan["summary"]["artists_without_detail"]), (artists, artists))
+        names = [d["name"] for d in plan["destinations"]]
+        self.assertIn("Rap FR", names)          # les titres en français et le genre Deezer suffisent
+        self.assertNotIn("Rap UK", names)       # mais le pays de l'artiste vient de MusicBrainz
+        # « genres larges seulement » : rien à signaler
+        self.assertEqual(self.plan(niveau="simple")["summary"]["artists_without_detail"], artists)
+        self.analyse(["Tout en vrac"], detail=False)
+        self.assertEqual(self.plan(niveau="simple")["summary"]["artists_without_detail"], 0)
+
+        # le service revient : relancer l'analyse complète ce qui manquait, sans rien redemander à Deezer
+        world.mb_down = False
+        deezer = sum(1 for _, path in world.calls if path.startswith("/dz/"))
+        job = self.analyse(["Tout en vrac"])
+        self.assertEqual((job["compteurs"]["mb_fait"], job["compteurs"]["mb_total"]), (artists, artists))
+        self.assertEqual(deezer, sum(1 for _, path in world.calls if path.startswith("/dz/")))
+        plan = self.plan()
+        self.assertEqual(plan["summary"]["artists_without_detail"], 0)
+        self.assertIn("Rap UK", [d["name"] for d in plan["destinations"]])
 
     def test_genre_cache_is_reused(self):
         self.connect()
