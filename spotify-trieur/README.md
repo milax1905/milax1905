@@ -1,0 +1,127 @@
+# Trieur Spotify
+
+Une petite application pour ton ordinateur qui range tes titres Spotify dans des
+playlists **par genre musical** : Rap FR, Rap US, House, Techno, Rock, Pop FR…
+
+- Elle lit une ou plusieurs playlists (et/ou tes titres likés), même avec plus de 2 000 titres.
+- Elle **complète les playlists que tu as déjà commencé à trier** : si un artiste y est déjà, ou si
+  le genre correspond, les titres y sont ajoutés au lieu de créer une playlist en double.
+- Elle te montre un **aperçu** que tu peux corriger (déplacer des titres, renommer, fusionner)
+  avant de valider.
+- Elle **ne supprime rien** et ne touche pas à ta playlist d'origine. Aucun titre n'est ajouté en double.
+
+L'interface s'ouvre dans ton navigateur, mais tout tourne sur ton ordinateur.
+
+## Ce qu'il te faut
+
+1. **Un abonnement Spotify Premium.** C'est une règle de Spotify depuis 2026 : les applications
+   personnelles ne fonctionnent qu'avec un compte Premium. Avec un compte gratuit, Spotify refuse l'accès.
+2. **Python 3.8 ou plus récent** (gratuit). Rien d'autre à installer.
+   - **Windows** : télécharge-le sur <https://www.python.org/downloads/> et, au début de l'installation,
+     coche la case **« Add python.exe to PATH »**.
+   - **Mac** : télécharge-le sur <https://www.python.org/downloads/>. Après l'installation, ouvre le
+     dossier *Applications > Python 3.x* et lance **Install Certificates.command** (une seule fois, conseillé).
+   - **Linux** : Python 3 est en général déjà installé.
+
+## Lancer l'application
+
+1. **Décompresse le fichier ZIP** de l'application où tu veux, par exemple dans *Documents*
+   (Windows : clic droit sur le ZIP > *Extraire tout*). Ne lance pas l'appli depuis l'intérieur du ZIP.
+2. Dans le dossier obtenu, double-clique sur le lanceur :
+   - Windows : **`Lancer-Windows.bat`** (si Windows affiche « Windows a protégé votre ordinateur »,
+     clique sur *Informations complémentaires* puis *Exécuter quand même*) ;
+   - Mac : **`Lancer-Mac.command`** (la première fois : clic droit > *Ouvrir*). Si le Mac refuse quand même,
+     ouvre l'application *Terminal*, tape `python3 ` (avec l'espace), fais glisser le fichier
+     `app/trieur_spotify.py` dans la fenêtre, puis appuie sur Entrée ;
+   - Linux : `sh lancer-linux.sh`.
+3. Une fenêtre noire s'ouvre et ton navigateur affiche l'application à l'adresse
+   `http://127.0.0.1:8888`. **Laisse la fenêtre noire ouverte** tant que tu utilises l'appli.
+
+## Première utilisation : relier l'appli à Spotify (5 minutes, une seule fois)
+
+Spotify demande à chacun de déclarer sa propre « application ». L'appli te guide à l'écran :
+
+1. Ouvre le [tableau de bord développeur Spotify](https://developer.spotify.com/dashboard) et connecte-toi.
+2. Clique sur **Create app**.
+3. Mets le nom et la description que tu veux. Dans **Redirect URIs**, colle exactement
+   `http://127.0.0.1:8888/callback` puis clique sur **Add**. Coche **Web API**, accepte les conditions, **Save**.
+4. Copie le **Client ID** de ton application et colle-le dans le Trieur.
+5. Clique sur **Se connecter à Spotify** et accepte.
+
+Ne partage jamais le « Client secret » : l'appli n'en a pas besoin et ne te le demandera pas.
+
+## Utilisation
+
+1. **Coche ce que tu veux trier** : ta grosse playlist, tes titres likés, ou plusieurs.
+2. **Coche tes playlists déjà rangées par genre** (facultatif). Ne coche pas les playlists
+   « mélangées » (soirée, sport…), sinon l'appli y enverrait les autres titres des mêmes artistes.
+3. Lance l'analyse. La recherche précise prend 1 à 2 secondes par artiste la première fois
+   (souvent 10 à 20 minutes pour 2 000 titres). Les résultats sont gardés en mémoire : les fois suivantes,
+   c'est immédiat. Tu peux cliquer sur « Voir le résultat maintenant » sans attendre la fin : les artistes
+   que tu écoutes le plus sont cherchés en premier.
+4. **Vérifie l'aperçu.** Choisis le niveau de détail (grandes familles ou détaillé) et la taille
+   minimum d'une playlist ; clique sur une playlist pour voir ses titres, les déplacer, la renommer
+   ou la fusionner avec une autre. Un clic sur le nom d'un artiste coche tous ses titres.
+5. Clique sur **Créer les playlists**. Elles apparaissent dans ta bibliothèque Spotify (privées par défaut).
+
+Tu peux relancer l'appli quand tu veux après avoir ajouté de nouveaux titres : ceux qui sont déjà
+rangés sont ignorés.
+
+## D'où viennent les genres ?
+
+Spotify ne communique plus les genres aux applications personnelles (changement de 2026). L'appli
+interroge donc deux bases publiques et gratuites, sans compte ni clé :
+
+- **[MusicBrainz](https://musicbrainz.org)** : étiquettes de genre et pays de chaque artiste. C'est
+  ce qui permet de séparer Rap FR / Rap US / Rap UK ou House / Techno. Limité à une requête par seconde.
+- **[Deezer](https://developers.deezer.com/api)** : genre le plus fréquent sur les albums de l'artiste,
+  plus large, utilisé en complément et en secours.
+
+Deux indices complètent ces bases pour reconnaître les artistes francophones : le code ISRC des titres
+(il indique le pays du label) et la langue des titres.
+
+Seuls le nom de l'artiste, un titre et son code d'enregistrement (ISRC) sont envoyés à ces services.
+
+### Limites à connaître
+
+- Le genre est celui de **l'artiste**, pas de chaque morceau : un rappeur qui sort un titre pop reste classé en rap.
+- Les petits artistes peu connus peuvent ne pas être trouvés : leurs titres vont dans
+  « À trier (non classé) », que tu peux répartir à la main dans l'aperçu.
+- Deux artistes qui portent le même nom peuvent être confondus. Dans l'aperçu, la raison du classement
+  est écrite sous chaque titre ; clique sur le nom de l'artiste pour cocher tous ses titres et les déplacer.
+- Les fichiers locaux et les podcasts sont ignorés (Spotify ne permet pas de les ajouter).
+- Les playlists créées par quelqu'un d'autre ne sont pas lisibles (restriction Spotify de 2026).
+
+## En cas de problème
+
+| Message ou symptôme | Solution |
+| --- | --- |
+| « INVALID_CLIENT: Invalid redirect URI » | Dans le tableau de bord Spotify, l'adresse doit être exactement `http://127.0.0.1:8888/callback` (pas `localhost`). |
+| « Spotify exige un abonnement Premium » | Le compte qui a créé l'application doit être Premium. |
+| « Ce compte n'est pas autorisé » | Connecte-toi avec le compte qui a créé l'application, ou ajoute l'autre compte dans *User Management* sur le tableau de bord. |
+| « Spotify limite temporairement ton application » | Tu as atteint le quota de Spotify : attends le temps indiqué puis relance. Rien n'est perdu ni ajouté en double. |
+| Mac : « certificats de sécurité manquants » | Lance *Install Certificates.command* dans *Applications > Python 3.x*. |
+| La page ne s'ouvre pas | Ouvre à la main l'adresse affichée dans la fenêtre noire. |
+| Autre erreur | Le détail est dans `donnees/journal.txt` (il ne contient aucun mot de passe). |
+
+## Tes données
+
+Tout reste sur ton ordinateur, dans le dossier `donnees/` :
+
+- `session.json` : ta connexion Spotify. **Ne partage pas ce fichier.** Le bouton « Déconnexion » l'efface.
+- `cache_genres.json` : les genres déjà trouvés, pour aller plus vite la fois suivante (gardés 6 mois).
+- `journal.txt` : le journal technique.
+
+Pour tout effacer, supprime le dossier `donnees/`. Pour retirer l'accès côté Spotify : *Compte Spotify > Applications*.
+
+## Pour les curieux
+
+```
+app/trieur_spotify.py   serveur local, connexion Spotify (PKCE), lecture et création des playlists
+app/genres.py           règles étiquette -> famille / sous-genre
+app/tri.py              construction du plan de rangement
+app/interface.html      l'interface
+tests/                  tests (faux Spotify, données réelles capturées sur Deezer et MusicBrainz)
+```
+
+Lancer les tests : `python3 -m unittest discover -s tests`
