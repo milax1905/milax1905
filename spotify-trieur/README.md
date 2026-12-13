@@ -8,6 +8,8 @@ playlists **par genre musical** : Rap FR, Rap US, House, Techno, Rock, Pop FR…
   le genre correspond, les titres y sont ajoutés au lieu de créer une playlist en double.
 - Elle te montre un **aperçu** que tu peux corriger (déplacer des titres, renommer, fusionner)
   avant de valider.
+- Elle **se souvient de ce qu'elle a rangé** : quand tu la relances plus tard, les titres déjà rangés
+  restent où ils sont et seuls les nouveaux te sont proposés.
 - Elle **ne supprime rien** et ne touche pas à ta playlist d'origine. Aucun titre n'est ajouté en double.
 
 L'interface s'ouvre dans ton navigateur, mais tout tourne sur ton ordinateur.
@@ -58,6 +60,9 @@ Ne partage jamais le « Client secret » : l'appli n'en a pas besoin et ne te le
 1. **Coche ce que tu veux trier** : ta grosse playlist, tes titres likés, ou plusieurs.
 2. **Coche tes playlists déjà rangées par genre** (facultatif). Ne coche pas les playlists
    « mélangées » (soirée, sport…), sinon l'appli y enverrait les autres titres des mêmes artistes.
+   Celles que l'appli reconnaît sont cochées d'office : celles qu'elle a créées ou déjà complétées
+   et, la première fois, celles qui portent un nom de genre comme « Rap FR ». Décoche celles qui ne
+   doivent pas l'être.
 3. Lance l'analyse. La première fois, elle prend en général 5 à 10 minutes pour 2 000 titres (un bon
    millier d'artistes). Les résultats sont gardés en mémoire : les fois suivantes, c'est immédiat. Tu peux
    cliquer sur « Voir le résultat maintenant » sans attendre la fin : les artistes les plus présents dans
@@ -67,8 +72,22 @@ Ne partage jamais le « Client secret » : l'appli n'en a pas besoin et ne te le
    ou la fusionner avec une autre. Un clic sur le nom d'un artiste coche tous ses titres.
 5. Clique sur **Créer les playlists**. Elles apparaissent dans ta bibliothèque Spotify (privées par défaut).
 
-Tu peux relancer l'appli quand tu veux après avoir ajouté de nouveaux titres : ceux qui sont déjà
-rangés sont ignorés.
+## Les fois suivantes : ranger seulement les nouveautés
+
+Tu as ajouté de nouveaux titres à ta grosse playlist ou à tes titres likés ? Relance l'appli puis
+clique sur **Lancer l'analyse** : ta sélection de la dernière fois est déjà cochée.
+
+- **Les titres déjà rangés restent où ils sont.** L'appli ne déplace et ne retire jamais rien : elle
+  ajoute seulement les nouveaux titres, à la fin de la playlist de leur genre.
+- L'aperçu ne propose que les **nouveaux titres**. S'il n'y a rien de nouveau, il te le dit et il n'y
+  a rien à valider. S'il n'y a aucune playlist à créer, le bouton s'appelle « Ajouter aux playlists ».
+- Les playlists de genre que l'appli a créées ou complétées sont **reconnues et cochées toutes seules**,
+  y compris celles créées avec une version précédente. Si l'une d'elles ne doit plus être complétée,
+  décoche-la : l'appli s'en souviendra.
+- Un titre que tu as **retiré à la main** d'une playlist de genre n'y est pas remis. L'aperçu te le
+  signale, avec un bouton pour le ranger à nouveau si c'était une erreur.
+- Si tu **supprimes** une playlist de genre dans Spotify, ses titres te sont proposés à nouveau.
+- Rien ne se fait tout seul : l'appli ne range que lorsque tu la lances et que tu valides l'aperçu.
 
 ## D'où viennent les genres ?
 
@@ -119,12 +138,20 @@ Tout reste sur ton ordinateur, dans le dossier `donnees/` :
 
 - `session.json` : ta connexion Spotify. **Ne partage pas ce fichier.** Le bouton « Déconnexion » l'efface.
 - `cache_genres.json` : les genres déjà trouvés, pour aller plus vite la fois suivante (gardés 6 mois).
+- `rangement.json` : ce que l'appli a déjà rangé (quelles playlists, quels titres) et ta dernière
+  sélection. C'est ce qui lui permet de ne proposer que les nouveautés.
 - `journal.txt` : le journal technique.
 
 Pour tout effacer, supprime le dossier `donnees/`. Pour retirer l'accès côté Spotify : *Compte Spotify > Applications*.
 
 **Passer à une nouvelle version :** ferme l'appli, décompresse la nouvelle version, puis copie le dossier
-`donnees` de l'ancien dossier dans le nouveau. Ta connexion Spotify et les genres déjà trouvés sont conservés.
+`donnees` de l'ancien dossier dans le nouveau. Ta connexion Spotify, les genres déjà trouvés et la mémoire
+de ce qui est rangé sont conservés.
+
+Les playlists créées avec une version d'avant la 1.2 sont reconnues elles aussi (à leur description ou à
+leur nom) : leurs titres ne sont pas proposés une deuxième fois. En revanche, ces versions ne notaient pas
+ce qu'elles rangeaient : un titre que tu avais retiré à la main d'une playlist de genre avant ton premier
+rangement avec la 1.2 peut être proposé encore une fois.
 
 ## Pour les curieux
 

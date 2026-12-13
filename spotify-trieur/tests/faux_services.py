@@ -13,6 +13,7 @@ sur les vrais services par tests/capturer_donnees.py.
 import base64
 import gzip
 import hashlib
+import html
 import json
 import os
 import random
@@ -83,6 +84,7 @@ class World(object):
         self.mb_flood = {COMMON_NAME: 150}   # nom -> nombre de résultats sans rapport
         self.mb_twins = {}               # nom -> nombre d'homonymes exacts en plus
         self.mb_refused = set()          # noms dont la recherche est refusée (HTTP 400)
+        self.no_description = False      # True : la liste des playlists ne donne pas leur description
 
         self.artists = {}        # nom -> fiche de la capture
         self.artist_ids = {}     # nom -> id Spotify
@@ -148,6 +150,7 @@ class World(object):
         electro = [t for n in ELECTRO for t in self.by_artist.get(n, [])[:5]]
         mixed = everything[:30]
         self.playlists = {}
+        self.playlist_count = 0
         self.order = []
         self._add_playlist("Tout en vrac", ME, everything + everything[:5], special=True)
         self._add_playlist("Rap FR", ME, rap_fr)
@@ -163,7 +166,8 @@ class World(object):
                 "d": "homonyme", "t": [["kwaito", 3]]}
 
     def _add_playlist(self, name, owner, track_ids, special=False):
-        playlist_id = make_id("playlist", len(self.playlists))
+        playlist_id = make_id("playlist", self.playlist_count)      # jamais deux fois le même, même après une suppression
+        self.playlist_count += 1
         entries = [{"kind": "track", "id": t} for t in track_ids]
         if special:      # éléments que l'appli doit savoir ignorer
             entries.insert(3, {"kind": "local"})
@@ -183,6 +187,41 @@ class World(object):
     def uris(self, name):
         return ["spotify:track:" + e["id"] for e in self.find(name)["entries"] if e["kind"] == "track"]
 
+    # --- ce que fait l'utilisateur dans Spotify entre deux passages de l'appli
+    def new_tracks(self, playlist_name, artist_name, count):
+        """Ajoute de nouveaux titres d'un artiste à une playlist. Renvoie leurs identifiants."""
+        with self.lock:
+            artist_id = self.artist_ids.get(artist_name) or make_id("artiste-nouveau-" + artist_name, 0)
+            ids = []
+            for _ in range(count):
+                track_id = make_id("titre", len(self.tracks) + 1)
+                self.tracks[track_id] = {
+                    "id": track_id, "uri": "spotify:track:" + track_id,
+                    "name": "Nouveauté %d" % (len(self.tracks) + 1),
+                    "type": "track", "is_local": False,
+                    "artists": [{"id": artist_id, "name": artist_name, "type": "artist"}],
+                    "album": {"name": "Album de " + artist_name}, "external_ids": {},
+                }
+                self.by_artist.setdefault(artist_name, []).append(track_id)
+                ids.append(track_id)
+            self.find(playlist_name)["entries"].extend({"kind": "track", "id": t} for t in ids)
+            return ids
+
+    def remove_track(self, playlist_name, track_id):
+        with self.lock:
+            playlist = self.find(playlist_name)
+            playlist["entries"] = [e for e in playlist["entries"] if e.get("id") != track_id]
+
+    def delete_playlist(self, name):
+        with self.lock:
+            playlist = self.find(name)
+            del self.playlists[playlist["id"]]
+            self.order.remove(playlist["id"])
+
+    def rename_playlist(self, name, new_name):
+        with self.lock:
+            self.find(name)["name"] = new_name
+
     # --- représentation JSON
     def playlist_json(self, playlist, base):
         counts = {"href": "%s/playlists/%s/items" % (base, playlist["id"]), "total": len(playlist["entries"])}
@@ -192,6 +231,8 @@ class World(object):
             "owner": {"id": playlist["owner"], "display_name": playlist["owner"]},
             "images": [{"url": "https://exemple.invalid/%s.jpg" % playlist["id"], "height": 60, "width": 60}],
             "external_urls": {"spotify": "https://open.spotify.com/playlist/" + playlist["id"]},
+            # comme le vrai Spotify : caractères spéciaux encodés, et parfois rien du tout
+            "description": None if self.no_description else html.escape(playlist.get("description") or ""),
         }
         data["tracks" if self.legacy else "items"] = counts
         return data

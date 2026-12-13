@@ -77,8 +77,13 @@ def _scopes(name, classified, fam_counts, sub_counts):
 
     Le nom choisi par l'utilisateur compte d'abord. Le contenu sert quand le nom
     ne dit rien, et s'ajoute au nom quand il raconte autre chose : une playlist
-    « Rock » surtout remplie de metal accepte les deux.
+    « Rock » surtout remplie de metal accepte les deux. Une playlist qui porte un nom
+    donné par l'appli (« Rock classique », « Jazz / Blues ») est relue telle quelle ;
+    « Divers » et « À trier » ne sont pas des genres : elles n'attirent rien.
     """
+    exact = genres.playlist_scope(name)
+    if exact and exact[0] in ("misc", "none"):
+        return []
     content = None
     if classified >= 6:
         top_sub, sub_n = (sub_counts.most_common(1) or [(None, 0)])[0]
@@ -87,10 +92,14 @@ def _scopes(name, classified, fam_counts, sub_counts):
             content = ("sub", top_sub)
         elif top_fam and fam_n / float(classified) >= 0.7:
             content = ("fam", top_fam)
-    name_fam, name_sub = genres.classify_text(name)
-    if not name_fam:
-        return [content] if content else []
-    named = ("sub", name_sub) if name_sub else ("fam", name_fam)
+    if exact:
+        named = exact
+        name_fam = exact[1] if exact[0] == "fam" else genres.SUBGENRES[exact[1]][0]
+    else:
+        name_fam, name_sub = genres.classify_text(name)
+        if not name_fam:
+            return [content] if content else []
+        named = ("sub", name_sub) if name_sub else ("fam", name_fam)
     if content is None:
         return [named]
     content_fam = content[1] if content[0] == "fam" else genres.SUBGENRES[content[1]][0]
@@ -119,14 +128,17 @@ def _reason(cls, artist_name, is_primary):
     return "%s : %s" % (who, text) if text else who
 
 
-def build_plan(pool, targets, classes, owned_playlists, options=None, skipped=None):
+def build_plan(pool, targets, classes, owned_playlists, options=None, skipped=None, remembered=None):
     """Fabrique la proposition de tri.
 
     pool            : titres à trier (dictionnaires id/uri/name/artists/...)
     targets         : playlists déjà commencées [{"id", "name", "tracks", "url"}]
     classes         : {clé artiste: classement}
     owned_playlists : [{"id", "name", "url", "total"}] playlists de l'utilisateur
-    options         : level ("simple"/"detail"), min_size, by_artist, skip_sorted
+    options         : level ("simple"/"detail"), min_size, by_artist, skip_sorted, retake_removed
+    remembered      : identifiants des titres que l'appli a déjà rangés dans une de ces playlists
+                      lors d'un passage précédent. Même retirés à la main depuis, ils ne sont pas
+                      reproposés (sauf avec l'option retake_removed).
     """
     options = options or {}
     level = "simple" if options.get("level") == "simple" else "detail"
@@ -136,6 +148,8 @@ def build_plan(pool, targets, classes, owned_playlists, options=None, skipped=No
         min_size = 8
     by_artist = bool(options.get("by_artist", True))
     skip_sorted = bool(options.get("skip_sorted", True))
+    retake_removed = bool(options.get("retake_removed", False))
+    remembered = set(remembered or ())
 
     # --- Ce que contiennent déjà les playlists commencées
     in_targets = set()
@@ -145,9 +159,12 @@ def build_plan(pool, targets, classes, owned_playlists, options=None, skipped=No
     for target in targets:
         target_by_id[target["id"]] = target
         fam_counts, sub_counts, classified = Counter(), Counter(), 0
+        # « Divers » et « À trier » regroupent des restes : un artiste qui s'y trouve n'y attire
+        # pas ses nouveaux titres, ils suivent leur genre.
+        leftovers = (genres.playlist_scope(target["name"]) or ("",))[0] in ("misc", "none")
         for track in target["tracks"]:
             in_targets.add(track["id"])
-            if track.get("artists"):
+            if track.get("artists") and not leftovers:
                 presence[artist_key(track["artists"][0])][target["id"]] += 1
             cls, _, _ = track_class(track, classes)
             if cls:
@@ -162,12 +179,17 @@ def build_plan(pool, targets, classes, owned_playlists, options=None, skipped=No
     assigned = {}          # index du titre -> clé de destination
     buckets = defaultdict(list)
     already_sorted = 0
+    removed_since = 0
     unclassified = 0
 
     for track in pool:
         if skip_sorted and track["id"] in in_targets:
             already_sorted += 1
             continue
+        if skip_sorted and track["id"] in remembered:
+            removed_since += 1
+            if not retake_removed:
+                continue
         cls, artist_name, is_primary = track_class(track, classes)
         artists = track.get("artists") or ()
         primary = artist_key(artists[0]) if artists else None
@@ -256,6 +278,17 @@ def build_plan(pool, targets, classes, owned_playlists, options=None, skipped=No
         fam = ident if kind == "fam" else genres.SUBGENRES[ident][0]
         return (1, genres.FAMILY_ORDER.index(fam), 0 if kind == "sub" else 1, -len(buckets[key]))
 
+    # --- Un groupe qui porte le nom d'une playlist cochée la complète (« Divers », « À trier »,
+    #     le reste d'une famille) au lieu d'en créer une deuxième du même nom
+    target_by_name = {}
+    for target in targets:
+        target_by_name.setdefault((target.get("name") or "").strip().casefold(), target)
+    for key in list(buckets):
+        same = target_by_name.get(bucket_name(key).strip().casefold())
+        if same:
+            for index in buckets.pop(key):
+                assigned[index] = "t:" + same["id"]
+
     # --- Destinations
     target_ids = {t["id"] for t in targets}
     owned_by_name = {}
@@ -303,6 +336,8 @@ def build_plan(pool, targets, classes, owned_playlists, options=None, skipped=No
     summary = {
         "source_total": len(pool),
         "already_sorted": already_sorted,
+        "removed_since": removed_since,
+        "retake_removed": retake_removed,
         "to_sort": to_sort,
         "unclassified": unclassified,
         "skipped": dict(skipped or {}),

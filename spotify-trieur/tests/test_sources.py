@@ -393,7 +393,57 @@ class MusicBrainzBatches(MusicBrainzCase):
         self.assertGreater(len(batches), 2)
 
 
+class HeldLock(object):
+    """Remplace le verrou d'écriture d'une mémoire : le premier qui le demande attend le feu vert.
+
+    Sert à rejouer à coup sûr le croisement de deux enregistrements : le premier est retenu
+    juste avant d'écrire, pendant qu'un second, plus récent, passe en entier.
+    """
+
+    def __init__(self):
+        import threading
+        self.lock = threading.Lock()
+        self.waiting = threading.Event()        # le premier enregistrement est arrivé au verrou
+        self.go = threading.Event()             # feu vert pour lui
+        self.first = True
+
+    def __enter__(self):
+        held, self.first = self.first, False
+        if held:
+            self.waiting.set()
+            self.go.wait(10)
+        self.lock.acquire()
+
+    def __exit__(self, *exc):
+        self.lock.release()
+
+
+def crossed_saves(test, memory, change):
+    """Deux enregistrements qui se croisent : le premier retenu, le second (après `change`) complet."""
+    import threading
+    memory._writing = gate = HeldLock()
+    first = threading.Thread(target=memory.save)
+    first.start()
+    test.assertTrue(gate.waiting.wait(10))
+    change()
+    memory.save()                               # le plus récent passe en premier
+    gate.go.set()
+    first.join(10)
+    test.assertFalse(first.is_alive())
+
+
 class Cache(unittest.TestCase):
+    def test_crossed_saves_never_leave_an_older_file(self):
+        path = os.path.join(DATA_DIR, "cache-croise.json")
+        cache = app.GenreCache(path)
+        cache.put("a", "Artiste", "dz", [["Pop", 3]])
+        memory_save = cache.save
+        cache.save = lambda: memory_save(force=True)
+        crossed_saves(self, cache, lambda: cache.put("b", "Autre", "dz", [["Rock", 2]]))
+        again = app.GenreCache(path)
+        self.assertTrue(again.has("a", "dz"))
+        self.assertTrue(again.has("b", "dz"))          # le dernier état est bien celui du fichier
+
     def test_cache_remembers_and_forgets_failures(self):
         path = os.path.join(DATA_DIR, "cache-essai.json")
         cache = app.GenreCache(path)
@@ -432,6 +482,103 @@ class Cache(unittest.TestCase):
         again = app.GenreCache(path)
         self.assertTrue(again.has("rien", "mb"))
         self.assertTrue(again.has("homonymes", "mb"))
+
+
+class Memory(unittest.TestCase):
+    """La mémoire de ce qui a déjà été rangé (donnees/rangement.json)."""
+    A, B, C = "A" * 22, "B" * 22, "C" * 22
+
+    def test_remembers_what_was_sorted_and_where(self):
+        path = os.path.join(DATA_DIR, "rangement-essai.json")
+        memory = app.SortMemory(path)
+        self.assertFalse(memory.has_playlists())
+        self.assertEqual(memory.summary(), {"selection": None, "dernier": None, "playlists": 0, "titres": 0})
+        memory.note_tracks(self.A, ["t1"])                  # playlist jamais notée : ignoré
+        memory.note_playlist(self.A, "Rap FR", created=True)
+        memory.note_playlist(self.B, "Ma playlist rock")
+        memory.note_tracks(self.A, ["t1", "t2", "", None, 7])
+        memory.note_tracks(self.B, ["t2", "t3"])
+        memory.note_playlist(self.A, "Rap français")        # renommée : toujours créée par l'appli
+        memory.note_run(3, 2)
+        memory.set_selection([self.C, "liked"], [self.A, self.C], [self.B, self.A], True)
+        memory.set_options({"niveau": "simple", "taille_min": "12", "par_artiste": 0})
+        memory.save()
+
+        again = app.SortMemory(path)
+        self.assertTrue(again.knows(self.A) and again.knows(self.B) and not again.knows(self.C))
+        self.assertEqual(again.tracks_in([self.A]), {"t1", "t2"})
+        self.assertEqual(again.tracks_in([self.A, self.B, self.C]), {"t1", "t2", "t3"})
+        self.assertEqual(again.tracks_in([]), set())
+        state = again.summary()
+        self.assertEqual((state["playlists"], state["titres"]), (2, 3))
+        self.assertEqual((state["dernier"]["ajoutes"], state["dernier"]["playlists"]), (3, 2))
+        # une playlist ne peut pas être à la fois à trier, à compléter et mise de côté
+        self.assertEqual(state["selection"], {
+            "sources": [self.C, "liked"], "cibles": [self.A], "exclues": [self.B], "detail": True,
+            "opts": {"niveau": "simple", "taille_min": 12, "par_artiste": False, "ignorer_tries": True}})
+        self.assertEqual(again._playlists[self.A]["n"], "Rap français")
+        self.assertTrue(again._playlists[self.A]["c"])
+        self.assertFalse(again._playlists[self.B]["c"])
+
+        # une playlist supprimée sur Spotify est oubliée, avec ce qui y avait été rangé
+        again.keep_only([self.B, self.C])
+        again.save()
+        last = app.SortMemory(path)
+        self.assertEqual(last.tracks_in([self.A, self.B]), {"t2", "t3"})
+        self.assertEqual(last.summary()["playlists"], 1)
+
+    def test_nothing_to_save_writes_nothing(self):
+        path = os.path.join(DATA_DIR, "rangement-vide.json")
+        memory = app.SortMemory(path)
+        memory.save()
+        self.assertFalse(os.path.exists(path))
+        memory.set_options({"niveau": "simple"})            # pas encore de sélection : rien à retenir
+        memory.save()
+        self.assertFalse(os.path.exists(path))
+
+    def test_damaged_file_starts_from_nothing_without_failing(self):
+        path = os.path.join(DATA_DIR, "rangement-abime.json")
+        for content in ("", "{", "[1, 2]", "null", '{"version": 2, "playlists": {"x": {}}}',
+                        '{"version": 1, "playlists": [], "titres": 3, "selection": 4, "dernier": []}',
+                        '{"version": 1, "playlists": {"%s": 5, "%s": {"n": 3}}, "titres": {"%s": "abc", "%s": [1, "t1"]},'
+                        ' "dernier": {"t": "hier"}, "selection": {"sources": "liked", "opts": []}}'
+                        % (self.A, self.B, self.B, self.A)):
+            with open(path, "w", encoding="utf-8") as handle:
+                handle.write(content)
+            memory = app.SortMemory(path)
+            self.assertIsNone(memory.summary()["dernier"], content)
+            self.assertEqual(memory.tracks_in([self.A, self.B]), set(), content)
+            memory.note_playlist(self.A, "Rap FR")
+            memory.note_tracks(self.A, ["t1"])
+            memory.save()
+            self.assertEqual(app.SortMemory(path).tracks_in([self.A]), {"t1"}, content)
+
+    def test_saving_from_several_threads_keeps_a_readable_file(self):
+        import threading
+        path = os.path.join(DATA_DIR, "rangement-ensemble.json")
+        memory = app.SortMemory(path)
+        memory.note_playlist(self.A, "Rap FR")
+
+        def work(number):
+            for index in range(40):
+                memory.note_tracks(self.A, ["t%d-%d" % (number, index)])
+                memory.save()
+
+        threads = [threading.Thread(target=work, args=(n,)) for n in range(6)]
+        for thread in threads:
+            thread.start()
+        for thread in threads:
+            thread.join()
+        memory.save()
+        self.assertEqual(len(app.SortMemory(path).tracks_in([self.A])), 240)
+
+    def test_crossed_saves_never_leave_an_older_file(self):
+        path = os.path.join(DATA_DIR, "rangement-croise.json")
+        memory = app.SortMemory(path)
+        memory.note_playlist(self.A, "Rap FR")
+        memory.note_tracks(self.A, ["t1"])
+        crossed_saves(self, memory, lambda: memory.note_tracks(self.A, ["t2"]))
+        self.assertEqual(app.SortMemory(path).tracks_in([self.A]), {"t1", "t2"})
 
 
 if __name__ == "__main__":

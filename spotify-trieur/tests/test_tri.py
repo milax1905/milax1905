@@ -36,6 +36,8 @@ CLASSES = {
     "id-Miles": cls("jazz", "jazz"),
     "id-Metallica": cls("metal"), "id-Slipknot": cls("metal"), "id-Nirvana": cls("rock", "rock_alt"),
     "id-Mystere": cls(None),
+    "id-Mozart": cls("classique"), "id-Queen": cls("rock", "rock_classique"),
+    "id-BB King": cls("jazz", "blues"), "id-Aretha": cls("rnb", "soul"), "id-Usher": cls("rnb", "rnb"),
 }
 
 
@@ -184,6 +186,85 @@ class ExistingPlaylists(unittest.TestCase):
         self.assertTrue(destination(plan, "Divers")["existing"])
         self.assertEqual(destination(plan, "À trier (non classé)")["playlist_id"], "TRI")
         self.assertFalse(destination(plan, "Rap FR")["existing"])
+
+
+class LaterRuns(unittest.TestCase):
+    """Relancer l'appli plus tard : ce qui est rangé ne bouge pas, seuls les nouveaux titres sont proposés."""
+
+    def setUp(self):
+        self.rap_fr = {"id": "RAPFR", "name": "Rap FR", "url": "",
+                       "tracks": [track("Ninho") for _ in range(4)] + [track("Jul") for _ in range(3)]}
+
+    def test_track_removed_by_hand_is_not_proposed_again(self):
+        still_there, removed, new = self.rap_fr["tracks"][0], track("Jul"), track("SCH")
+        pool = [still_there, removed, new]
+        plan = tri.build_plan(pool, [self.rap_fr], CLASSES, [], {"min_size": 1}, remembered={removed["id"]})
+        summary = plan["summary"]
+        self.assertEqual((summary["already_sorted"], summary["removed_since"], summary["to_sort"]), (1, 1, 1))
+        self.assertEqual(names_in(plan, "Rap FR"), ["SCH"])
+        # sur demande, les titres retirés sont proposés de nouveau
+        again = tri.build_plan(pool, [self.rap_fr], CLASSES, [], {"min_size": 1, "retake_removed": True},
+                               remembered={removed["id"]})
+        self.assertEqual((again["summary"]["removed_since"], again["summary"]["to_sort"]), (1, 2))
+        self.assertTrue(again["summary"]["retake_removed"])
+        self.assertEqual(names_in(again, "Rap FR"), ["Jul", "SCH"])
+
+    def test_sorting_everything_again_forgets_what_was_remembered(self):
+        removed = track("Jul")
+        pool = [self.rap_fr["tracks"][0], removed, track("SCH")]
+        plan = tri.build_plan(pool, [self.rap_fr], CLASSES, [], {"min_size": 1, "skip_sorted": False},
+                              remembered={removed["id"]})
+        self.assertEqual((plan["summary"]["removed_since"], plan["summary"]["to_sort"]), (0, 3))
+
+    def test_leftover_groups_complete_the_ticked_playlists_of_the_same_name(self):
+        misc = {"id": "DIV", "name": "Divers", "url": "", "tracks": [track("Miles") for _ in range(2)]}
+        unknown = {"id": "TRI", "name": "À trier (non classé)", "url": "", "tracks": [track("Mystere")]}
+        rest = {"id": "RESTE", "name": "rap (autres)", "url": "", "tracks": [track("Inconnu du rap")]}
+        pool = [track("Charlotte"), track("Mystere"), track("Inconnu du rap"), track("Drake")]
+        plan = tri.build_plan(pool, [self.rap_fr, misc, unknown, rest], CLASSES, [],
+                              {"min_size": 3, "by_artist": False})
+        self.assertEqual([d["name"] for d in plan["destinations"]],
+                         ["Rap FR", "Divers", "À trier (non classé)", "rap (autres)"])
+        # un seul titre de techno : trop peu pour une playlist, il rejoint le « Divers » qui existe
+        self.assertEqual(names_in(plan, "Divers"), ["Charlotte"])
+        self.assertEqual(names_in(plan, "À trier (non classé)"), ["Mystere"])
+        # le rap sans sous-genre, et le rap US trop petit pour sa playlist, vont au reste du rap
+        self.assertEqual(names_in(plan, "rap (autres)"), ["Drake", "Inconnu du rap"])
+        self.assertTrue(all(d["target"] for d in plan["destinations"]))
+
+    def test_leftover_playlists_do_not_attract_an_artist(self):
+        misc = {"id": "DIV", "name": "Divers", "url": "", "tracks": [track("Miles") for _ in range(3)]}
+        unknown = {"id": "TRI", "name": "À trier (non classé)", "url": "",
+                   "tracks": [track("Drake") for _ in range(2)]}     # rangé là avant qu'on connaisse son genre
+        jazz = {"id": "JAZZ", "name": "Jazz / Blues", "url": "", "tracks": [track("BB King")]}
+        plan = tri.build_plan([track("Miles"), track("Drake")], [misc, unknown, jazz], CLASSES, [], {"min_size": 1})
+        self.assertEqual(names_in(plan, "Jazz / Blues"), ["Miles"])
+        self.assertEqual(names_in(plan, "Rap US"), ["Drake"])
+        self.assertEqual(names_in(plan, "Divers"), [])
+
+    def test_names_given_by_the_app_are_read_exactly(self):
+        # « Rock classique » n'est pas de la musique classique ; « Jazz / Blues » et « R&B / Soul »
+        # sont des familles entières, pas seulement le dernier mot de leur nom
+        classic_rock = {"id": "RC", "name": "Rock classique", "url": "",
+                        "tracks": [track("Queen") for _ in range(8)]}
+        jazz = {"id": "JAZZ", "name": "Jazz / Blues", "url": "", "tracks": [track("BB King")]}
+        soul = {"id": "RNB", "name": "R&B / Soul", "url": "", "tracks": [track("Aretha")]}
+        pool = [track("Mozart"), track("Queen"), track("Miles"), track("Usher")]
+        plan = tri.build_plan(pool, [classic_rock, jazz, soul], CLASSES, [], {"min_size": 1, "by_artist": False})
+        self.assertEqual(names_in(plan, "Rock classique"), ["Queen"])
+        self.assertEqual(destination(plan, "Rock classique")["scope"], "Rock classique")
+        self.assertEqual(names_in(plan, "Jazz / Blues"), ["Miles"])
+        self.assertEqual(destination(plan, "Jazz / Blues")["scope"], "Jazz / Blues")
+        self.assertEqual(names_in(plan, "R&B / Soul"), ["Usher"])
+        self.assertEqual(names_in(plan, "Classique"), ["Mozart"])
+        self.assertFalse(destination(plan, "Classique")["existing"])
+
+    def test_misc_playlist_full_of_one_genre_still_lets_that_genre_get_its_own_playlist(self):
+        misc = {"id": "DIV", "name": "Divers", "url": "", "tracks": [track("Miles") for _ in range(7)]}
+        pool = [track("Miles") for _ in range(4)]
+        plan = tri.build_plan(pool, [misc], CLASSES, [], {"min_size": 3})
+        self.assertEqual(len(destination(plan, "Jazz")["tracks"]), 4)
+        self.assertEqual(destination(plan, "Divers")["scope"], "")
 
 
 class ArtistIndex(unittest.TestCase):

@@ -155,6 +155,7 @@ const $ = (sel, root) => (root || document).querySelector(sel);
 const view = $("#view");
 const fmt = n => (n == null ? "?" : Number(n).toLocaleString("fr-FR"));
 const plural = (n, one, many) => (n > 1 ? many : one);
+const dateFr = t => new Date(t * 1000).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" });
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
 
 // Une image qui ne se charge pas (hors ligne, pochette supprimée) laisse place au carré neutre.
@@ -170,8 +171,9 @@ document.addEventListener("error", e => {
 
 const S = {
   etat: null, playlists: [], likes: null,
-  sources: new Set(), cibles: new Set(), detail: true, filtre: "",
+  sources: new Set(), cibles: new Set(), exclues: new Set(), detail: true, filtre: "",
   opts: { niveau: "detail", taille_min: 8, par_artiste: true, ignorer_tries: true },
+  reprendre: false, memoireLue: false,
   plan: null, dests: [], assign: [], sel: null, coches: new Set(), recherche: "", modifie: false, public: false,
   minuteur: null, ordre: 0,
 };
@@ -180,12 +182,13 @@ try {
   const memo = JSON.parse(localStorage.getItem("trieur") || "{}");
   if (Array.isArray(memo.sources)) S.sources = new Set(memo.sources);
   if (Array.isArray(memo.cibles)) S.cibles = new Set(memo.cibles);
+  if (Array.isArray(memo.exclues)) S.exclues = new Set(memo.exclues);
   if (typeof memo.detail === "boolean") S.detail = memo.detail;
   if (memo.opts) Object.assign(S.opts, memo.opts);
 } catch (e) {}
 function memoriser() {
   try {
-    localStorage.setItem("trieur", JSON.stringify({ sources: [...S.sources], cibles: [...S.cibles], detail: S.detail, opts: S.opts }));
+    localStorage.setItem("trieur", JSON.stringify({ sources: [...S.sources], cibles: [...S.cibles], exclues: [...S.exclues], detail: S.detail, opts: S.opts }));
   } catch (e) {}
 }
 
@@ -243,6 +246,17 @@ async function demarrer() {
   $("#ver").textContent = e.version ? "version " + e.version : "";
   if (!e.configure) return vueConfig();
   if (!e.connecte) return vueConnexion();
+  // La sélection de la dernière fois est gardée par l'appli elle-même (dossier « donnees ») :
+  // on la retrouve même avec un autre navigateur. Lue une seule fois, à l'ouverture de la page.
+  if (!S.memoireLue) {
+    S.memoireLue = true;
+    const sel = e.memoire && e.memoire.selection;
+    if (sel) {
+      S.sources = new Set(sel.sources); S.cibles = new Set(sel.cibles); S.exclues = new Set(sel.exclues);
+      S.detail = !!sel.detail;
+      Object.assign(S.opts, sel.opts);
+    }
+  }
   if (e.tache && !e.tache.termine) return e.tache.type === "analyse" ? vueAnalyse() : vueCreation();
   return vueChoix();
 }
@@ -321,11 +335,22 @@ async function vueChoix(rafraichir) {
   const lisibles = new Set(S.playlists.filter(p => p.readable).map(p => p.id));
   S.sources = new Set([...S.sources].filter(id => id === "liked" || lisibles.has(id)));
   S.cibles = new Set([...S.cibles].filter(id => lisibles.has(id) && !S.sources.has(id)));
+  // Les playlists de genre que l'appli reconnaît (elle les a créées ou remplies) sont cochées
+  // d'office, sauf celles que tu as décochées exprès.
+  const reconnues = S.playlists.filter(p => p.readable && p.genre);
+  for (const p of reconnues) if (!S.sources.has(p.id) && !S.exclues.has(p.id)) S.cibles.add(p.id);
+  const nbReconnues = reconnues.filter(p => S.cibles.has(p.id)).length;
+  const dernier = S.etat.memoire && S.etat.memoire.dernier;
+  const rappel = dernier
+    ? `<div class="notice good"><b>Dernier rangement : le ${esc(dateFr(dernier.t))}.</b> Pour ranger tes nouveautés, lance simplement l'analyse : les titres déjà rangés restent où ils sont, seuls les nouveaux te seront proposés.</div>`
+    : (nbReconnues ? `<div class="notice good"><b>${fmt(nbReconnues)} ${plural(nbReconnues, "playlist de genre reconnue", "playlists de genre reconnues")}</b>, ${plural(nbReconnues, "cochée", "cochées")} dans la colonne de droite. Les titres qui s'y trouvent déjà restent où ils sont : seuls les autres te seront proposés.</div>` : "");
+  const marques = { rangee: "déjà rangée par l'appli", creee: "créée par l'appli", nom: "nom de genre" };
   const autres = S.playlists.filter(p => !p.readable).length;
 
   view.innerHTML = `
     <h1>Que veux-tu trier ?</h1>
     <p class="lead">L'appli lit les titres, cherche le genre de chaque artiste, puis te propose un rangement que tu pourras corriger avant de valider. Rien n'est créé tant que tu n'as pas confirmé.</p>
+    ${rappel}
     <div class="grid2">
       <div class="card">
         <h2>1. Les titres à trier</h2>
@@ -335,7 +360,7 @@ async function vueChoix(rafraichir) {
       </div>
       <div class="card">
         <h2>2. Tes playlists déjà rangées par genre <span class="muted small">(facultatif)</span></h2>
-        <p class="small muted">Coche celles où tu as déjà commencé à trier : l'appli les complétera (même artiste, même genre) au lieu d'en créer d'autres. Ne coche pas les playlists mélangées (soirée, sport…).</p>
+        <p class="small muted">Coche celles où tu as déjà commencé à trier : l'appli les complétera (même artiste, même genre) au lieu d'en créer d'autres, sans toucher aux titres qui y sont déjà. Ne coche pas les playlists mélangées (soirée, sport…).</p>
         <div class="list" id="lcib"></div>
       </div>
     </div>
@@ -355,11 +380,11 @@ async function vueChoix(rafraichir) {
       <button class="btn primary big" id="go">Lancer l'analyse</button>
     </div>`;
 
-  const ligne = (id, nom, total, image, coche, bloque) => `
+  const ligne = (id, nom, total, image, coche, bloque, marque) => `
     <label class="${bloque ? "off" : ""}">
       <input type="checkbox" value="${esc(id)}" ${coche ? "checked" : ""} ${bloque ? "disabled" : ""}>
       ${image ? `<img src="${esc(image)}" alt="" loading="lazy">` : `<span class="noimg"></span>`}
-      <span class="name">${esc(nom)}</span><span class="count">${fmt(total)}</span>
+      <span class="name">${esc(nom)}</span>${marque ? `<span class="tag exist">${esc(marque)}</span>` : ""}<span class="count">${fmt(total)}</span>
     </label>`;
   function dessiner() {
     const q = S.filtre.trim().toLowerCase();
@@ -368,7 +393,7 @@ async function vueChoix(rafraichir) {
     if (S.likes !== null && (!q || "titres likés".includes(q))) src += ligne("liked", "♥ Titres likés", S.likes, null, S.sources.has("liked"), false);
     src += liste.map(p => ligne(p.id, p.name, p.total, p.image, S.sources.has(p.id), false)).join("");
     $("#lsrc").innerHTML = src || `<p class="muted" style="padding:.8rem">Aucune playlist trouvée.</p>`;
-    const cib = S.playlists.filter(p => p.readable).map(p => ligne(p.id, p.name, p.total, p.image, S.cibles.has(p.id), S.sources.has(p.id))).join("");
+    const cib = S.playlists.filter(p => p.readable).map(p => ligne(p.id, p.name, p.total, p.image, S.cibles.has(p.id), S.sources.has(p.id), marques[p.genre])).join("");
     $("#lcib").innerHTML = cib || `<p class="muted" style="padding:.8rem">Aucune playlist.</p>`;
     let total = 0;
     for (const id of S.sources) total += id === "liked" ? (S.likes || 0) : ((S.playlists.find(p => p.id === id) || {}).total || 0);
@@ -384,7 +409,8 @@ async function vueChoix(rafraichir) {
   };
   $("#lcib").onchange = ev => {
     const id = ev.target.value;
-    if (ev.target.checked) S.cibles.add(id); else S.cibles.delete(id);
+    if (ev.target.checked) { S.cibles.add(id); S.exclues.delete(id); }
+    else { S.cibles.delete(id); if (reconnues.some(p => p.id === id)) S.exclues.add(id); }
     memoriser(); dessiner();
   };
   $("#detail").onchange = ev => { S.detail = ev.target.checked; memoriser(); };
@@ -392,7 +418,8 @@ async function vueChoix(rafraichir) {
   if ($("#revoir")) $("#revoir").onclick = () => chargerPlan();
   $("#go").onclick = async () => {
     try {
-      await api("/api/analyser", { sources: [...S.sources], cibles: [...S.cibles], detail: S.detail });
+      await api("/api/analyser", { sources: [...S.sources], cibles: [...S.cibles], exclues: [...S.exclues], detail: S.detail });
+      S.reprendre = false;
       vueAnalyse();
     } catch (e) { $("#msg").innerHTML = erreurHtml(e.message); }
   };
@@ -468,13 +495,17 @@ async function chargerPlan() {
   arreterMinuteur();
   etapes(3);
   view.innerHTML = `<div class="card"><p>Préparation de l'aperçu…</p></div>`;
-  try { S.plan = await api("/api/plan", S.opts); }
+  try { S.plan = await api("/api/plan", Object.assign({}, S.opts, { reprendre_retires: S.reprendre })); }
   catch (e) {
     view.innerHTML = erreurHtml(e.message) + `<button class="btn" id="retour">Revenir au choix</button>`;
     $("#retour").onclick = () => vueChoix();
     return;
   }
+  // Les playlists qui reçoivent des titres d'abord : avec beaucoup de playlists déjà rangées et
+  // quelques nouveautés, on voit tout de suite où elles vont.
+  const recoit = new Map(S.plan.destinations.map(d => [d.key, d.tracks.length > 0]));
   S.dests = S.plan.destinations.map(d => ({ cle: d.key, nom: d.name, playlist_id: d.playlist_id, existante: d.existing, cible: d.target, genre: d.kind, actuel: d.current_count, portee: d.scope, inclus: true }));
+  S.dests.sort((a, b) => (recoit.get(b.cle) ? 1 : 0) - (recoit.get(a.cle) ? 1 : 0));
   S.assign = new Array(S.plan.tracks.length).fill(null);
   S.plan.destinations.forEach(d => d.tracks.forEach(i => { S.assign[i] = d.key; }));
   S.modifie = false; S.coches = new Set(); S.recherche = "";
@@ -495,21 +526,24 @@ function vueApercu() {
     <h1>Voici le rangement proposé</h1>
     <p class="lead">Vérifie, corrige ce qui ne te plaît pas, puis valide en bas. Clique sur une playlist pour voir ses titres ; tu peux en déplacer, renommer une playlist ou la fusionner avec une autre.</p>
     <div class="stats">
-      <div class="stat"><b>${fmt(r.to_sort)}</b><span>${plural(r.to_sort, "titre à ranger", "titres à ranger")}</span></div>
-      <div class="stat"><b>${fmt(r.already_sorted)}</b><span>déjà dans tes playlists</span></div>
+      <div class="stat"><b>${fmt(r.to_sort)}</b><span>${r.previous_run ? plural(r.to_sort, "nouveau titre à ranger", "nouveaux titres à ranger") : plural(r.to_sort, "titre à ranger", "titres à ranger")}</span></div>
+      <div class="stat"><b>${fmt(r.already_sorted)}</b><span>${plural(r.already_sorted, "déjà rangé, laissé tel quel", "déjà rangés, laissés tels quels")}</span></div>
       <div class="stat"><b>${fmt(r.unclassified)}</b><span>sans genre trouvé</span></div>
       ${ign.doublons ? `<div class="stat"><b>${fmt(ign.doublons)}</b><span>${plural(ign.doublons, "doublon ignoré", "doublons ignorés")}</span></div>` : ""}
       ${ignores ? `<div class="stat"><b>${fmt(ignores)}</b><span>non gérés (fichiers locaux, podcasts)</span></div>` : ""}
     </div>
     ${r.artists_without_detail ? `<div class="notice warn">La recherche des genres précis n'est pas allée au bout : il reste <b>${fmt(r.artists_without_detail)}</b> ${plural(r.artists_without_detail, "artiste", "artistes")} sur ${fmt(r.artists)} à vérifier. En attendant, leurs titres sont rangés d'après leur genre large. Pour compléter, reviens à la sélection et relance l'analyse : ce qui est déjà trouvé est gardé en mémoire.</div>` : ""}
-    ${r.to_sort ? "" : `<div class="notice good"><b>Tout est déjà rangé.</b> Les titres de ta sélection sont déjà dans les playlists que tu as cochées : il n'y a rien à ajouter.</div>`}
+    ${r.removed_since ? (r.retake_removed
+      ? `<div class="notice" id="retires">${plural(r.removed_since, "Le titre que tu avais retiré", `Les <b>${fmt(r.removed_since)}</b> titres que tu avais retirés`)} de tes playlists de genre ${plural(r.removed_since, "est de nouveau proposé", "sont de nouveau proposés")}. <button class="btn small" id="reprendre">Ne pas ${plural(r.removed_since, "le", "les")} reprendre</button></div>`
+      : `<div class="notice" id="retires"><b>${fmt(r.removed_since)}</b> ${plural(r.removed_since, "titre avait déjà été rangé, puis tu l'as retiré", "titres avaient déjà été rangés, puis tu les as retirés")} de tes playlists de genre : l'appli ne ${plural(r.removed_since, "le", "les")} remet pas. <button class="btn small" id="reprendre">${plural(r.removed_since, "Le", "Les")} ranger à nouveau</button></div>`) : ""}
+    ${r.to_sort ? "" : `<div class="notice good"><b>${r.previous_run ? "Rien de nouveau à ranger." : "Tout est déjà rangé."}</b> Tous les titres de ta sélection sont déjà dans tes playlists de genre : il n'y a rien à ajouter.</div>`}
     <div class="card">
       <div class="options">
         <span><span class="small muted">Niveau de détail</span><br>
           <span class="seg" id="niveau"><button data-v="simple" class="${S.opts.niveau === "simple" ? "on" : ""}">Grandes familles</button><button data-v="detail" class="${S.opts.niveau !== "simple" ? "on" : ""}">Détaillé</button></span></span>
         <label>Taille minimum d'une playlist <input type="number" id="tmin" min="1" max="200" value="${esc(S.opts.taille_min)}" style="width:5rem"></label>
         <label><input type="checkbox" id="opart" ${S.opts.par_artiste ? "checked" : ""}> Un artiste déjà rangé garde sa playlist</label>
-        <label><input type="checkbox" id="opign" ${S.opts.ignorer_tries ? "checked" : ""}> Ignorer les titres déjà rangés</label>
+        <label><input type="checkbox" id="opign" ${S.opts.ignorer_tries ? "checked" : ""}> Laisser les titres déjà rangés où ils sont</label>
       </div>
       <p class="small muted" style="margin:.7rem 0 0">Les genres avec moins de titres que la taille minimum sont regroupés dans « Divers ».</p>
     </div>
@@ -529,6 +563,11 @@ function vueApercu() {
   $("#tmin").onchange = ev => changerOption("taille_min", Math.max(1, parseInt(ev.target.value, 10) || 1));
   $("#opart").onchange = ev => changerOption("par_artiste", ev.target.checked);
   $("#opign").onchange = ev => changerOption("ignorer_tries", ev.target.checked);
+  if ($("#reprendre")) $("#reprendre").onclick = () => {
+    if (S.modifie && !confirm("Recalculer le rangement efface tes corrections manuelles. Continuer ?")) return;
+    S.reprendre = !S.reprendre;
+    chargerPlan();
+  };
   $("#pub").onchange = ev => { S.public = ev.target.checked; };
   $("#retour").onclick = () => { if (!S.modifie || confirm("Tes corrections sur cet aperçu seront perdues. Continuer ?")) vueChoix(); };
   $("#valider").onclick = confirmer;
@@ -611,6 +650,7 @@ function dessinerDests() {
   }
   $("#bilan").innerHTML = `<b>${fmt(titres)}</b> ${plural(titres, "titre", "titres")} · <b>${nouvelles}</b> ${plural(nouvelles, "nouvelle playlist", "nouvelles playlists")}${completees ? ` · <b>${completees}</b> ${plural(completees, "complétée", "complétées")}` : ""}`;
   $("#valider").disabled = !titres;
+  $("#valider").textContent = titres && !nouvelles ? "Ajouter aux playlists" : "Créer les playlists";
 }
 
 function dessinerPanneau() {
@@ -703,7 +743,7 @@ function confirmer() {
     <h2>On y va ?</h2>
     <p>L'appli va ajouter <b>${fmt(titres)}</b> ${plural(titres, "titre", "titres")} dans <b>${envoi.length}</b> ${plural(envoi.length, "playlist", "playlists")}${nouvelles ? `, dont <b>${nouvelles}</b> ${plural(nouvelles, "nouvelle", "nouvelles")}` : ""}.</p>
     <p class="small muted">Tes playlists d'origine ne sont pas modifiées et aucun titre n'est supprimé. Les titres déjà présents dans une playlist ne sont pas ajoutés en double. Les nouvelles playlists seront ${S.public ? "publiques" : "privées"}.</p>
-    <div class="row" style="justify-content:flex-end"><button class="btn" id="non">Annuler</button><button class="btn primary" id="oui">Créer les playlists</button></div>`;
+    <div class="row" style="justify-content:flex-end"><button class="btn" id="non">Annuler</button><button class="btn primary" id="oui">${nouvelles ? "Créer les playlists" : "Ajouter aux playlists"}</button></div>`;
   dlg.showModal();
   $("#non").onclick = () => dlg.close();
   $("#oui").onclick = async () => {
@@ -745,7 +785,7 @@ function vueCreation() {
       const ajoutes = (t.resultat || []).reduce((s, x) => s + x.ajoutes, 0);
       $("#titre").textContent = "C'est rangé !";
       $("#sous").textContent = `${fmt(ajoutes)} ${plural(ajoutes, "titre ajouté", "titres ajoutés")} dans ${(t.resultat || []).length} ${plural((t.resultat || []).length, "playlist", "playlists")}. Elles sont dans ta bibliothèque Spotify.`;
-      $("#prog").innerHTML = `<div class="notice good">Tes playlists d'origine n'ont pas été modifiées.</div>` + liste(t.resultat) + pied;
+      $("#prog").innerHTML = `<div class="notice good">Tes playlists d'origine n'ont pas été modifiées.</div>` + liste(t.resultat) + `<p class="small muted" id="prochaine">Quand tu auras de nouveaux titres, relance l'appli et l'analyse : elle ne rangera que ceux-là, sans toucher à ce qui est déjà rangé.</p>` + pied;
     }
     $("#encore").onclick = () => demarrer();
   }

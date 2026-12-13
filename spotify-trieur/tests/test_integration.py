@@ -95,11 +95,14 @@ class Scenario(unittest.TestCase):
 
     def setUp(self):
         self.world = faux_services.World(**self.world_options)
-        self.fake, base = faux_services.start(self.world)
+        self.fake, self.base = faux_services.start(self.world)
         self.data_dir = tempfile.mkdtemp(prefix="trieur-test-")
+        self.start_app()
+
+    def start_app(self):
         port = free_port()
         self.process = subprocess.Popen(
-            [sys.executable, APP], env=faux_services.environment(base, self.data_dir, port),
+            [sys.executable, APP], env=faux_services.environment(self.base, self.data_dir, port),
             stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
         self.client = Client("http://127.0.0.1:%d" % port)
         deadline = time.time() + 15
@@ -112,13 +115,21 @@ class Scenario(unittest.TestCase):
                     raise
                 time.sleep(0.1)
 
-    def tearDown(self):
+    def stop_app(self):
         self.process.terminate()
         try:
             self.process.wait(5)
         except subprocess.TimeoutExpired:
             self.process.kill()
         self.process.stdout.close()
+
+    def restart_app(self):
+        """Ferme l'appli et la relance sur le même dossier de données, comme un autre jour."""
+        self.stop_app()
+        self.start_app()
+
+    def tearDown(self):
+        self.stop_app()
         self.fake.shutdown()
         self.fake.server_close()
         shutil.rmtree(self.data_dir, ignore_errors=True)
@@ -132,9 +143,19 @@ class Scenario(unittest.TestCase):
     def playlist_id(self, name):
         return self.world.find(name)["id"]
 
-    def analyse(self, sources, targets=(), detail=True):
-        status, data = self.client.api("/api/playlists")
+    def genre_playlists(self):
+        """Les playlists de genre que l'appli reconnaît d'elle-même : {nom: raison}."""
+        status, data = self.client.api("/api/playlists?rafraichir=1")
         self.assertEqual(status, 200, data)
+        return {p["name"]: p["genre"] for p in data["playlists"] if p["genre"]}
+
+    def analyse(self, sources, targets=(), detail=True, known=False):
+        """known=True : comme l'interface, coche d'office les playlists de genre reconnues."""
+        status, data = self.client.api("/api/playlists" + ("?rafraichir=1" if known else ""))
+        self.assertEqual(status, 200, data)
+        if known:
+            targets = list(targets) + [p["name"] for p in data["playlists"]
+                                       if p["genre"] and p["name"] not in targets and p["name"] not in sources]
         status, data = self.client.api("/api/analyser", {
             "sources": [s if s == "liked" else self.playlist_id(s) for s in sources],
             "cibles": [self.playlist_id(t) for t in targets], "detail": detail})
@@ -192,6 +213,7 @@ class FullFlow(Scenario):
         plan = self.plan()
         summary = plan["summary"]
         self.assertEqual((summary["artists"], summary["artists_without_detail"]), (artists, 0))
+        self.assertFalse(summary["previous_run"])
         unique = len(world.tracks)
         self.assertEqual(summary["source_total"], unique)
         self.assertEqual(summary["skipped"]["doublons"], 5)
@@ -305,6 +327,192 @@ class FullFlow(Scenario):
         second = sum(1 for _, path in self.world.calls if path.startswith(("/mb/", "/dz/")))
         self.assertEqual(first, second)
         self.assertTrue(os.path.exists(os.path.join(self.data_dir, "cache_genres.json")))
+
+
+class LaterRuns(Scenario):
+    """Relancer l'appli plus tard : ce qui est rangé reste en place, seuls les nouveaux titres sont rangés."""
+
+    def first_run(self):
+        self.connect()
+        self.analyse(["Tout en vrac"], ["Rap FR", "Électro"])
+        plan = self.plan()
+        payload, job = self.apply(plan)
+        return plan, payload
+
+    def test_second_run_sorts_only_the_new_tracks(self):
+        world = self.world
+        plan, payload = self.first_run()
+        filled = {item["nom"] for item in payload} | {"Rap FR", "Électro"}
+
+        # l'appli a noté ce qu'elle a rangé, et le retrouve après avoir été fermée
+        self.restart_app()
+        status, state = self.client.api("/api/etat")
+        memory = state["memoire"]
+        self.assertTrue(state["connecte"])
+        self.assertEqual(memory["dernier"]["ajoutes"], plan["summary"]["to_sort"])
+        self.assertEqual(memory["dernier"]["playlists"], len(payload))
+        self.assertEqual((memory["titres"], memory["playlists"]), (plan["summary"]["source_total"], len(filled)))
+        self.assertEqual(memory["selection"]["sources"], [self.playlist_id("Tout en vrac")])
+        self.assertEqual(set(memory["selection"]["cibles"]), {self.playlist_id("Rap FR"), self.playlist_id("Électro")})
+        self.assertEqual(memory["selection"]["opts"],
+                         {"niveau": "detail", "taille_min": 8, "par_artiste": True, "ignorer_tries": True})
+        # elle reconnaît les playlists qu'elle a remplies, et seulement celles-là
+        flags = self.genre_playlists()
+        self.assertEqual(set(flags), filled)
+        self.assertEqual(set(flags.values()), {"rangee"})
+
+        # de nouveaux titres arrivent dans la playlist en vrac
+        before = {name: world.uris(name) for name in filled}
+        source_before = world.uris("Tout en vrac")
+        ninho = world.new_tracks("Tout en vrac", "Ninho", 3)
+        daft = world.new_tracks("Tout en vrac", "Daft Punk", 2)
+        stranger = world.new_tracks("Tout en vrac", "Artiste Jamais Vu", 1)
+        calls = len(world.mb_calls)
+        job = self.analyse(["Tout en vrac"], known=True)
+        # un seul artiste inconnu à chercher : tout le reste est en mémoire
+        self.assertEqual((job["compteurs"]["dz_total"], job["compteurs"]["mb_total"]), (1, 1))
+        self.assertLess(len(world.mb_calls) - calls, 6)
+        again = self.plan()
+        summary = again["summary"]
+        self.assertTrue(summary["previous_run"])
+        self.assertEqual((summary["to_sort"], summary["removed_since"]), (6, 0))
+        self.assertEqual(summary["already_sorted"], plan["summary"]["source_total"])
+        proposed = {d["name"]: d for d in again["destinations"] if d["tracks"]}
+        self.assertEqual({name: len(d["tracks"]) for name, d in proposed.items()},
+                         {"Rap FR": 3, "Électro": 2, "À trier (non classé)": 1})
+        self.assertTrue(proposed["Rap FR"]["target"] and proposed["Électro"]["target"])
+        self.assertFalse(proposed["À trier (non classé)"]["existing"])
+
+        payload, job = self.apply(again)
+        self.assertEqual(sum(r["ajoutes"] for r in job["resultat"]), 6)
+        # ce qui était rangé n'a pas bougé : mêmes titres, même ordre ; les nouveaux sont à la suite
+        for name, uris in before.items():
+            self.assertEqual(world.uris(name)[:len(uris)], uris, name)
+        self.assertEqual(world.uris("Rap FR")[len(before["Rap FR"]):], ["spotify:track:" + t for t in ninho])
+        self.assertEqual(world.uris("Électro")[len(before["Électro"]):], ["spotify:track:" + t for t in daft])
+        self.assertEqual(world.uris("À trier (non classé)"), ["spotify:track:" + t for t in stranger])
+        self.assertEqual(world.uris("Tout en vrac")[:len(source_before)], source_before)
+        for playlist in world.playlists.values():
+            if playlist["name"] != "Tout en vrac":
+                uris = world.uris(playlist["name"])
+                self.assertEqual(len(uris), len(set(uris)), playlist["name"])
+
+        # troisième passage : un autre titre sans genre rejoint la playlist « À trier » qui existe
+        more = world.new_tracks("Tout en vrac", "Autre Inconnu", 1)
+        self.analyse(["Tout en vrac"], known=True)
+        third = self.plan()
+        self.assertEqual(third["summary"]["to_sort"], 1)
+        self.assertEqual([(d["name"], d["target"], len(d["tracks"])) for d in third["destinations"] if d["tracks"]],
+                         [("À trier (non classé)", True, 1)])
+        self.apply(third)
+        self.assertEqual(world.uris("À trier (non classé)"), ["spotify:track:" + t for t in stranger + more])
+        # et quand il n'y a rien de nouveau, il n'y a rien à faire
+        self.analyse(["Tout en vrac"], known=True)
+        self.assertEqual(self.plan()["summary"]["to_sort"], 0)
+
+    def test_tracks_taken_out_by_hand_are_not_put_back(self):
+        world = self.world
+        own = world.uris("Rap FR")[0].split(":")[-1]       # rangé à la main avant le premier passage
+        self.first_run()
+        sorted_by_app = world.uris("Rap US")[0].split(":")[-1]
+        moved = world.uris("Metal")[0].split(":")[-1]
+        # l'utilisateur retire deux titres de ses playlists de genre et en déplace un troisième
+        world.remove_track("Rap US", sorted_by_app)
+        world.remove_track("Rap FR", own)
+        world.remove_track("Metal", moved)
+        world.find("Rap UK")["entries"].append({"kind": "track", "id": moved})
+        self.analyse(["Tout en vrac"], known=True)
+        plan = self.plan()
+        self.assertEqual((plan["summary"]["to_sort"], plan["summary"]["removed_since"]), (0, 2))
+        # sur demande, les titres retirés sont proposés de nouveau, dans leur playlist
+        again = self.plan(reprendre_retires=True)
+        self.assertEqual((again["summary"]["to_sort"], again["summary"]["removed_since"]), (2, 2))
+        back = {again["tracks"][i]["u"].split(":")[-1]: d["name"] for d in again["destinations"] for i in d["tracks"]}
+        self.assertEqual(back, {sorted_by_app: "Rap US", own: "Rap FR"})
+        # sans cette demande, rien n'est remis, même en triant tout le reste
+        new = world.new_tracks("Tout en vrac", "Drake", 1)
+        self.analyse(["Tout en vrac"], known=True)
+        plan = self.plan()
+        self.assertEqual((plan["summary"]["to_sort"], plan["summary"]["removed_since"]), (1, 2))
+        self.apply(plan)
+        self.assertNotIn("spotify:track:" + sorted_by_app, world.uris("Rap US"))
+        self.assertNotIn("spotify:track:" + own, world.uris("Rap FR"))
+        self.assertIn("spotify:track:" + new[0], world.uris("Rap US"))
+        self.assertEqual(world.uris("Metal").count("spotify:track:" + moved), 0)
+
+    def test_deleted_playlist_is_sorted_again(self):
+        world = self.world
+        plan, payload = self.first_run()
+        status, state = self.client.api("/api/etat")
+        known = state["memoire"]["playlists"]
+        jazz = world.uris("Jazz")
+        world.delete_playlist("Jazz")
+        self.assertNotIn("Jazz", self.genre_playlists())
+        self.analyse(["Tout en vrac"], known=True)
+        again = self.plan()
+        self.assertEqual(again["summary"]["to_sort"], len(jazz))
+        proposed = [d for d in again["destinations"] if d["tracks"]]
+        self.assertEqual([(d["name"], d["existing"]) for d in proposed], [("Jazz", False)])
+        self.apply(again)
+        self.assertEqual(sorted(world.uris("Jazz")), sorted(jazz))
+        status, state = self.client.api("/api/etat")
+        self.assertEqual(state["memoire"]["playlists"], known)     # l'ancienne est oubliée, la nouvelle notée
+
+    def test_playlists_made_by_an_older_version_are_recognised(self):
+        # Un tri fait avec une version qui ne notait rien : les playlists existent sur le compte,
+        # mais l'appli n'a aucune mémoire. Elle les reconnaît à leur description, sinon à leur nom.
+        world = self.world
+        drake = world.by_artist["Drake"]
+        made = world._add_playlist("Rap US", faux_services.ME, drake[:20])
+        renamed = world._add_playlist("Mes sons qui bougent", faux_services.ME, world.by_artist["Metallica"][:20])
+        for playlist_id in (made, renamed):
+            world.playlists[playlist_id]["description"] = "Playlist rangée par genre avec le Trieur Spotify."
+        world._add_playlist("divers", faux_services.ME, world.by_artist["Hans Zimmer"][:3])
+        self.connect()
+        self.assertEqual(self.genre_playlists(), {
+            "Rap US": "creee", "Mes sons qui bougent": "creee", "divers": "nom", "Rap FR": "nom", "Électro": "nom"})
+        self.analyse(["Tout en vrac"], known=True)
+        plan = self.plan()
+        sorted_before = set(world.uris("Rap US") + world.uris("Mes sons qui bougent") + world.uris("divers")
+                            + world.uris("Rap FR") + world.uris("Électro"))
+        self.assertEqual(plan["summary"]["already_sorted"], len(sorted_before))
+        proposed = {d["name"]: d for d in plan["destinations"] if d["tracks"]}
+        self.assertEqual(len(proposed["Rap US"]["tracks"]), 240 - 20)
+        self.assertTrue(proposed["Rap US"]["target"])
+        # la playlist renommée est reconnue par son contenu : le reste du metal la rejoint
+        self.assertEqual(len(proposed["Mes sons qui bougent"]["tracks"]), 60 - 20)
+        self.assertNotIn("Metal", proposed)
+        self.apply(plan)
+        # désormais l'appli a sa propre mémoire : elle ne se fie plus aux noms
+        flags = self.genre_playlists()
+        self.assertEqual(set(flags.values()), {"rangee"})
+        self.assertIn("Mes sons qui bougent", flags)
+        world._add_playlist("Jeunesse", faux_services.ME, [])
+        self.assertNotIn("Jeunesse", self.genre_playlists())
+
+    def test_without_descriptions_the_names_are_enough(self):
+        world = self.world
+        world.no_description = True
+        made = world._add_playlist("Rap US", faux_services.ME, world.by_artist["Drake"][:20])
+        world.playlists[made]["description"] = "Playlist rangée par genre avec le Trieur Spotify."
+        self.connect()
+        self.assertEqual(self.genre_playlists(), {"Rap US": "nom", "Rap FR": "nom", "Électro": "nom"})
+
+    def test_choices_are_remembered(self):
+        self.connect()
+        soiree = self.playlist_id("Soirée 🔥")
+        status, data = self.client.api("/api/analyser", {
+            "sources": ["liked"], "cibles": [self.playlist_id("Rap FR")], "exclues": [soiree, "liked", 12],
+            "detail": False})
+        self.assertEqual(status, 200, data)
+        self.client.wait_job()
+        self.plan(niveau="simple", taille_min=5, par_artiste=False)
+        self.restart_app()
+        status, state = self.client.api("/api/etat")
+        self.assertEqual(state["memoire"]["selection"], {
+            "sources": ["liked"], "cibles": [self.playlist_id("Rap FR")], "exclues": [soiree], "detail": False,
+            "opts": {"niveau": "simple", "taille_min": 5, "par_artiste": False, "ignorer_tries": True}})
+        self.assertIsNone(state["memoire"]["dernier"])      # rien n'a encore été rangé
 
 
 class Safety(Scenario):

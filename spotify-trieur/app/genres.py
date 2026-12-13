@@ -196,7 +196,7 @@ _RULES = [
         "progressive rock", "prog rock", "psychedelic rock", "glam rock", "southern rock",
         "arena rock", "krautrock", "art rock", "roots rock", "heartland rock", "surf rock",
         "british invasion", "symphonic rock", "space rock", "acid rock", "yacht rock",
-        "album rock", "merseybeat", "funk rock",
+        "album rock", "merseybeat", "funk rock", "rock classique",
     ]),
     ("rock", "rock_alt", 1.0, 0, [
         "alternative rock", "alt rock", "indie rock", "post punk", "new wave", "shoegaze",
@@ -281,14 +281,14 @@ _RULES = [
     ("monde", "bresil", 1.0, 0, [
         "musique bresilienne", "brazilian", "samba", "bossa nova", "mpb", "sertanejo", "forro",
         "pagode", "funk carioca", "baile funk", "brazilian funk", "funk brasileiro",
-        "funk mandelao", "axe",
+        "funk mandelao", "axe", "bresil", "bresilien", "bresilienne", "brasil",
     ]),
     ("monde", "inde", 1.0, 0, [
         "musique indienne", "bollywood", "indian", "filmi", "bhangra", "desi", "punjabi",
     ]),
     ("monde", None, 1.0, 0, [
         "world music", "worldbeat", "musique traditionnelle", "celtic", "fado", "greek",
-        "balkan", "klezmer", "polka",
+        "balkan", "klezmer", "polka", "musique du monde", "musiques du monde",
     ]),
     ("monde", None, 0.8, 1, ["world", "traditional", "folklore"]),
     # --- Jazz / Blues
@@ -662,6 +662,32 @@ def classify_artist(name, mb_candidates=None, deezer_genres=None, titles=None, i
         "tags": tags,
         "source": " + ".join(sources) if sources else None,
     }
+
+
+def _playlist_names():
+    names = {}
+    for fam in FAMILIES:
+        names[normalize(family_name(fam))] = ("fam", fam)
+        names[normalize(leftover_name(fam))] = ("fam", fam)
+    for sub in SUBGENRES:
+        names[normalize(subgenre_name(sub))] = ("sub", sub)
+    names[normalize(MISC_NAME)] = ("misc", "")
+    names[normalize(UNCLASSIFIED_NAME)] = ("none", "")
+    return names
+
+
+_PLAYLIST_NAMES = _playlist_names()
+
+
+def playlist_scope(name):
+    """Si `name` est un nom de playlist que l'appli donne elle-même, dit ce qu'elle contient.
+
+    Renvoie ("fam", famille), ("sub", sous-genre), ("misc", "") pour « Divers »,
+    ("none", "") pour les titres sans genre, ou None pour tout autre nom. Les noms à
+    plusieurs genres (« Jazz / Blues », « R&B / Soul ») et « Rock classique » ne se devinent
+    pas mot par mot : c'est le nom entier qui compte.
+    """
+    return _PLAYLIST_NAMES.get(normalize(name))
 
 
 def classify_text(text):

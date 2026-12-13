@@ -14,6 +14,7 @@ if sys.version_info < (3, 8):
 
 import base64
 import hashlib
+import html
 import http.client
 import json
 import os
@@ -41,7 +42,7 @@ sys.path.insert(0, APP_DIR)
 import genres  # noqa: E402
 import tri  # noqa: E402
 
-VERSION = "1.1"
+VERSION = "1.2"
 
 # --- Adresses des services (modifiables par variables d'environnement pour les tests)
 SPOTIFY_API = os.environ.get("TRIEUR_SPOTIFY_API", "https://api.spotify.com/v1").rstrip("/")
@@ -59,6 +60,7 @@ SCOPES = ("playlist-read-private playlist-read-collaborative "
           "playlist-modify-private playlist-modify-public user-library-read")
 USER_AGENT = "TrieurSpotify/%s (application personnelle de tri de playlists)" % VERSION
 PLAYLIST_DESCRIPTION = "Playlist rangée par genre avec le Trieur Spotify."
+PLAYLIST_MARK = "trieur spotify"     # ce qui, dans la description, fait reconnaître une playlist de l'appli
 LIKED = "liked"
 DAY = 86400
 
@@ -499,6 +501,8 @@ class Spotify(object):
                 "owner_id": owner.get("id") or "",
                 "owner_name": owner.get("display_name") or owner.get("id") or "",
                 "collaborative": bool(item.get("collaborative")),
+                # Spotify renvoie la description avec ses caractères spéciaux encodés (&amp;, &#x27;...)
+                "description": html.unescape(str(item.get("description") or "")).strip(),
                 "total": counts.get("total") if isinstance(counts.get("total"), int) else None,
                 "image": images[-1]["url"] if images else None,
                 "url": (item.get("external_urls") or {}).get("spotify")
@@ -1183,6 +1187,7 @@ class GenreCache(object):
         if not isinstance(self._artists, dict):
             self._artists = {}
         self._dirty = 0
+        self._writing = threading.Lock()     # un seul enregistrement à la fois (même fichier temporaire)
 
     def _fresh(self, entry, field):
         value = entry.get(field)
@@ -1217,14 +1222,173 @@ class GenreCache(object):
         with self._lock:
             if not self._dirty or (not force and self._dirty < 25):
                 return
-            snapshot = json.loads(json.dumps(self._artists))
-            self._dirty = 0
-        try:
-            write_json(self._path, {"version": 1, "artistes": snapshot})
-        except OSError as error:
-            log("cache non enregistré : %s" % error)
+        # La copie est prise une fois son tour venu : ainsi, quand deux enregistrements se
+        # croisent, ce n'est jamais le plus ancien qui est écrit en dernier.
+        with self._writing:
             with self._lock:
-                self._dirty += 1
+                if not self._dirty:
+                    return
+                snapshot = json.loads(json.dumps(self._artists))
+                self._dirty = 0
+            try:
+                write_json(self._path, {"version": 1, "artistes": snapshot})
+            except OSError as error:
+                log("cache non enregistré : %s" % error)
+                with self._lock:
+                    self._dirty += 1
+
+
+class SortMemory(object):
+    """Ce que l'appli a déjà rangé, gardé sur le disque (donnees/rangement.json).
+
+    Sert aux passages suivants : un titre déjà rangé dans une playlist de genre n'est plus
+    proposé, même si on l'en a retiré à la main depuis ; seuls les nouveaux titres le sont.
+    On y garde aussi la dernière sélection (playlists cochées, réglages) pour la retrouver
+    au lancement suivant, quel que soit le navigateur.
+    """
+
+    def __init__(self, path):
+        self._path = path
+        self._lock = threading.Lock()
+        self._writing = threading.Lock()
+        self._dirty = False
+        self._playlists = {}        # id de playlist -> {"n": nom, "c": créée par l'appli, "t": date}
+        self._tracks = {}           # id de playlist -> identifiants des titres qui y ont été rangés
+        self._last = None           # dernier rangement : {"t": date, "ajoutes": n, "playlists": n}
+        data = read_json(path, {})
+        if not isinstance(data, dict) or data.get("version") != 1:
+            data = {}
+        self._selection = self._clean_selection(data.get("selection"))
+        playlists = data.get("playlists")
+        for playlist_id, info in (playlists.items() if isinstance(playlists, dict) else ()):
+            if isinstance(playlist_id, str) and isinstance(info, dict):
+                self._playlists[playlist_id] = {"n": str(info.get("n") or ""), "c": bool(info.get("c")),
+                                                "t": _int(info.get("t"))}
+        tracks = data.get("titres")
+        for playlist_id, ids in (tracks.items() if isinstance(tracks, dict) else ()):
+            if playlist_id in self._playlists and isinstance(ids, list):
+                self._tracks[playlist_id] = {i for i in ids if isinstance(i, str)}
+        last = data.get("dernier")
+        if isinstance(last, dict) and _int(last.get("t")) > 0:
+            self._last = {"t": _int(last.get("t")), "ajoutes": max(0, _int(last.get("ajoutes"))),
+                          "playlists": max(0, _int(last.get("playlists")))}
+
+    @staticmethod
+    def _clean_options(value):
+        value = value if isinstance(value, dict) else {}
+        size = _int(value.get("taille_min")) or 8
+        return {"niveau": "simple" if value.get("niveau") == "simple" else "detail",
+                "taille_min": max(1, min(500, size)),
+                "par_artiste": bool(value.get("par_artiste", True)),
+                "ignorer_tries": bool(value.get("ignorer_tries", True))}
+
+    @classmethod
+    def _clean_selection(cls, value):
+        if not isinstance(value, dict):
+            return None
+        sources = _clean_ids(value.get("sources"))
+        targets = [t for t in _clean_ids(value.get("cibles"), allow_liked=False) if t not in sources]
+        return {"sources": sources, "cibles": targets,
+                "exclues": [t for t in _clean_ids(value.get("exclues"), allow_liked=False) if t not in targets],
+                "detail": bool(value.get("detail", True)),
+                "opts": cls._clean_options(value.get("opts"))}
+
+    # --- la dernière sélection
+    def set_selection(self, sources, targets, excluded, detail):
+        with self._lock:
+            options = (self._selection or {}).get("opts")
+            self._selection = self._clean_selection({"sources": list(sources), "cibles": list(targets),
+                                                     "exclues": list(excluded), "detail": detail,
+                                                     "opts": options})
+            self._dirty = True
+
+    def set_options(self, options):
+        with self._lock:
+            if self._selection is None:
+                return
+            cleaned = self._clean_options(options)
+            if cleaned != self._selection["opts"]:
+                self._selection["opts"] = cleaned
+                self._dirty = True
+
+    # --- ce qui a été rangé
+    def has_playlists(self):
+        with self._lock:
+            return bool(self._playlists)
+
+    def knows(self, playlist_id):
+        with self._lock:
+            return playlist_id in self._playlists
+
+    def note_playlist(self, playlist_id, name, created=False):
+        with self._lock:
+            entry = self._playlists.get(playlist_id)
+            if entry is None:
+                entry = self._playlists[playlist_id] = {"n": "", "c": False, "t": int(time.time())}
+            entry["n"] = str(name or "")
+            entry["c"] = entry["c"] or bool(created)
+            self._tracks.setdefault(playlist_id, set())
+            self._dirty = True
+
+    def note_tracks(self, playlist_id, track_ids):
+        with self._lock:
+            if playlist_id not in self._playlists:
+                return
+            known = self._tracks.setdefault(playlist_id, set())
+            before = len(known)
+            known.update(i for i in track_ids if isinstance(i, str) and i)
+            if len(known) != before:
+                self._dirty = True
+
+    def tracks_in(self, playlist_ids):
+        """Titres déjà rangés par l'appli dans l'une de ces playlists."""
+        with self._lock:
+            found = set()
+            for playlist_id in playlist_ids:
+                found |= self._tracks.get(playlist_id, set())
+            return found
+
+    def keep_only(self, playlist_ids):
+        """Oublie les playlists qui n'existent plus sur le compte, et ce qui y avait été rangé."""
+        kept = set(playlist_ids)
+        with self._lock:
+            for playlist_id in [p for p in self._playlists if p not in kept]:
+                del self._playlists[playlist_id]
+                self._tracks.pop(playlist_id, None)
+                self._dirty = True
+
+    def note_run(self, added, playlists):
+        with self._lock:
+            self._last = {"t": int(time.time()), "ajoutes": int(added), "playlists": int(playlists)}
+            self._dirty = True
+
+    def summary(self):
+        with self._lock:
+            titles = set()
+            for ids in self._tracks.values():
+                titles |= ids
+            return {"selection": json.loads(json.dumps(self._selection)),
+                    "dernier": dict(self._last) if self._last else None,
+                    "playlists": len(self._playlists), "titres": len(titles)}
+
+    def save(self):
+        # Comme pour le cache : la copie est prise une fois son tour venu, pour que le dernier
+        # enregistrement écrit soit toujours le plus récent.
+        with self._writing:
+            with self._lock:
+                if not self._dirty:
+                    return
+                snapshot = {"version": 1, "selection": json.loads(json.dumps(self._selection)),
+                            "playlists": {p: dict(info) for p, info in self._playlists.items()},
+                            "titres": {p: sorted(ids) for p, ids in self._tracks.items()},
+                            "dernier": dict(self._last) if self._last else None}
+                self._dirty = False
+            try:
+                write_json(self._path, snapshot)
+            except OSError as error:
+                log("mémoire du rangement non enregistrée : %s" % error)
+                with self._lock:
+                    self._dirty = True
 
 
 # ---------------------------------------------------------------------------
@@ -1266,6 +1430,7 @@ class App(object):
     def __init__(self):
         self.spotify = Spotify(os.path.join(DATA_DIR, "session.json"))
         self.cache = GenreCache(os.path.join(DATA_DIR, "cache_genres.json"))
+        self.memory = SortMemory(os.path.join(DATA_DIR, "rangement.json"))
         self.deezer = Deezer()
         self.musicbrainz = MusicBrainz()
         self.token = secrets.token_urlsafe(24)
@@ -1285,7 +1450,29 @@ class App(object):
                 item["mine"] = item["owner_id"] == me["id"]
                 item["readable"] = item["mine"] or item["collaborative"]
             self.playlists = items
+        self._mark_genre_playlists(self.playlists)
         return self.playlists
+
+    def _mark_genre_playlists(self, playlists):
+        """Repère les playlists de genre déjà connues : l'interface les coche d'office.
+
+        « rangee » : l'appli y a déjà rangé des titres (c'est noté dans sa mémoire).
+        « creee »  : l'appli l'a créée, peut-être avec une version précédente ou sur un autre
+                     ordinateur : sa description le dit.
+        « nom »    : elle porte un nom de genre que l'appli donne. Ne sert que tant que l'appli
+                     n'a rien noté elle-même (premier passage, ou tri fait avec une ancienne version).
+        """
+        first_time = not self.memory.has_playlists()
+        for item in playlists:
+            reason = None
+            if item.get("readable"):
+                if self.memory.knows(item["id"]):
+                    reason = "rangee"
+                elif item.get("mine") and PLAYLIST_MARK in (item.get("description") or "").casefold():
+                    reason = "creee"
+                elif item.get("mine") and first_time and genres.playlist_scope(item.get("name")):
+                    reason = "nom"
+            item["genre"] = reason
 
     # --- lancement d'une tâche
     def start_job(self, kind, target, *args):
@@ -1306,6 +1493,7 @@ class App(object):
                 job.error = "Erreur inattendue : %s. Le détail est dans donnees/journal.txt." % error
             finally:
                 self.cache.save(force=True)
+                self.memory.save()
                 job.done = True
 
         threading.Thread(target=runner, name="tache-" + kind, daemon=True).start()
@@ -1432,18 +1620,22 @@ class App(object):
             raise SpotifyError("Lance d'abord une analyse.")
         classes = tri.classify_all(analysis["index"], self.cache.get)
         owned = [p for p in (self.playlists or []) if p.get("mine")]
+        # Ce que l'appli a déjà rangé dans ces playlists lors d'un passage précédent : laissé tel quel.
+        remembered = self.memory.tracks_in([target["id"] for target in analysis["targets"]])
         plan = tri.build_plan(analysis["pool"], analysis["targets"], classes, owned, options,
-                              analysis["skipped"])
+                              analysis["skipped"], remembered)
         # Artistes dont le genre précis n'a pas été cherché jusqu'au bout (recherche arrêtée
         # avant la fin, ou MusicBrainz injoignable) : l'aperçu le signale.
         primary = [key for key, entry in analysis["index"].items() if entry["count"] > 0]
         plan["summary"]["artists"] = len(primary)
         plan["summary"]["artists_without_detail"] = (
             sum(1 for key in primary if not self.cache.has(key, "mb")) if analysis["detail"] else 0)
+        # L'appli a-t-elle déjà rangé quelque chose ? L'aperçu parle alors de « nouveaux titres ».
+        plan["summary"]["previous_run"] = self.memory.summary()["dernier"] is not None
         return plan
 
     # --- création des playlists
-    def _add_all(self, job, playlist_id, uris):
+    def _add_all(self, job, playlist_id, uris, on_added=None):
         pending = list(uris)
         added = 0
         doubts = 0
@@ -1458,21 +1650,35 @@ class App(object):
                 doubts += 1
                 time.sleep(3)
                 present = {t["uri"] for t in self.spotify.playlist_tracks(playlist_id)[0]}
-                before = len(pending)
+                passed = [u for u in pending if u in present]
                 pending = [u for u in pending if u not in present]
-                added += before - len(pending)
-                job.add("ajoutes", before - len(pending))
+                added += len(passed)
+                job.add("ajoutes", len(passed))
+                if on_added and passed:
+                    on_added(passed)
                 continue
             pending = pending[100:]
             added += len(chunk)
             job.add("ajoutes", len(chunk))
+            if on_added:
+                on_added(chunk)
         return added
 
     def run_apply(self, job, destinations, public):
         # Contenu des playlists existantes : toujours relu juste avant d'ajouter, jamais repris
         # de l'analyse (elle peut dater, ou la création a pu déjà être lancée une fois).
         known = {}
-        mine ={p["id"]: p for p in self.load_playlists(refresh=True) if p.get("mine") or p.get("collaborative")}
+        listing = self.load_playlists(refresh=True)
+        mine = {p["id"]: p for p in listing if p.get("mine") or p.get("collaborative")}
+        # Mémoire du rangement : les playlists supprimées depuis sont oubliées, et chaque titre
+        # rangé ici est noté, pour ne plus être proposé aux passages suivants.
+        self.memory.keep_only(p["id"] for p in listing)
+        analysis = self.analysis or {}
+        track_ids = {t["uri"]: t["id"] for t in analysis.get("pool") or ()}
+
+        def note(playlist_id, uris):
+            self.memory.note_tracks(playlist_id, [track_ids[u] for u in uris if u in track_ids])
+
         by_name = {}
         for playlist in mine.values():
             if playlist.get("mine"):
@@ -1515,7 +1721,14 @@ class App(object):
                      "deja_presents": len(uris) - len(to_add)}
             results.append(entry)
             job.add("a_ajouter", -(len(uris) - len(to_add)))
-            entry["ajoutes"] = self._add_all(job, playlist_id, to_add)
+            self.memory.note_playlist(playlist_id, mine[playlist_id].get("name") or name, created)
+            wanted = set(to_add)
+            note(playlist_id, [u for u in uris if u not in wanted])        # ceux qui y étaient déjà
+            try:
+                entry["ajoutes"] = self._add_all(job, playlist_id, to_add,
+                                                 lambda chunk, target=playlist_id: note(target, chunk))
+            finally:
+                self.memory.save()
             known.setdefault(playlist_id, set()).update(to_add)
             job.add("playlists_faites")
             log("playlist « %s » : %d ajoutés, %d déjà présents%s"
@@ -1523,6 +1736,16 @@ class App(object):
         self.playlists = None
         if self.analysis is not None and not job.stop.is_set():
             self.analysis["applied"] = True     # l'aperçu ne correspond plus au compte
+            # Les titres de la sélection déjà présents dans les playlists cochées sont rangés, eux aussi.
+            pool_ids = set(track_ids.values())
+            for target in analysis.get("targets") or ():
+                if target["id"] in mine:
+                    self.memory.note_playlist(target["id"], target["name"])
+                    self.memory.note_tracks(target["id"], [t["id"] for t in target["tracks"] if t["id"] in pool_ids])
+            self.memory.note_run(sum(r["ajoutes"] for r in results), len(results))
+            self.memory.save()
+            state = self.memory.summary()
+            log("rangement noté : %d titres dans %d playlists" % (state["titres"], state["playlists"]))
         job.update(phase="termine", message="Terminé")
 
 
@@ -1683,6 +1906,7 @@ class Handler(BaseHTTPRequestHandler):
             "utilisateur": user,
             "probleme": problem,
             "uri_redirection": REGISTERED_REDIRECT,
+            "memoire": APP.memory.summary(),
             "tache": job,
             "analyse_prete": bool(APP.analysis) and not APP.analysis.get("applied")
                              and not (APP.job and not APP.job.done),
@@ -1754,7 +1978,12 @@ class Handler(BaseHTTPRequestHandler):
             targets = [t for t in _clean_ids(body.get("cibles"), allow_liked=False) if t not in sources]
             if not sources:
                 return self._error("Choisis au moins une playlist à trier.")
-            APP.start_job("analyse", APP.run_analysis, sources, targets, bool(body.get("detail", True)))
+            detail = bool(body.get("detail", True))
+            APP.start_job("analyse", APP.run_analysis, sources, targets, detail)
+            # La sélection est gardée pour la prochaine fois (« exclues » : les playlists de genre
+            # reconnues par l'appli mais décochées exprès).
+            APP.memory.set_selection(sources, targets, _clean_ids(body.get("exclues"), allow_liked=False), detail)
+            APP.memory.save()
             return self._json({"ok": True})
         if path == "/api/arreter":
             if APP.job and not APP.job.done:
@@ -1763,11 +1992,15 @@ class Handler(BaseHTTPRequestHandler):
         if path == "/api/plan":
             if APP.job and not APP.job.done:
                 return self._error("L'analyse est encore en cours.")
-            return self._json(APP.build_plan({
+            plan = APP.build_plan({
                 "level": body.get("niveau"), "min_size": body.get("taille_min", 8),
                 "by_artist": body.get("par_artiste", True),
                 "skip_sorted": body.get("ignorer_tries", True),
-            }))
+                "retake_removed": bool(body.get("reprendre_retires")),
+            })
+            APP.memory.set_options(body)
+            APP.memory.save()
+            return self._json(plan)
         if path == "/api/appliquer":
             if not APP.analysis:
                 return self._error("Lance d'abord une analyse.")

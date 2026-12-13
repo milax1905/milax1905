@@ -218,9 +218,31 @@ class PlaylistNames(unittest.TestCase):
             "Phonk": ("electro", "phonk"), "Zouk/Kompa": ("monde", "zouk"),
             "Soirée 🔥": (None, None), "Sport": (None, None), "Chill": (None, None),
             "Voiture": (None, None),
+            "Rock classique 70s": ("rock", "rock_classique"), "Musique classique": ("classique", None),
+            "Brésil ☀": ("monde", "bresil"), "Mes musiques du monde": ("monde", None),
         }
         for name, expected in cases.items():
             self.assertEqual(genres.classify_text(name), expected, name)
+
+    def test_names_given_by_the_app_are_recognised_exactly(self):
+        # chaque nom que l'appli peut donner à une playlist se relit sans ambiguïté
+        names = {}
+        for family in genres.FAMILIES:
+            names[genres.family_name(family)] = ("fam", family)
+            names[genres.leftover_name(family)] = ("fam", family)
+        for sub in genres.SUBGENRES:
+            names[genres.subgenre_name(sub)] = ("sub", sub)
+        names[genres.MISC_NAME] = ("misc", "")
+        names[genres.UNCLASSIFIED_NAME] = ("none", "")
+        self.assertEqual(len({genres.normalize(name) for name in names}), len(names))
+        for name, expected in names.items():
+            self.assertEqual(genres.playlist_scope(name), expected, name)
+            self.assertEqual(genres.playlist_scope("  " + name.upper() + " "), expected, name)
+        self.assertEqual(genres.playlist_scope("Rock classique"), ("sub", "rock_classique"))
+        self.assertEqual(genres.playlist_scope("Jazz / Blues"), ("fam", "jazz"))
+        self.assertEqual(genres.playlist_scope("jazz/blues"), ("fam", "jazz"))
+        for name in ("Soirée 🔥", "Mes sons", "Rap FR 🔥", "Rock classique 70s", "", None):
+            self.assertIsNone(genres.playlist_scope(name), name)
 
 
 if __name__ == "__main__":
