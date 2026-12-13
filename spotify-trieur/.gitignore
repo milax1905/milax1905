@@ -1,0 +1,6 @@
+# Données personnelles créées par l'appli (session Spotify, cache, journal)
+/donnees/
+/tests/donnees/tmp/
+__pycache__/
+*.pyc
+*.zip
